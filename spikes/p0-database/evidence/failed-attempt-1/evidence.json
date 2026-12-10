@@ -1,0 +1,31 @@
+{
+  "started_at": "2026-12-07T13:10:02.771871+00:00",
+  "scope": "P0 disposable spike only",
+  "gate": "not evaluated",
+  "versions": [],
+  "limitations": [
+    "No production data, legal sign-off, release tests, benchmark, multi-AZ, PITR, failover, provider or product runtime validation.",
+    "SQL SET LOCAL connection reuse is verified; actual Npgsql/EF/PgBouncer pool integration remains release verification.",
+    "Reduced single-ledger signed amount journal; application authorization, account dimensions and .NET decimal intermediate range not proven."
+  ],
+  "status": "failed",
+  "failure": "{'version': '17', 'name': 'seed_scope', 'passed': False, 'elapsed_ms': 99, 'returncode': 3, 'stdout': '', 'stderr': 'ERROR:  permission denied for table journal\\nCONTEXT:  SQL statement \"SELECT * FROM journal j WHERE\\n  (TG_OP<>\\'INSERT\\' AND (j.tenant,j.company,j.id)=(OLD.tenant,OLD.company,OLD.journal)) OR\\n  (TG_OP<>\\'DELETE\\' AND (j.tenant,j.company,j.id)=(NEW.tenant,NEW.company,NEW.journal))\\n  ORDER BY tenant,company,id FOR UPDATE\"\\nPL/pgSQL function guard_line() line 5 at FOR over SELECT rows'}",
+  "finished_at": "2026-12-07T13:10:23.838175+00:00",
+  "source_sha256": {
+    "schema.sql": "c9ff2c0ff320b21bbd5765f14646a064fdadc2e91aa124b0d4a58dce2491673c",
+    "run.py": "c03d04cc98f224a2293720050ed407ae62e30026c9fdbfcc96b747bab771061a"
+  },
+  "checks": [
+    {
+      "version": "17",
+      "name": "seed_scope",
+      "passed": false,
+      "elapsed_ms": 99,
+      "returncode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  permission denied for table journal\nCONTEXT:  SQL statement \"SELECT * FROM journal j WHERE\n  (TG_OP<>'INSERT' AND (j.tenant,j.company,j.id)=(OLD.tenant,OLD.company,OLD.journal)) OR\n  (TG_OP<>'DELETE' AND (j.tenant,j.company,j.id)=(NEW.tenant,NEW.company,NEW.journal))\n  ORDER BY tenant,company,id FOR UPDATE\"\nPL/pgSQL function guard_line() line 5 at FOR over SELECT rows"
+    }
+  ],
+  "passed": 0,
+  "failed": 1
+}

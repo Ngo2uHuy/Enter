@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Shared kernel nhỏ và ổn định: scope, clock, id, decimal value types, error code, traceability. Không phụ thuộc framework. -->
+  <PropertyGroup>
+    <RootNamespace>Erp.BuildingBlocks</RootNamespace>
+  </PropertyGroup>
+</Project>

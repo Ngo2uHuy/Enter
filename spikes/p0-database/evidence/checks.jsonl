@@ -1,0 +1,140 @@
+{"version": "17", "name": "seed_scope", "passed": true, "elapsed_ms": 97, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "17", "name": "seed_other_company", "passed": true, "elapsed_ms": 101, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "17", "name": "seed_other_tenant", "passed": true, "elapsed_ms": 109, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "17", "name": "rls_tenant_company_read", "passed": true, "elapsed_ms": 111, "returncode": 0, "stdout": "4", "stderr": ""}
+{"version": "17", "name": "rls_cross_company_insert", "passed": true, "elapsed_ms": 101, "returncode": 3, "stdout": "", "stderr": "ERROR:  new row violates row-level security policy for table \"journal\""}
+{"version": "17", "name": "rls_cross_tenant_insert", "passed": true, "elapsed_ms": 104, "returncode": 3, "stdout": "", "stderr": "ERROR:  new row violates row-level security policy for table \"journal\""}
+{"version": "17", "name": "rls_owner_force", "passed": true, "elapsed_ms": 99, "returncode": 0, "stdout": "4", "stderr": ""}
+{"version": "17", "name": "rls_role_attributes", "passed": true, "elapsed_ms": 97, "returncode": 0, "stdout": "false:false", "stderr": ""}
+{"version": "17", "name": "rls_no_context", "passed": true, "elapsed_ms": 115, "returncode": 0, "stdout": "0", "stderr": ""}
+{"version": "17", "name": "pool_commit_reset", "passed": true, "elapsed_ms": 92, "returncode": 0, "stdout": "4\n0", "stderr": ""}
+{"version": "17", "name": "pool_rollback_reset", "passed": true, "elapsed_ms": 90, "returncode": 0, "stdout": "4\n0", "stderr": ""}
+{"version": "17", "name": "pool_switch_scope", "passed": true, "elapsed_ms": 95, "returncode": 0, "stdout": "4\n1", "stderr": ""}
+{"version": "17", "name": "journal_deferred_unbalanced_commit", "passed": true, "elapsed_ms": 97, "returncode": 3, "stdout": "", "stderr": "ERROR:  unbalanced journal\nCONTEXT:  PL/pgSQL function balanced() line 4 at RAISE"}
+{"version": "17", "name": "journal_unbalanced_rolled_back", "passed": true, "elapsed_ms": 96, "returncode": 0, "stdout": "draft", "stderr": ""}
+{"version": "17", "name": "journal_decimal_exact_seal", "passed": true, "elapsed_ms": 101, "returncode": 0, "stdout": "0.00000000", "stderr": ""}
+{"version": "17", "name": "journal_extra_balanced_pair", "passed": true, "elapsed_ms": 97, "returncode": 3, "stdout": "", "stderr": "ERROR:  posted lines immutable\nCONTEXT:  PL/pgSQL function guard_line() line 10 at RAISE"}
+{"version": "17", "name": "journal_posted_update_owner_guard", "passed": true, "elapsed_ms": 96, "returncode": 3, "stdout": "", "stderr": "ERROR:  posted lines immutable\nCONTEXT:  PL/pgSQL function guard_line() line 10 at RAISE"}
+{"version": "17", "name": "journal_posted_delete_owner_guard", "passed": true, "elapsed_ms": 95, "returncode": 3, "stdout": "", "stderr": "ERROR:  posted journal immutable\nCONTEXT:  PL/pgSQL function guard_journal() line 5 at RAISE"}
+{"version": "17", "name": "journal_runtime_update_revoke", "passed": true, "elapsed_ms": 100, "returncode": 3, "stdout": "", "stderr": "ERROR:  permission denied for table journal"}
+{"version": "17", "name": "journal_direct_posted_insert", "passed": true, "elapsed_ms": 102, "returncode": 3, "stdout": "", "stderr": "ERROR:  direct posted insert forbidden\nCONTEXT:  PL/pgSQL function guard_journal() line 4 at RAISE"}
+{"version": "17", "name": "journal_source_uniqueness", "passed": true, "elapsed_ms": 103, "returncode": 3, "stdout": "", "stderr": "ERROR:  duplicate key value violates unique constraint \"journal_tenant_company_source_key\""}
+{"version": "17", "name": "money_numeric_overflow", "passed": true, "elapsed_ms": 98, "returncode": 3, "stdout": "", "stderr": "ERROR:  numeric field overflow\nDETAIL:  A field with precision 28, scale 8 must round to an absolute value less than 10^20."}
+{"version": "17", "name": "money_postgres_half_away", "passed": true, "elapsed_ms": 124, "returncode": 0, "stdout": "1.01|-1.01", "stderr": ""}
+{"version": "17", "name": "period_close_waits_for_post", "passed": true, "elapsed_ms": 302, "returncode": 3, "stdout": "", "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while updating tuple (0,2) in relation \"period\"\nSQL statement \"UPDATE period SET closed=true WHERE (tenant,company,id)=(t,c,p)\"\nPL/pgSQL function close_period(integer,integer,integer) line 3 at SQL statement"}
+{"version": "17", "name": "period_close_after_commit", "passed": true, "elapsed_ms": 95, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "17", "name": "period_closed_rejects_post", "passed": true, "elapsed_ms": 95, "returncode": 3, "stdout": "", "stderr": "ERROR:  period closed\nCONTEXT:  PL/pgSQL function post_journal(integer,integer,integer) line 6 at RAISE"}
+{"version": "17", "name": "posting_waits_for_close", "passed": true, "elapsed_ms": 288, "returncode": 3, "stdout": "", "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while locking tuple (0,3) in relation \"period\"\nSQL statement \"SELECT closed                       FROM period WHERE (tenant,company,id)=(t,c,p) FOR SHARE\"\nPL/pgSQL function post_journal(integer,integer,integer) line 5 at SQL statement"}
+{"version": "17", "name": "posting_sees_committed_close", "passed": true, "elapsed_ms": 97, "returncode": 3, "stdout": "", "stderr": "ERROR:  period closed\nCONTEXT:  PL/pgSQL function post_journal(integer,integer,integer) line 6 at RAISE"}
+{"version": "17", "name": "partition_scoped_insert", "passed": true, "elapsed_ms": 90, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "17", "name": "partition_parent_rls", "passed": true, "elapsed_ms": 94, "returncode": 0, "stdout": "0", "stderr": ""}
+{"version": "17", "name": "partition_direct_child_denied", "passed": true, "elapsed_ms": 89, "returncode": 3, "stdout": "", "stderr": "ERROR:  permission denied for table fact_2026"}
+{"version": "17", "name": "partition_scope_fk", "passed": true, "elapsed_ms": 94, "returncode": 3, "stdout": "", "stderr": "ERROR:  insert or update on table \"fact_2026\" violates foreign key constraint \"fact_tenant_company_journal_fkey\"\nDETAIL:  Key is not present in table \"journal\"."}
+{"version": "17", "name": "partition_unique_enforced", "passed": true, "elapsed_ms": 93, "returncode": 3, "stdout": "", "stderr": "ERROR:  duplicate key value violates unique constraint \"fact_2026_pkey\""}
+{"version": "17", "name": "partition_missing_partition_key_rejected", "passed": true, "elapsed_ms": 89, "returncode": 3, "stdout": "", "stderr": "ERROR:  unique constraint on partitioned table must include all partitioning columns\nDETAIL:  UNIQUE constraint on table \"fact\" lacks column \"bucket\" which is part of the partition key."}
+{"version": "17", "name": "claim_durable", "passed": true, "elapsed_ms": 93, "returncode": 0, "stdout": "a", "stderr": ""}
+{"version": "17", "name": "claim_retry_busy", "passed": true, "elapsed_ms": 92, "returncode": 3, "stdout": "", "stderr": "ERROR:  claim busy\nCONTEXT:  PL/pgSQL function claim(text,text,text,numeric) line 9 at RAISE"}
+{"version": "17", "name": "claim_hash_conflict", "passed": true, "elapsed_ms": 98, "returncode": 3, "stdout": "", "stderr": "ERROR:  request hash conflict\nCONTEXT:  PL/pgSQL function claim(text,text,text,numeric) line 6 at RAISE"}
+{"version": "17", "name": "claim_complete", "passed": true, "elapsed_ms": 91, "returncode": 0, "stdout": "business-1", "stderr": ""}
+{"version": "17", "name": "claim_completed_replay", "passed": true, "elapsed_ms": 95, "returncode": 0, "stdout": "completed:business-1", "stderr": ""}
+{"version": "17", "name": "claim_completed_hash_conflict", "passed": true, "elapsed_ms": 93, "returncode": 3, "stdout": "", "stderr": "ERROR:  request hash conflict\nCONTEXT:  PL/pgSQL function claim(text,text,text,numeric) line 6 at RAISE"}
+{"version": "17", "name": "claim_expiring", "passed": true, "elapsed_ms": 96, "returncode": 0, "stdout": "old", "stderr": ""}
+{"version": "17", "name": "claim_reclaimed", "passed": true, "elapsed_ms": 105, "returncode": 0, "stdout": "new", "stderr": ""}
+{"version": "17", "name": "claim_stale_owner_fenced", "passed": true, "elapsed_ms": 98, "returncode": 3, "stdout": "", "stderr": "ERROR:  stale owner\nCONTEXT:  PL/pgSQL function complete(text,text,text,text,numeric) line 5 at RAISE"}
+{"version": "17", "name": "claim_new_owner_effect", "passed": true, "elapsed_ms": 97, "returncode": 0, "stdout": "business-2", "stderr": ""}
+{"version": "17", "name": "claim_business_uniqueness_claim", "passed": true, "elapsed_ms": 110, "returncode": 0, "stdout": "z", "stderr": ""}
+{"version": "17", "name": "claim_business_uniqueness_independent_key", "passed": true, "elapsed_ms": 103, "returncode": 3, "stdout": "", "stderr": "ERROR:  duplicate key value violates unique constraint \"effect_pkey\"\nCONTEXT:  SQL statement \"INSERT INTO effect VALUES(t,c,src)\"\nPL/pgSQL function complete(text,text,text,text,numeric) line 7 at SQL statement"}
+{"version": "17", "name": "claim_unique_conflict_bounded", "passed": true, "elapsed_ms": 343, "returncode": 3, "stdout": "", "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while inserting index tuple (0,7) in relation \"idem\"\nSQL statement \"INSERT INTO idem VALUES(t,c,'actor','post',k,h,tok,clock_timestamp()+seconds*interval '1 second','in_progress',NULL) ON CONFLICT DO NOTHING\"\nPL/pgSQL function claim(text,text,text,numeric) line 4 at SQL statement"}
+{"version": "17", "name": "claim_lease_for_active_tx", "passed": true, "elapsed_ms": 98, "returncode": 0, "stdout": "active-owner", "stderr": ""}
+{"version": "17", "name": "claim_cannot_reclaim_locked_expired_lease", "passed": true, "elapsed_ms": 90, "returncode": 3, "stdout": "", "stderr": "ERROR:  could not obtain lock on row in relation \"idem\"\nCONTEXT:  SQL statement \"SELECT *               FROM idem WHERE (tenant,company,principal,operation,key)=(t,c,'actor','post',k) FOR UPDATE NOWAIT\"\nPL/pgSQL function claim(text,text,text,numeric) line 5 at SQL statement"}
+{"version": "17", "name": "claim_one_effect_after_concurrent_retry", "passed": true, "elapsed_ms": 104, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "17", "name": "outbox_uncommitted_invisible", "passed": true, "elapsed_ms": 127, "returncode": 0, "stdout": "0", "stderr": ""}
+{"version": "17", "name": "outbox_late_commit_discovered", "passed": true, "elapsed_ms": 102, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "17", "name": "outbox_stream_produce", "passed": true, "elapsed_ms": 102, "returncode": 0, "stdout": "1\n2", "stderr": ""}
+{"version": "17", "name": "outbox_head_claim", "passed": true, "elapsed_ms": 101, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "17", "name": "outbox_lease_reclaim_same_head", "passed": true, "elapsed_ms": 104, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "17", "name": "outbox_stale_ack_fenced", "passed": true, "elapsed_ms": 108, "returncode": 3, "stdout": "", "stderr": "ERROR:  stale or non-head ack\nCONTEXT:  PL/pgSQL function ack(text,integer,text) line 5 at RAISE"}
+{"version": "17", "name": "outbox_no_second_worker_same_stream", "passed": true, "elapsed_ms": 93, "returncode": 0, "stdout": "-1", "stderr": ""}
+{"version": "17", "name": "outbox_nonhead_ack_rejected", "passed": true, "elapsed_ms": 92, "returncode": 3, "stdout": "", "stderr": "ERROR:  stale or non-head ack\nCONTEXT:  PL/pgSQL function ack(text,integer,text) line 5 at RAISE"}
+{"version": "17", "name": "consumer_gap_rejected", "passed": true, "elapsed_ms": 97, "returncode": 3, "stdout": "", "stderr": "ERROR:  consumer gap\nCONTEXT:  PL/pgSQL function consume(text,integer) line 7 at RAISE"}
+{"version": "17", "name": "consumer_ordered_apply", "passed": true, "elapsed_ms": 92, "returncode": 0, "stdout": "applied", "stderr": ""}
+{"version": "17", "name": "consumer_stale_delivery_dedup", "passed": true, "elapsed_ms": 98, "returncode": 0, "stdout": "duplicate", "stderr": ""}
+{"version": "17", "name": "outbox_head_ack", "passed": true, "elapsed_ms": 92, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "17", "name": "outbox_second_head", "passed": true, "elapsed_ms": 96, "returncode": 0, "stdout": "2", "stderr": ""}
+{"version": "17", "name": "consumer_second_apply", "passed": true, "elapsed_ms": 99, "returncode": 0, "stdout": "applied", "stderr": ""}
+{"version": "17", "name": "outbox_second_ack", "passed": true, "elapsed_ms": 97, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "17", "name": "outbox_checkpoint_exact", "passed": true, "elapsed_ms": 101, "returncode": 0, "stdout": "2", "stderr": ""}
+{"version": "17", "name": "outbox_atomic_rollback", "passed": true, "elapsed_ms": 105, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "17", "name": "outbox_no_orphan_after_rollback", "passed": true, "elapsed_ms": 98, "returncode": 0, "stdout": "0", "stderr": ""}
+{"version": "17", "name": "outbox_stream_for_concurrency", "passed": true, "elapsed_ms": 111, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "17", "name": "outbox_skip_locked_stream", "passed": true, "elapsed_ms": 96, "returncode": 0, "stdout": "-1", "stderr": ""}
+{"version": "18", "name": "seed_scope", "passed": true, "elapsed_ms": 98, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "18", "name": "seed_other_company", "passed": true, "elapsed_ms": 94, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "18", "name": "seed_other_tenant", "passed": true, "elapsed_ms": 97, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "18", "name": "rls_tenant_company_read", "passed": true, "elapsed_ms": 95, "returncode": 0, "stdout": "4", "stderr": ""}
+{"version": "18", "name": "rls_cross_company_insert", "passed": true, "elapsed_ms": 103, "returncode": 3, "stdout": "", "stderr": "ERROR:  new row violates row-level security policy for table \"journal\""}
+{"version": "18", "name": "rls_cross_tenant_insert", "passed": true, "elapsed_ms": 93, "returncode": 3, "stdout": "", "stderr": "ERROR:  new row violates row-level security policy for table \"journal\""}
+{"version": "18", "name": "rls_owner_force", "passed": true, "elapsed_ms": 98, "returncode": 0, "stdout": "4", "stderr": ""}
+{"version": "18", "name": "rls_role_attributes", "passed": true, "elapsed_ms": 92, "returncode": 0, "stdout": "false:false", "stderr": ""}
+{"version": "18", "name": "rls_no_context", "passed": true, "elapsed_ms": 91, "returncode": 0, "stdout": "0", "stderr": ""}
+{"version": "18", "name": "pool_commit_reset", "passed": true, "elapsed_ms": 92, "returncode": 0, "stdout": "4\n0", "stderr": ""}
+{"version": "18", "name": "pool_rollback_reset", "passed": true, "elapsed_ms": 91, "returncode": 0, "stdout": "4\n0", "stderr": ""}
+{"version": "18", "name": "pool_switch_scope", "passed": true, "elapsed_ms": 94, "returncode": 0, "stdout": "4\n1", "stderr": ""}
+{"version": "18", "name": "journal_deferred_unbalanced_commit", "passed": true, "elapsed_ms": 97, "returncode": 3, "stdout": "", "stderr": "ERROR:  unbalanced journal\nCONTEXT:  PL/pgSQL function balanced() line 4 at RAISE"}
+{"version": "18", "name": "journal_unbalanced_rolled_back", "passed": true, "elapsed_ms": 93, "returncode": 0, "stdout": "draft", "stderr": ""}
+{"version": "18", "name": "journal_decimal_exact_seal", "passed": true, "elapsed_ms": 96, "returncode": 0, "stdout": "0.00000000", "stderr": ""}
+{"version": "18", "name": "journal_extra_balanced_pair", "passed": true, "elapsed_ms": 92, "returncode": 3, "stdout": "", "stderr": "ERROR:  posted lines immutable\nCONTEXT:  PL/pgSQL function guard_line() line 10 at RAISE"}
+{"version": "18", "name": "journal_posted_update_owner_guard", "passed": true, "elapsed_ms": 94, "returncode": 3, "stdout": "", "stderr": "ERROR:  posted lines immutable\nCONTEXT:  PL/pgSQL function guard_line() line 10 at RAISE"}
+{"version": "18", "name": "journal_posted_delete_owner_guard", "passed": true, "elapsed_ms": 94, "returncode": 3, "stdout": "", "stderr": "ERROR:  posted journal immutable\nCONTEXT:  PL/pgSQL function guard_journal() line 5 at RAISE"}
+{"version": "18", "name": "journal_runtime_update_revoke", "passed": true, "elapsed_ms": 93, "returncode": 3, "stdout": "", "stderr": "ERROR:  permission denied for table journal"}
+{"version": "18", "name": "journal_direct_posted_insert", "passed": true, "elapsed_ms": 91, "returncode": 3, "stdout": "", "stderr": "ERROR:  direct posted insert forbidden\nCONTEXT:  PL/pgSQL function guard_journal() line 4 at RAISE"}
+{"version": "18", "name": "journal_source_uniqueness", "passed": true, "elapsed_ms": 92, "returncode": 3, "stdout": "", "stderr": "ERROR:  duplicate key value violates unique constraint \"journal_tenant_company_source_key\""}
+{"version": "18", "name": "money_numeric_overflow", "passed": true, "elapsed_ms": 91, "returncode": 3, "stdout": "", "stderr": "ERROR:  numeric field overflow\nDETAIL:  A field with precision 28, scale 8 must round to an absolute value less than 10^20."}
+{"version": "18", "name": "money_postgres_half_away", "passed": true, "elapsed_ms": 88, "returncode": 0, "stdout": "1.01|-1.01", "stderr": ""}
+{"version": "18", "name": "period_close_waits_for_post", "passed": true, "elapsed_ms": 291, "returncode": 3, "stdout": "", "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while updating tuple (0,2) in relation \"period\"\nSQL statement \"UPDATE period SET closed=true WHERE (tenant,company,id)=(t,c,p)\"\nPL/pgSQL function close_period(integer,integer,integer) line 3 at SQL statement"}
+{"version": "18", "name": "period_close_after_commit", "passed": true, "elapsed_ms": 95, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "18", "name": "period_closed_rejects_post", "passed": true, "elapsed_ms": 96, "returncode": 3, "stdout": "", "stderr": "ERROR:  period closed\nCONTEXT:  PL/pgSQL function post_journal(integer,integer,integer) line 6 at RAISE"}
+{"version": "18", "name": "posting_waits_for_close", "passed": true, "elapsed_ms": 290, "returncode": 3, "stdout": "", "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while locking tuple (0,3) in relation \"period\"\nSQL statement \"SELECT closed                       FROM period WHERE (tenant,company,id)=(t,c,p) FOR SHARE\"\nPL/pgSQL function post_journal(integer,integer,integer) line 5 at SQL statement"}
+{"version": "18", "name": "posting_sees_committed_close", "passed": true, "elapsed_ms": 100, "returncode": 3, "stdout": "", "stderr": "ERROR:  period closed\nCONTEXT:  PL/pgSQL function post_journal(integer,integer,integer) line 6 at RAISE"}
+{"version": "18", "name": "partition_scoped_insert", "passed": true, "elapsed_ms": 98, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "18", "name": "partition_parent_rls", "passed": true, "elapsed_ms": 91, "returncode": 0, "stdout": "0", "stderr": ""}
+{"version": "18", "name": "partition_direct_child_denied", "passed": true, "elapsed_ms": 93, "returncode": 3, "stdout": "", "stderr": "ERROR:  permission denied for table fact_2026"}
+{"version": "18", "name": "partition_scope_fk", "passed": true, "elapsed_ms": 91, "returncode": 3, "stdout": "", "stderr": "ERROR:  insert or update on table \"fact_2026\" violates foreign key constraint \"fact_tenant_company_journal_fkey\"\nDETAIL:  Key is not present in table \"journal\"."}
+{"version": "18", "name": "partition_unique_enforced", "passed": true, "elapsed_ms": 91, "returncode": 3, "stdout": "", "stderr": "ERROR:  duplicate key value violates unique constraint \"fact_2026_pkey\""}
+{"version": "18", "name": "partition_missing_partition_key_rejected", "passed": true, "elapsed_ms": 106, "returncode": 3, "stdout": "", "stderr": "ERROR:  unique constraint on partitioned table must include all partitioning columns\nDETAIL:  UNIQUE constraint on table \"fact\" lacks column \"bucket\" which is part of the partition key."}
+{"version": "18", "name": "claim_durable", "passed": true, "elapsed_ms": 93, "returncode": 0, "stdout": "a", "stderr": ""}
+{"version": "18", "name": "claim_retry_busy", "passed": true, "elapsed_ms": 94, "returncode": 3, "stdout": "", "stderr": "ERROR:  claim busy\nCONTEXT:  PL/pgSQL function claim(text,text,text,numeric) line 9 at RAISE"}
+{"version": "18", "name": "claim_hash_conflict", "passed": true, "elapsed_ms": 98, "returncode": 3, "stdout": "", "stderr": "ERROR:  request hash conflict\nCONTEXT:  PL/pgSQL function claim(text,text,text,numeric) line 6 at RAISE"}
+{"version": "18", "name": "claim_complete", "passed": true, "elapsed_ms": 96, "returncode": 0, "stdout": "business-1", "stderr": ""}
+{"version": "18", "name": "claim_completed_replay", "passed": true, "elapsed_ms": 92, "returncode": 0, "stdout": "completed:business-1", "stderr": ""}
+{"version": "18", "name": "claim_completed_hash_conflict", "passed": true, "elapsed_ms": 94, "returncode": 3, "stdout": "", "stderr": "ERROR:  request hash conflict\nCONTEXT:  PL/pgSQL function claim(text,text,text,numeric) line 6 at RAISE"}
+{"version": "18", "name": "claim_expiring", "passed": true, "elapsed_ms": 112, "returncode": 0, "stdout": "old", "stderr": ""}
+{"version": "18", "name": "claim_reclaimed", "passed": true, "elapsed_ms": 100, "returncode": 0, "stdout": "new", "stderr": ""}
+{"version": "18", "name": "claim_stale_owner_fenced", "passed": true, "elapsed_ms": 98, "returncode": 3, "stdout": "", "stderr": "ERROR:  stale owner\nCONTEXT:  PL/pgSQL function complete(text,text,text,text,numeric) line 5 at RAISE"}
+{"version": "18", "name": "claim_new_owner_effect", "passed": true, "elapsed_ms": 95, "returncode": 0, "stdout": "business-2", "stderr": ""}
+{"version": "18", "name": "claim_business_uniqueness_claim", "passed": true, "elapsed_ms": 108, "returncode": 0, "stdout": "z", "stderr": ""}
+{"version": "18", "name": "claim_business_uniqueness_independent_key", "passed": true, "elapsed_ms": 104, "returncode": 3, "stdout": "", "stderr": "ERROR:  duplicate key value violates unique constraint \"effect_pkey\"\nCONTEXT:  SQL statement \"INSERT INTO effect VALUES(t,c,src)\"\nPL/pgSQL function complete(text,text,text,text,numeric) line 7 at SQL statement"}
+{"version": "18", "name": "claim_unique_conflict_bounded", "passed": true, "elapsed_ms": 339, "returncode": 3, "stdout": "", "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while inserting index tuple (0,7) in relation \"idem\"\nSQL statement \"INSERT INTO idem VALUES(t,c,'actor','post',k,h,tok,clock_timestamp()+seconds*interval '1 second','in_progress',NULL) ON CONFLICT DO NOTHING\"\nPL/pgSQL function claim(text,text,text,numeric) line 4 at SQL statement"}
+{"version": "18", "name": "claim_lease_for_active_tx", "passed": true, "elapsed_ms": 94, "returncode": 0, "stdout": "active-owner", "stderr": ""}
+{"version": "18", "name": "claim_cannot_reclaim_locked_expired_lease", "passed": true, "elapsed_ms": 92, "returncode": 3, "stdout": "", "stderr": "ERROR:  could not obtain lock on row in relation \"idem\"\nCONTEXT:  SQL statement \"SELECT *               FROM idem WHERE (tenant,company,principal,operation,key)=(t,c,'actor','post',k) FOR UPDATE NOWAIT\"\nPL/pgSQL function claim(text,text,text,numeric) line 5 at SQL statement"}
+{"version": "18", "name": "claim_one_effect_after_concurrent_retry", "passed": true, "elapsed_ms": 93, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "18", "name": "outbox_uncommitted_invisible", "passed": true, "elapsed_ms": 93, "returncode": 0, "stdout": "0", "stderr": ""}
+{"version": "18", "name": "outbox_late_commit_discovered", "passed": true, "elapsed_ms": 146, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "18", "name": "outbox_stream_produce", "passed": true, "elapsed_ms": 157, "returncode": 0, "stdout": "1\n2", "stderr": ""}
+{"version": "18", "name": "outbox_head_claim", "passed": true, "elapsed_ms": 147, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "18", "name": "outbox_lease_reclaim_same_head", "passed": true, "elapsed_ms": 137, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "18", "name": "outbox_stale_ack_fenced", "passed": true, "elapsed_ms": 127, "returncode": 3, "stdout": "", "stderr": "ERROR:  stale or non-head ack\nCONTEXT:  PL/pgSQL function ack(text,integer,text) line 5 at RAISE"}
+{"version": "18", "name": "outbox_no_second_worker_same_stream", "passed": true, "elapsed_ms": 102, "returncode": 0, "stdout": "-1", "stderr": ""}
+{"version": "18", "name": "outbox_nonhead_ack_rejected", "passed": true, "elapsed_ms": 97, "returncode": 3, "stdout": "", "stderr": "ERROR:  stale or non-head ack\nCONTEXT:  PL/pgSQL function ack(text,integer,text) line 5 at RAISE"}
+{"version": "18", "name": "consumer_gap_rejected", "passed": true, "elapsed_ms": 96, "returncode": 3, "stdout": "", "stderr": "ERROR:  consumer gap\nCONTEXT:  PL/pgSQL function consume(text,integer) line 7 at RAISE"}
+{"version": "18", "name": "consumer_ordered_apply", "passed": true, "elapsed_ms": 99, "returncode": 0, "stdout": "applied", "stderr": ""}
+{"version": "18", "name": "consumer_stale_delivery_dedup", "passed": true, "elapsed_ms": 95, "returncode": 0, "stdout": "duplicate", "stderr": ""}
+{"version": "18", "name": "outbox_head_ack", "passed": true, "elapsed_ms": 98, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "18", "name": "outbox_second_head", "passed": true, "elapsed_ms": 96, "returncode": 0, "stdout": "2", "stderr": ""}
+{"version": "18", "name": "consumer_second_apply", "passed": true, "elapsed_ms": 97, "returncode": 0, "stdout": "applied", "stderr": ""}
+{"version": "18", "name": "outbox_second_ack", "passed": true, "elapsed_ms": 93, "returncode": 0, "stdout": "", "stderr": ""}
+{"version": "18", "name": "outbox_checkpoint_exact", "passed": true, "elapsed_ms": 91, "returncode": 0, "stdout": "2", "stderr": ""}
+{"version": "18", "name": "outbox_atomic_rollback", "passed": true, "elapsed_ms": 95, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "18", "name": "outbox_no_orphan_after_rollback", "passed": true, "elapsed_ms": 92, "returncode": 0, "stdout": "0", "stderr": ""}
+{"version": "18", "name": "outbox_stream_for_concurrency", "passed": true, "elapsed_ms": 101, "returncode": 0, "stdout": "1", "stderr": ""}
+{"version": "18", "name": "outbox_skip_locked_stream", "passed": true, "elapsed_ms": 87, "returncode": 0, "stdout": "-1", "stderr": ""}

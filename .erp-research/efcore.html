@@ -1,0 +1,2020 @@
+ <!DOCTYPE html>
+		<html
+			class="layout layout-holy-grail   show-table-of-contents conceptual show-breadcrumb default-focus"
+			lang="en-us"
+			dir="ltr"
+			data-authenticated="false"
+			data-auth-status-determined="false"
+			data-target="docs"
+			x-ms-format-detection="none"
+		>
+			
+		<head>
+			<title>What&#39;s New in EF Core 10 | Microsoft Learn</title>
+			<meta charset="utf-8" />
+			<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<meta name="color-scheme" content="light dark" />
+
+			<meta name="description" content="Overview of new features in EF Core 10" />
+			<link rel="canonical" href="https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-10.0/whatsnew" /> 
+
+			<!-- Non-customizable open graph and sharing-related metadata -->
+			<meta name="twitter:card" content="summary_large_image" />
+			<meta name="twitter:site" content="@MicrosoftLearn" />
+			<meta property="og:type" content="website" />
+			<meta property="og:image:alt" content="Microsoft Learn" />
+			<meta property="og:image" content="https://learn.microsoft.com/en-us/media/open-graph-image.png" />
+			<!-- Page specific open graph and sharing-related metadata -->
+			<meta property="og:title" content="What&#39;s New in EF Core 10" />
+			<meta property="og:url" content="https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-10.0/whatsnew" />
+			<meta property="og:description" content="Overview of new features in EF Core 10" />
+			<meta name="platform_id" content="03dba896-3706-9449-bd6d-c485eaa952fa" /> <meta name="scope" content="Entity Framework" />
+			<meta name="locale" content="en-us" />
+			 
+			<meta name="uhfHeaderId" content="MSDocsHeader-DotNet" />
+
+			<meta name="page_type" content="conceptual" />
+
+			<!--page specific meta tags-->
+			
+
+			<!-- custom meta tags -->
+			
+		<meta name="ms.service" content="entity-framework" />
+	
+		<meta name="breadcrumb_path" content="/ef/breadcrumb/toc.json" />
+	
+		<meta name="ms.topic" content="concept-article" />
+	
+		<meta name="audience" content="developer" />
+	
+		<meta name="ms.tgt_pltfrm" content="dotnet" />
+	
+		<meta name="ms.devlang" content="dotnet" />
+	
+		<meta name="ms.author" content="sampatel" />
+	
+		<meta name="feedback_system" content="OpenSource" />
+	
+		<meta name="feedback_product_url" content="https://github.com/dotnet/efcore/issues/new/choose" />
+	
+		<meta name="ms.subservice" content="entity-framework-core" />
+	
+		<meta name="ms.update-cycle" content="3650-days" />
+	
+		<meta name="author" content="SamMonoRT" />
+	
+		<meta name="ms.date" content="2025-10-02T00:00:00Z" />
+	
+		<meta name="uid" content="core/what-is-new/ef-core-10.0/whatsnew" />
+	
+		<meta name="document_id" content="f87852bb-cea2-18c7-8344-10290aafc140" />
+	
+		<meta name="document_version_independent_id" content="f87852bb-cea2-18c7-8344-10290aafc140" />
+	
+		<meta name="updated_at" content="2026-08-05T23:05:00Z" />
+	
+		<meta name="original_content_git_url" content="https://github.com/dotnet/EntityFramework.Docs/blob/live/entity-framework/core/what-is-new/ef-core-10.0/whatsnew.md" />
+	
+		<meta name="gitcommit" content="https://github.com/dotnet/EntityFramework.Docs/blob/726b908cc06b720c345cda5f40dfea4d9902dadb/entity-framework/core/what-is-new/ef-core-10.0/whatsnew.md" />
+	
+		<meta name="git_commit_id" content="726b908cc06b720c345cda5f40dfea4d9902dadb" />
+	
+		<meta name="site_name" content="Docs" />
+	
+		<meta name="depot_name" content="MSDN.ef" />
+	
+		<meta name="schema" content="Conceptual" />
+	
+		<meta name="toc_rel" content="../../../toc.json" />
+	
+		<meta name="pdf_url_template" content="https://learn.microsoft.com/pdfstore/en-us/MSDN.ef/{branchName}{pdfName}" />
+	
+		<meta name="feedback_help_link_type" content="" />
+	
+		<meta name="feedback_help_link_url" content="" />
+	
+		<meta name="word_count" content="4169" />
+	
+		<meta name="asset_id" content="core/what-is-new/ef-core-10.0/whatsnew" />
+	
+		<meta name="moniker_range_name" content="" />
+	
+		<meta name="item_type" content="Content" />
+	
+		<meta name="source_path" content="entity-framework/core/what-is-new/ef-core-10.0/whatsnew.md" />
+	
+		<meta name="previous_tlsh_hash" content="8A280292A61DCA10FF821E5B7C6BF6A056F0C08AFEF01AD804396AA2E50A3D679B596EFEEB13B344633106871292A14E92C2E72DD1BC33755A516C6CC37C2041934D3BB7E9" />
+	
+		<meta name="github_feedback_content_git_url" content="https://github.com/dotnet/EntityFramework.Docs/blob/main/entity-framework/core/what-is-new/ef-core-10.0/whatsnew.md" />
+	
+		<meta name="markdown_url" content="https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-10.0/whatsnew?accept=text/markdown" />
+	 
+		<meta name="cmProducts" content="https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/12ed19f9-ebdf-4c8a-8bcd-7a681836774d" data-source="generated" />
+	
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/cbe4ca68-43ac-4375-aba5-5945a6394c20" data-source="generated" />
+	
+		<meta name="cmProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/56a03cf0-cabf-4e70-800b-dcb9ff39361c" data-source="generated" />
+	
+		<meta name="spProducts" content="https://microsoft-devrel.poolparty.biz/DevRelOfferingOntology/3a764584-4f97-452b-8f1d-36f19b12f6ae" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/ced846cc-6a3c-4c8f-9dfb-3de0e90e2742" data-source="generated" />
+	
+		<meta name="spProducts" content="https://authoring-docs-microsoft.poolparty.biz/devrel/1ca0db39-5d2f-4866-9e04-a7fe05b37dd8" data-source="generated" />
+	
+
+			<!-- Apply persisted/system theme before first paint to prevent wrong-theme flash when scripts are deferred. -->
+			<script id="theme-preference">
+				(function () {
+			try {
+				var stored = localStorage.getItem('theme');
+				var theme = /^(light|dark|high-contrast)$/.test(stored)
+					? stored
+					: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.classList.add('theme-' + theme);
+			} catch (e) {}
+		})();;
+			</script>
+
+			<script id="atlas-layout-preferences">
+				(function () {
+			try {
+				var state = JSON.parse(localStorage.getItem('atlas-layout-preferences') || '{}');
+				var view = state["docs-layout-persistence"] || {};
+				var excludesKey = "";
+				var blocked = {};
+				if (excludesKey) {
+					var exclusions = JSON.parse(localStorage.getItem('atlas-layout-exclusions') || '{}');
+					if (Object.prototype.hasOwnProperty.call(exclusions, excludesKey)) {
+						var scoped = exclusions[excludesKey];
+						if (scoped) {
+							if (typeof scoped === 'object') blocked = scoped;
+						}
+					}
+				}
+				var html = document.documentElement;
+				for (var c in view) {
+					if (Object.prototype.hasOwnProperty.call(blocked, c)) continue;
+					if (view[c]) html.classList.add(c);
+					else html.classList.remove(c);
+				}
+			} catch (e) {}
+		})();;
+			</script>
+
+			<!-- assets and js globals -->
+			
+			<link rel="stylesheet" href="/static/assets/0.4.03622.8401-77f07d86/styles/site.css" />
+			
+			<script src="https://wcpstatic.microsoft.com/mscc/lib/v2/wcp-consent.js"></script>
+			<!-- Keep this URL in sync with oneDSScriptSelector in instrumentation/one-ds.ts. -->
+			<script async src="https://js.monitor.azure.com/scripts/c/ms.jsll-4.min.js"></script>
+
+			<!-- msdocs global object -->
+			<script id="msdocs-script">
+		var msDocs = {
+  "environment": {
+    "accessLevel": "online",
+    "azurePortalHostname": "portal.azure.com",
+    "reviewFeatures": false,
+    "supportLevel": "production",
+    "systemContent": true,
+    "siteName": "learn",
+    "legacyHosting": false
+  },
+  "data": {
+    "contentLocale": "en-us",
+    "contentDir": "ltr",
+    "userLocale": "en-us",
+    "userDir": "ltr",
+    "pageTemplate": "Conceptual",
+    "layoutStateStorageKey": "docs-layout-persistence",
+    "brand": "",
+    "context": {},
+    "standardFeedback": false,
+    "showFeedbackReport": false,
+    "feedbackHelpLinkType": "",
+    "feedbackHelpLinkUrl": "",
+    "feedbackSystem": "OpenSource",
+    "feedbackGitHubRepo": "dotnet/EntityFramework.Docs",
+    "feedbackProductUrl": "https://github.com/dotnet/efcore/issues/new/choose",
+    "extendBreadcrumb": false,
+    "isEditDisplayable": true,
+    "isPrivateUnauthorized": false,
+    "hideViewSource": false,
+    "isPermissioned": false,
+    "hasRecommendations": true,
+    "openSourceFeedbackIssueUrl": "https://github.com/dotnet/EntityFramework.Docs/issues/new?template=z-customer-feedback.yml",
+    "openSourceFeedbackIssueTitle": ""
+  },
+  "functions": {}
+};;
+	</script>
+
+			<!-- base scripts, msdocs global should be before this -->
+			<script
+				src="/static/assets/0.4.03622.8401-77f07d86/scripts/en-us/index-docs.js"
+				async
+			></script>
+			
+
+			<!-- json-ld -->
+			
+		</head>
+	
+			<body
+				id="body"
+				data-bi-name="body"
+				class="layout-body "
+				lang="en-us"
+				dir="ltr"
+			>
+				<header class="layout-body-header background-color-body-medium">
+		<div class="header-holder has-default-focus">
+			
+		<a
+			href="#main"
+			
+			style="z-index: 1070"
+			class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body"
+			
+		>
+			Skip to main content
+		</a>
+	
+		<a
+			href="#"
+			data-skip-to-ask-learn
+			style="z-index: 1070"
+			class="outline-color-text visually-hidden-until-focused position-fixed inner-focus focus-visible top-0 left-0 right-0 padding-xs text-align-center background-color-body"
+			hidden
+		>
+			Skip to Ask Learn chat experience
+		</a>
+	
+
+			<div hidden id="cookie-consent-holder" data-test-id="cookie-consent-container"></div>
+			<!-- Unsupported browser warning -->
+			<div
+				id="unsupported-browser"
+				style="background-color: white; color: black; padding: 16px; border-bottom: 1px solid grey;"
+				hidden
+			>
+				<div style="max-width: 800px; margin: 0 auto;">
+					<p style="font-size: 24px">This browser is no longer supported.</p>
+					<p style="font-size: 16px; margin-top: 16px;">
+						Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+					</p>
+					<div style="margin-top: 12px;">
+						<a
+							href="https://go.microsoft.com/fwlink/p/?LinkID=2092881 "
+							style="background-color: #0078d4; border: 1px solid #0078d4; color: white; padding: 6px 12px; border-radius: 2px; display: inline-block;"
+						>
+							Download Microsoft Edge
+						</a>
+						<a
+							href="https://learn.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge"
+							style="background-color: white; padding: 6px 12px; border: 1px solid #505050; color: #171717; border-radius: 2px; display: inline-block;"
+						>
+							More info about Internet Explorer and Microsoft Edge
+						</a>
+					</div>
+				</div>
+			</div>
+			<!-- site header -->
+			<div
+				id="ms--site-header"
+				data-test-id="site-header-wrapper"
+				itemscope="itemscope"
+				itemtype="http://schema.org/Organization"
+			>
+				<div
+					id="ms--mobile-nav"
+					class="site-header display-none-tablet padding-inline-none gap-none"
+					data-bi-name="mobile-header"
+					data-test-id="mobile-header"
+				></div>
+				<div
+					id="ms--primary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L1-header"
+					data-test-id="primary-header"
+				></div>
+				<div
+					id="ms--secondary-nav"
+					class="site-header display-none display-flex-tablet"
+					data-bi-name="L2-header"
+					data-test-id="secondary-header"
+					
+				></div>
+			</div>
+			
+		<!-- banner -->
+		<div data-banner>
+			<div id="disclaimer-holder"></div>
+			
+		</div>
+		<!-- banner end -->
+	
+		</div>
+	</header>
+				 <section
+					id="layout-body-menu"
+					class="layout-body-menu border-right display-flex background-color-body-medium"
+					data-bi-name="menu"
+			  >
+					
+		<div
+			id="left-container"
+			class="left-container display-none padding-none display-block-tablet width-full display-none-until-layout-restored"
+			data-toc-container="true"
+		>
+			<div
+				id="ms--toc-content"
+				class="padding-left-sm padding-right-none padding-bottom-sm height-full"
+			>
+				<nav
+					id="affixed-left-container"
+					class="margin-top-xxs-tablet position-sticky display-flex flex-direction-column width-full"
+					aria-label="Primary"
+					data-bi-name="left-toc"
+					role="navigation"
+				>
+					<div
+						id="ms--collapsible-toc-header"
+						class="display-flex flex-direction-row-reverse justify-content-center align-items-center margin-bottom-xxs margin-right-xxs"
+					>
+						<button
+							type="button"
+							class="button button-clear button-sm inner-focus"
+							data-collapsible-toc-toggle
+							aria-expanded="true"
+							hidden
+							aria-controls="ms--toc-content"
+							aria-label="Table of contents"
+						>
+							<span class="icon icon-mirrored-rtl" aria-hidden="true">
+								<span
+									class="docon docon-panel-left-contract display-none-layout-menu-collapsed"
+								></span>
+								<span
+									class="docon docon-panel-left-expand display-none display-inline-layout-menu-collapsed"
+								></span>
+							</span>
+						</button>
+						<div
+							id="ms--collapsible-toc-moniker-slot"
+							class="flex-grow-1 display-none-layout-menu-collapsed"
+						></div>
+					</div>
+				</nav>
+			</div>
+		</div>
+	
+			  </section>
+
+				<main
+					id="main"
+					role="main"
+					class="layout-body-main "
+					data-bi-name="content"
+					lang="en-us"
+					dir="ltr"
+				>
+					
+			<div
+		id="ms--content-header"
+		class="content-header default-focus border-bottom-none"
+		data-bi-name="content-header"
+	>
+		<div class="content-header-controls margin-xxs margin-inline-sm-tablet">
+			<button
+				type="button"
+				class="contents-button button button-sm margin-right-xxs"
+				data-bi-name="contents-expand"
+				aria-haspopup="true"
+				data-contents-button
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-menu"></span></span>
+				<span class="contents-expand-title"> Table of contents </span>
+			</button>
+			<button
+				type="button"
+				class="ap-collapse-behavior ap-expanded button button-sm"
+				data-bi-name="ap-collapse"
+				aria-controls="action-panel"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-exit-mode"></span></span>
+				<span>Exit editor mode</span>
+			</button>
+		</div>
+	</div> 
+		<div
+			id="action-panel"
+			role="region"
+			aria-label="Action Panel"
+			class="action-panel"
+			tabindex="-1"
+		></div>
+	
+			<div
+				data-main-column
+				class="reading-width margin-inline-auto layout-padding padding-top-none padding-top-sm-tablet padding-bottom-sm"
+			>
+				<div>
+					
+		<div id="article-header" class="background-color-body margin-bottom-xs display-none-print">
+			<div class="display-flex align-items-center justify-content-space-between">
+				
+		<details
+			id="article-header-breadcrumbs-overflow-popover"
+			class="popover popover-left"
+			data-for="article-header-breadcrumbs"
+		>
+			<summary
+				class="button button-clear button-primary button-sm inner-focus"
+				aria-label="All breadcrumbs"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-more"></span>
+				</span>
+			</summary>
+			<div id="article-header-breadcrumbs-overflow" class="popover-content"></div>
+		</details>
+
+		<bread-crumbs
+			id="article-header-breadcrumbs"
+			role="group"
+			aria-label="Breadcrumbs"
+			data-test-id="article-header-breadcrumbs"
+			class="overflow-hidden flex-grow-1 margin-right-sm margin-right-md-tablet margin-right-lg-desktop margin-left-negative-xxs padding-left-xxs"
+		></bread-crumbs>
+	 
+		<div
+			id="article-header-page-actions"
+			class="opacity-none margin-left-auto display-flex flex-wrap-no-wrap align-items-stretch"
+		>
+			
+		<button
+			class="button button-sm border-none inner-focus display-none-tablet flex-shrink-0 "
+			data-bi-name="ask-learn-assistant-entry"
+			data-test-id="ask-learn-assistant-modal-entry-mobile"
+			data-ask-learn-modal-entry
+			
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-none display-inline-flex-tablet display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-modal-entry-tablet"
+			data-ask-learn-modal-entry
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn "
+			data-bi-name="ask-learn-assistant-entry"
+			
+			data-test-id="ask-learn-assistant-flyout-entry"
+			data-ask-learn-flyout-entry
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	 
+
+			<details class="popover popover-right" id="article-header-page-actions-overflow">
+				<summary
+					class="justify-content-flex-start button button-clear button-sm button-primary inner-focus"
+					aria-label="More actions"
+					aria-expanded="false"
+					title="More actions"
+				>
+					<span class="icon" aria-hidden="true">
+						<span class="docon docon-more-vertical"></span>
+					</span>
+				</summary>
+				<div class="popover-content">
+					
+		<button
+			type="button"
+			id="ms--focus-mode-button"
+			data-focus-mode
+			data-bi-name="focus-mode-entry"
+			data-page-action-item="overflow-all"
+			data-popover-close
+			class="button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus display-none display-inline-flex-tablet"
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-glasses"></span>
+			</span>
+			<span>Reading mode</span>
+		</button>
+	 
+		<button
+			data-page-action-item="overflow-mobile"
+			type="button"
+			class="display-block-layout-menu-collapsed button-block button-sm inner-focus button button-clear display-none-tablet justify-content-flex-start text-align-left"
+			data-bi-name="contents-expand"
+			data-contents-button
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true"
+				><span class="docon docon-editor-list-bullet"></span
+			></span>
+			<span class="contents-expand-title">Table of contents</span>
+		</button>
+	 
+		<a
+			id="lang-link-overflow"
+			class="button-sm inner-focus button button-clear button-block justify-content-flex-start text-align-left"
+			data-bi-name="language-toggle"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-read-in-link
+			href="#"
+			hidden
+		>
+			<span class="icon" aria-hidden="true" data-read-in-link-icon>
+				<span class="docon docon-locale-globe"></span>
+			</span>
+			<span data-read-in-link-text>Read in English</span>
+		</a>
+	
+					
+		<button
+			type="button"
+			class="collection button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus"
+			data-list-type="collection"
+			data-bi-name="collection"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="collection-status">Add</span>
+		</button>
+	 
+		<button
+			type="button"
+			class="collection button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+			data-list-type="plan"
+			data-bi-name="plan"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			data-popover-close
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-circle-addition"></span>
+			</span>
+			<span class="plan-status">Add to Plans</span>
+		</button>
+	 
+					
+		<a
+			data-contenteditbtn
+			class="button button-clear button-block button-sm inner-focus justify-content-flex-start text-align-left text-decoration-none"
+			data-bi-name="edit"
+			data-page-action-item="overflow-all"
+			data-check-hidden="true"
+			
+			href="https://github.com/dotnet/EntityFramework.Docs/blob/main/entity-framework/core/what-is-new/ef-core-10.0/whatsnew.md"
+			data-original_content_git_url="https://github.com/dotnet/EntityFramework.Docs/blob/live/entity-framework/core/what-is-new/ef-core-10.0/whatsnew.md"
+			data-original_content_git_url_template="{repo}/blob/{branch}/entity-framework/core/what-is-new/ef-core-10.0/whatsnew.md"
+			data-pr_repo=""
+			data-pr_branch=""
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-edit-outline"></span>
+			</span>
+			<span>Edit</span>
+		</a>
+	  
+		<hr class="margin-block-xxs" />
+		
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="copy-markdown"
+					data-page-action-item="overflow-all"
+					data-copy-markdown
+					data-copy-state="idle"
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span data-show-when="idle" class="docon docon-code-lang"></span>
+						<span data-show-when="loading" class="loader" hidden></span>
+						<span data-show-when="success" class="docon docon-check-mark" hidden></span>
+					</span>
+					<span>Copy Markdown</span>
+				</button>
+		   
+				<button
+					class="button button-block button-clear button-sm justify-content-flex-start text-align-left inner-focus"
+					type="button"
+					data-bi-name="print"
+					data-page-action-item="overflow-all"
+					data-popover-close
+					data-print-page
+					data-check-hidden="true"
+				>
+					<span class="icon color-primary" aria-hidden="true">
+						<span class="docon docon-print"></span>
+					</span>
+					<span>Print</span>
+				</button>
+		  
+	
+				</div>
+			</details>
+		</div>
+	
+			</div>
+		</div>
+	  
+		<!-- privateUnauthorizedTemplate is hidden by default -->
+		<div unauthorized-private-section data-bi-name="permission-content-unauthorized-private" hidden>
+			<hr class="hr margin-top-xs margin-bottom-sm" />
+			<div class="notification notification-info">
+				<div class="notification-content">
+					<p class="margin-top-none notification-title">
+						<span class="icon" aria-hidden="true"
+							><span class="docon docon-exclamation-circle-solid"></span
+						></span>
+						<span>Note</span>
+					</p>
+					<p class="margin-top-none authentication-determined not-authenticated">
+						Access to this page requires authorization. You can try <a class="docs-sign-in" href="#" data-bi-name="permission-content-sign-in">signing in</a> or <a  class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+					<p class="margin-top-none authentication-determined authenticated">
+						Access to this page requires authorization. You can try <a class="docs-change-directory" data-bi-name="permisson-content-change-directory">changing directories</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	
+					<div class="content"><h1 id="whats-new-in-ef-core-10">What's New in EF Core 10</h1></div>
+					
+		<div
+			id="article-metadata"
+			data-bi-name="article-metadata"
+			data-test-id="article-metadata"
+			class="page-metadata-container display-flex gap-xxs justify-content-space-between align-items-center flex-wrap-wrap"
+		>
+			 
+				<div
+					id="user-feedback"
+					class="margin-block-xxs display-none display-none-print"
+					hidden
+					data-hide-on-archived
+				>
+					
+		<button
+			id="user-feedback-button"
+			data-test-id="conceptual-feedback-button"
+			class="button button-sm button-clear button-primary display-none"
+			type="button"
+			data-bi-name="user-feedback-button"
+			data-user-feedback-button
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-like"></span>
+			</span>
+			<span>Feedback</span>
+		</button>
+	
+				</div>
+		  
+		</div>
+	 
+		<div data-id="ai-summary" class="display-none-print">
+			<div id="ms--ai-summary-cta" class="margin-top-xs display-flex align-items-center">
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-sparkle-fill gradient-text-vivid"></span>
+				</span>
+				<button
+					id="ms--ai-summary"
+					type="button"
+					class="tag tag-sm tag-suggestion margin-left-xxs"
+					data-test-id="ai-summary-cta"
+					data-bi-name="ai-summary-cta"
+					data-an="ai-summary"
+				>
+					<span class="ai-summary-cta-text">
+						Summarize this article for me
+					</span>
+				</button>
+			</div>
+			<!-- Slot where the client will render the summary card after the user clicks the CTA -->
+			<div id="ms--ai-summary-header" class="margin-top-xs"></div>
+		</div>
+	 
+		<nav
+			id="center-doc-outline"
+			class="doc-outline display-none-desktop display-none-print margin-bottom-sm"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h2 id="ms--in-this-article" class="title is-6 margin-block-xs">
+				In this article
+			</h2>
+		</nav>
+	 <div class="content"><p>EF Core 10.0 (EF10) was released in November 2025 and is a Long Term Support (LTS) release. EF10 will be supported until November 10, 2028.</p>
+<div class="TIP">
+<p>Tip</p>
+<p>You can run and debug into the samples by <a href="https://github.com/dotnet/EntityFramework.Docs" data-linktype="external">downloading the sample code from GitHub</a>. Each section below links to the source code specific to that section.</p>
+</div>
+<p>EF10 requires the .NET 10 SDK to build and requires the .NET 10 runtime to run. EF10 will not run on earlier .NET versions, and will not run on .NET Framework.</p>
+<p>The below release notes list the major improvements in the release; <a href="https://github.com/dotnet/efcore/issues?q=is%3Aissue%20milestone%3A10.0.0" data-linktype="external">the full list of issues for the release can be found here</a>.</p>
+<p><a name="sql-server"></a></p>
+<h2 id="azure-sql-and-sql-server">Azure SQL and SQL Server</h2>
+<p><a name="sql-server-vector-search"></a></p>
+<h3 id="vector-search-support">Vector search support</h3>
+<p>EF 10 brings full support for the recently-introduced <a href="/en-us/sql/t-sql/data-types/vector-data-type" data-linktype="absolute-path">vector data type</a> and its supporting <a href="/en-us/sql/t-sql/functions/vector-distance-transact-sql" data-linktype="absolute-path"><code>VECTOR_DISTANCE()</code></a> function, available on Azure SQL Database and on SQL Server 2025. The vector data type allows storing <em>embeddings</em>, which are representation of meaning that can be efficiently searched over for similarity, powering AI workloads such as semantic search and retrieval-augmented generation (RAG).</p>
+<p>To use the <code>vector</code> data type, simply add a .NET property of type <code>SqlVector&lt;float&gt;</code> to your entity type:</p>
+<pre><code class="lang-c#">public class Blog
+{
+    // ...
+
+    [Column(TypeName = "vector(1536)")]
+    public SqlVector&lt;float&gt; Embedding { get; set; }
+}
+</code></pre>
+<p>Then, insert embedding data by populating the Embedding property and calling <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.dbcontext.savechangesasync" class="no-loc" data-linktype="absolute-path">SaveChangesAsync</a> as usual:</p>
+<pre><code class="lang-c#">IEmbeddingGenerator&lt;string, Embedding&lt;float&gt;&gt; embeddingGenerator = /* Set up your preferred embedding generator */;
+
+var embedding = await embeddingGenerator.GenerateVectorAsync("Some text to be vectorized");
+context.Blogs.Add(new Blog
+{
+    Name = "Some blog",
+    Embedding = new SqlVector&lt;float&gt;(embedding)
+});
+await context.SaveChangesAsync();
+</code></pre>
+<p>Finally, use the <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.sqlserverdbfunctionsextensions.vectordistance" class="no-loc" data-linktype="absolute-path">VectorDistance</a> <a href="/en-us/sql/t-sql/functions/vector-distance-transact-sql" data-linktype="absolute-path">function</a> in your LINQ queries to perform similarity search for a given user query:</p>
+<pre><code class="lang-c#">var sqlVector = /* some user query which we should search for similarity */;
+var topSimilarBlogs = context.Blogs
+    .OrderBy(b =&gt; EF.Functions.VectorDistance("cosine", b.Embedding, sqlVector))
+    .Take(3)
+    .ToListAsync();
+</code></pre>
+<p>For more information on vector search, <a href="../../providers/sql-server/vector-search" data-linktype="relative-path">see the documentation</a>.</p>
+<p><a name="sql-server-json-type"></a></p>
+<h3 id="json-type-support">JSON type support</h3>
+<p>EF 10 also fully supports the new <a href="/en-us/sql/t-sql/data-types/json-data-type" data-linktype="absolute-path">json data type</a>, also available on Azure SQL Database and on SQL Server 2025. While SQL Server has included JSON functionality for several versions, the data itself was stored in plain textual columns in the database; the new data type provides significant efficiency improvements and a safer way to store and interact with JSON.</p>
+<p>With EF 10, if you've configured EF with <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.sqlserverdbcontextoptionsextensions.useazuresql" class="no-loc" data-linktype="absolute-path">UseAzureSql</a> or with a compatibility level of 170 or higher (SQL Server 2025), EF automatically defaults to using the new JSON data type. For example, the following entity type has a primitive collection (Tags, an array of strings) and Details (mapped as a complex type):</p>
+<pre><code class="lang-c#">public class Blog
+{
+    public int Id { get; set; }
+
+    public string[] Tags { get; set; }
+    public required BlogDetails Details { get; set; }
+}
+
+public class BlogDetails
+{
+    public string? Description { get; set; }
+    public int Viewers { get; set; }
+}
+
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    modelBuilder.Entity&lt;Blog&gt;().ComplexProperty(b =&gt; b.Details, b =&gt; b.ToJson());
+}
+</code></pre>
+<p>EF 10 creates the following table for the above:</p>
+<pre><code class="lang-sql">CREATE TABLE [Blogs] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(max) NOT NULL,
+    [Tags] json NOT NULL,
+    [Details] json NOT NULL,
+    CONSTRAINT [PK_Blogs] PRIMARY KEY ([Id])
+);
+</code></pre>
+<p>LINQ querying is fully supported as well. For example, the following filters for blogs with more than 3 viewers:</p>
+<pre><code class="lang-c#">var highlyViewedBlogs = await context.Blogs.Where(b =&gt; b.Details.Viewers &gt; 3).ToListAsync();
+</code></pre>
+<p>This produces the following SQL, making use of the new <code>JSON_VALUE()</code> <code>RETURNING</code> clause:</p>
+<pre><code class="lang-sql">SELECT [b].[Id], [b].[Name], [b].[Tags], [b].[Details]
+FROM [Blogs] AS [b]
+WHERE JSON_VALUE([b].[Details], '$.Viewers' RETURNING int) &gt; 3
+</code></pre>
+<p>Note that if your EF application already uses JSON via <code>nvarchar</code> columns, these columns will be automatically changed to <code>json</code> with the first migration. You can opt out of this by manually setting the column type to <code>nvarchar(max)</code>, or configuring a compatibility level lower than 170.</p>
+<p><a name="default-constraint-names"></a></p>
+<h3 id="custom-default-constraint-names">Custom default constraint names</h3>
+<p>EF 10 now allows you to specify a name for default constraints using <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.relationalpropertybuilderextensions.hasdefaultvaluesql" class="no-loc" data-linktype="absolute-path">HasDefaultValueSql</a>, rather than letting the database generate them:</p>
+<pre><code class="lang-c#">protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    modelBuilder.Entity&lt;Post&gt;()
+        .Property(p =&gt; b.CreatedDate)
+        .HasDefaultValueSql("GETDATE()", "DF_Post_CreatedDate");
+}
+</code></pre>
+<p>You can also enable automatic naming by EF of all default constraints using <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.sqlservermodelbuilderextensions.usenameddefaultconstraints" class="no-loc" data-linktype="absolute-path">UseNamedDefaultConstraints</a>:</p>
+<pre><code class="lang-c#">protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    modelBuilder.UseNamedDefaultConstraints();
+}
+</code></pre>
+<div class="NOTE">
+<p>Note</p>
+<p>If you have existing migrations, the next migration you add will rename every single default constraint in your model.</p>
+</div>
+<p><a name="cosmos"></a></p>
+<h2 id="azure-cosmos-db-for-nosql">Azure Cosmos DB for NoSQL</h2>
+<p><a name="full-text-search-support"></a></p>
+<h3 id="full-text-search-support">Full-text search support</h3>
+<p>Azure Cosmos DB now offers support for <a href="/en-us/azure/cosmos-db/gen-ai/full-text-search" data-linktype="absolute-path">full-text search</a>. It enables efficient and effective text searches, as well as evaluating the relevance of documents to a given search query. It can be used in combination with vector search to improve the accuracy of responses in some AI scenarios.
+EF Core 10 is adding support for this feature allowing for modeling the database with full-text search enabled properties and using full-text search functions inside queries targeting Azure Cosmos DB.</p>
+<p>Here is a basic EF model configuration enabling full-text search on one of the properties:</p>
+<pre><code class="lang-c#">public class Blog
+{
+    ...
+
+    public string Contents { get; set; }
+}
+
+public class BloggingContext
+{
+    ...
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity&lt;Blog&gt;(b =&gt;
+        {
+            b.Property(x =&gt; x.Contents).EnableFullTextSearch();
+            b.HasIndex(x =&gt; x.Contents).IsFullTextIndex();
+        });
+    }
+}
+</code></pre>
+<p>Once the model is configured, we can use full-text search operations in queries using methods provided in <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.ef.functions" class="no-loc" data-linktype="absolute-path">Functions</a>:</p>
+<pre><code class="lang-c#">var cosmosBlogs = await context.Blogs.Where(x =&gt; EF.Functions.FullTextContains(x.Contents, "cosmos")).ToListAsync();
+</code></pre>
+<p>The following full-text operations are currently supported: <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.cosmosdbfunctionsextensions.fulltextcontains" class="no-loc" data-linktype="absolute-path">FullTextContains</a>, <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.cosmosdbfunctionsextensions.fulltextcontainsall" class="no-loc" data-linktype="absolute-path">FullTextContainsAll</a>, <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.cosmosdbfunctionsextensions.fulltextcontainsany" class="no-loc" data-linktype="absolute-path">FullTextContainsAny</a>, <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.cosmosdbfunctionsextensions.fulltextscore" class="no-loc" data-linktype="absolute-path">FullTextScore</a>. See the Azure Cosmos DB documentation for details: <a href="/en-us/azure/cosmos-db/nosql/query/fulltextcontains" data-linktype="absolute-path"><code>FullTextContains</code></a>, <a href="/en-us/azure/cosmos-db/nosql/query/fulltextcontainsall" data-linktype="absolute-path"><code>FullTextContainsAll</code></a>, <a href="/en-us/azure/cosmos-db/nosql/query/fulltextcontainsany" data-linktype="absolute-path"><code>FullTextContainsAny</code></a>, <a href="/en-us/azure/cosmos-db/nosql/query/fulltextscore" data-linktype="absolute-path"><code>FullTextScore</code></a>.</p>
+<p>For more information on Cosmos full-text search, see the <a href="../../providers/cosmos/full-text-search" data-linktype="relative-path">documentation</a>.</p>
+<h3 id="hybrid-search">Hybrid search</h3>
+<p>EF Core now supports <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.cosmosdbfunctionsextensions.rrf" class="no-loc" data-linktype="absolute-path">Rrf</a> (<a href="/en-us/azure/cosmos-db/nosql/query/rrf" data-linktype="absolute-path">Reciprocal Rank Fusion</a>) function, which combines vector similarity search and full-text search (i.e. hybrid search). Here is an example query using hybrid search:</p>
+<pre><code class="lang-c#">float[] myVector = /* generate vector data from text, image, etc. */
+var hybrid = await context.Blogs.OrderBy(x =&gt; EF.Functions.Rrf(
+        EF.Functions.FullTextScore(x.Contents, "database"), 
+        EF.Functions.VectorDistance(x.Vector, myVector)))
+    .Take(10)
+    .ToListAsync();
+</code></pre>
+<p>For more information on Cosmos hybrid search, <a href="../../providers/cosmos/full-text-search#hybrid-search" data-linktype="relative-path">see the documentation</a>.</p>
+<h3 id="vector-similarity-search-exits-preview">Vector similarity search exits preview</h3>
+<p>In EF9 we added experimental support for <a href="../ef-core-9.0/whatsnew#vector-similarity-search-preview" data-linktype="relative-path">vector similarity search</a>. In EF Core 10, vector similarity search support is no longer experimental. We have also made some improvements to the feature:</p>
+<ul>
+<li>EF Core can now generate containers with vector properties defined on owned reference entities. Containers with vector properties defined on owned collections still have to be created by other means. However, they can be used in queries.</li>
+<li>Model building APIs have been renamed. A vector property can now be configured using the <code>IsVectorProperty</code> method, and vector index can be configured using the <code>IsVectorIndex</code> method.</li>
+</ul>
+<p>For more information on Cosmos vector search, <a href="../../providers/cosmos/vector-search" data-linktype="relative-path">see the documentation</a>.</p>
+<p><a name="improved-model-evolution"></a></p>
+<h3 id="improved-experience-when-evolving-the-model">Improved experience when evolving the model</h3>
+<p>In previous versions of EF Core, evolving the model when using Azure Cosmos DB was quite painful. Specifically, when adding a new required property to the entity, EF would no longer be able to materialize that entity. The reason was that EF expected a value for the new property (since it was required), but the document created before the change didn't contain those values. The workaround was to mark the property as optional first, manually add default values for the property, and only then change it to required.</p>
+<p>In EF 10 we improved this experience - EF will now materialize a default value for a required property, if no data is present for it in the document, rather than throw.</p>
+<p><a name="other-cosmos-improvements"></a></p>
+<h2 id="other-cosmos-improvements">Other Cosmos improvements</h2>
+<ul>
+<li>Use ExecutionStrategy for query execution (for retrying) (<a href="https://github.com/dotnet/efcore/issues/35692" data-linktype="external">#35692</a>).</li>
+</ul>
+<p><a name="complex-types"></a></p>
+<h2 id="complex-types">Complex types</h2>
+<p>Complex types are used to model types which are contained within your entity types and have no identity of their own; while entity types are (usually) mapped to a database table, complex types can be mapped to columns in their container table ("table splitting"), or to a single JSON column. Complex types introduce document modeling techniques, which can bring substantial performance benefits as traditional JOINs are avoided, and can make your database modeling much simpler and more natural.</p>
+<div class="TIP">
+<p>Tip</p>
+<p>For comprehensive documentation on complex types, see <a href="../../modeling/complex-types" data-linktype="relative-path">Complex types</a>.</p>
+</div>
+<h3 id="table-splitting">Table splitting</h3>
+<p>For example, the following maps a customer's addresses as complex types:</p>
+<pre><code class="lang-c#">modelBuilder.Entity&lt;Customer&gt;(b =&gt;
+{
+    b.ComplexProperty(c =&gt; c.ShippingAddress);
+    b.ComplexProperty(c =&gt; c.BillingAddress);
+});
+</code></pre>
+<p>On relational database, this causes the addresses to be mapped to additional columns in the main <code>Customers</code> table:</p>
+<pre><code class="lang-sql">CREATE TABLE [Customers] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(max) NOT NULL,
+    [BillingAddress_City] nvarchar(max) NOT NULL,
+    [BillingAddress_PostalCode] nvarchar(max) NOT NULL,
+    [BillingAddress_Street] nvarchar(max) NOT NULL,
+    [BillingAddress_StreetNumber] int NOT NULL,
+    [ShippingAddress_City] nvarchar(max) NOT NULL,
+    [ShippingAddress_PostalCode] nvarchar(max) NOT NULL,
+    [ShippingAddress_Street] nvarchar(max) NOT NULL,
+    [ShippingAddress_StreetNumber] int NOT NULL,
+    CONSTRAINT [PK_Customers] PRIMARY KEY ([Id])
+);
+</code></pre>
+<p>Note the difference with the default, traditional relational behavior of mapping the addresses to a separate table and using a foreign key to represent the customer/address relationship.</p>
+<p>While the above was already possible since EF 8, EF 10 adds support for <strong>optional</strong> types:</p>
+<pre><code class="lang-c#">public class Customer
+{
+    ...
+
+    public Address ShippingAddress { get; set; }
+    public Address? BillingAddress { get; set; }
+}
+</code></pre>
+<p>Note that optional complex types currently require at least one required property to be defined on the complex type.</p>
+<h3 id="json">JSON</h3>
+<p>EF 10 now allows mapping complex types to JSON:</p>
+<pre><code class="lang-c#">modelBuilder.Entity&lt;Customer&gt;(b =&gt;
+{
+    b.ComplexProperty(c =&gt; c.ShippingAddress, c =&gt; c.ToJson());
+    b.ComplexProperty(c =&gt; c.BillingAddress, c =&gt; c.ToJson());
+});
+</code></pre>
+<p>This causes EF to map each Address to a single JSON column in the customer table. When using the new SQL Server 2025 JSON column (<a href="#sql-server-json-type" data-linktype="self-bookmark">see above</a>), this causes the following table to be created:</p>
+<pre><code class="lang-sql">CREATE TABLE [Customers] (
+    [Id] int NOT NULL IDENTITY,
+    [Name] nvarchar(max) NOT NULL,
+    [ShippingAddress] json NOT NULL,
+    [BillingAddress] json NULL,
+    CONSTRAINT [PK_Customers] PRIMARY KEY ([Id])
+);
+</code></pre>
+<p>Unlike table splitting, JSON mapping allows collections within the mapped type. You can query and update properties inside your JSON documents just like any other non-JSON property, and perform efficient bulk updating on them via <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.relationalqueryableextensions.executeupdateasync" class="no-loc" data-linktype="absolute-path">ExecuteUpdateAsync</a> (<a href="#execute-update-json" data-linktype="self-bookmark">see release note</a>).</p>
+<h3 id="struct-support">Struct support</h3>
+<p>Complex types also supports mapping .NET structs instead of classes:</p>
+<pre><code class="lang-c#">public struct Address
+{
+    public required string Street { get; set; }
+    public required string City { get; set; }
+    public required string ZipCode { get; set; }
+}
+</code></pre>
+<p>This aligns well with complex types not having an identity of their own, and only being found within entity types which have an identity. However, collections of structs aren't currently supported.</p>
+<h3 id="complex-and-owned-entity-types">Complex and owned entity types</h3>
+<p>Both table splitting and JSON mapping have been supported before EF 10 via owned entity modeling. However, this modeling created quite a few issues stemming from the fact that owned entity types are entity types, and therefore still operate with reference semantics and an identity behind the scenes.</p>
+<p>For example, trying to assign a customer's billing address to be the same as their shipping address fails with owned entity types, since the same entity type can't be referenced more than once:</p>
+<pre><code class="lang-c#">var customer = await context.Customers.SingleAsync(c =&gt; c.Id == someId);
+customer.BillingAddress = customer.ShippingAddress;
+await context.SaveChangesAsync(); // ERROR
+</code></pre>
+<p>In contrast, since complex types have value semantics, assigning them simply copies their properties over, as expected. For the same reasons, bulk assignment of owned entity types is not supported, whereas complex types fully support <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.relationalqueryableextensions.executeupdateasync" class="no-loc" data-linktype="absolute-path">ExecuteUpdateAsync</a> in EF 10 (<a href="#execute-update-json" data-linktype="self-bookmark">see release note</a>).</p>
+<p>Similarly, comparing a customer's shipping and billing addresses in LINQ queries does not work as expected, since entity types are compared by their identities; complex types, on the other hand, are compared by their contents, producing the expected result.</p>
+<p>These issues - as well as various others - make complex types the better choice for modeling JSON and table splitting, and users already using owned entity types for these are advised to switch to complex types.</p>
+<p><a name="linq-and-sql-translation"></a></p>
+<h2 id="linq-and-sql-translation">LINQ and SQL translation</h2>
+<p><a name="parameterized-collection-translation"></a></p>
+<h3 id="improved-translation-for-parameterized-collection">Improved translation for parameterized collection</h3>
+<p>A notoriously difficult problem with relational databases is queries that involve <em>parameterized collections</em>:</p>
+<pre><code class="lang-c#">int[] ids = [1, 2, 3];
+var blogs = await context.Blogs.Where(b =&gt; ids.Contains(b.Id)).ToListAsync();
+</code></pre>
+<p>In the above query, <code>ids</code> is a parameterized collection: the same query can be executed many times, with <code>ids</code> containing different values each time.</p>
+<p>Since relational databases don't typically support sending a collection directly as a parameter, EF version up to 8.0 simply inlined the collection contents into the SQL as constants:</p>
+<pre><code class="lang-sql">SELECT [b].[Id], [b].[Name]
+FROM [Blogs] AS [b]
+WHERE [b].[Id] IN (1, 2, 3)
+</code></pre>
+<p>While this works, it has the unfortunate consequence of generating different SQLs for different collections, causing database plan cache misses and bloat, and creating various performance problems (see <a href="https://github.com/dotnet/efcore/issues/13617" data-linktype="external">#13617</a>, which was the most highly-voted issue in the repo at the time). As a result, EF 8.0 leveraged the introduction of extensive JSON support and changed the translation of parameterized collections to use JSON arrays (<a href="../ef-core-8.0/whatsnew#queries-with-primitive-collections" data-linktype="relative-path">release notes</a>):</p>
+<pre><code class="lang-sql">@__ids_0='[1,2,3]'
+
+SELECT [b].[Id], [b].[Name]
+FROM [Blogs] AS [b]
+WHERE [b].[Id] IN (
+    SELECT [i].[value]
+    FROM OPENJSON(@__ids_0) WITH ([value] int '$') AS [i]
+)
+</code></pre>
+<p>Here, the collection is encoded as a string containing a JSON array, sent as a single parameter and then unpacked using the SQL Server <a href="/en-us/sql/t-sql/functions/openjson-transact-sql" data-linktype="absolute-path"><code>OPENJSON</code></a> function (other databases use similar mechanisms). Since the collection is now parameterized, the SQL stays the same and a single query plan no matter what values the collection contains. Unfortunately, while elegant, this translation also deprives the database query planner of important information on the cardinality (or length) of the collection, and can cause a plan to be chosen that works well for a small - or large - number of elements. As a result, EF Core 9.0 introduced the ability to control which translation strategy to use (<a href="../ef-core-9.0/whatsnew#parameterized-primitive-collections" data-linktype="relative-path">release notes</a>).</p>
+<p>EF 10.0 introduces a new default translation mode for parameterized collections, where each value in the collection is translated into its own scalar parameter:</p>
+<pre><code class="lang-sql">SELECT [b].[Id], [b].[Name]
+FROM [Blogs] AS [b]
+WHERE [b].[Id] IN (@ids1, @ids2, @ids3)
+</code></pre>
+<p>This allows the collection values to change without resulting in different SQLs - solving the plan cache problem - but at the same time provides the query planner with information on the collection cardinality.</p>
+<p>Since different cardinalities still cause different SQLs to be generated, EF also "pads" parameter list. For example, if your <code>ids</code> list contains 8 values, EF generates SQL with 10 parameters:</p>
+<pre><code class="lang-sql">SELECT [b].[Id], [b].[Name]
+FROM [Blogs] AS [b]
+WHERE [b].[Id] IN (@ids1, @ids2, @ids3, @ids4, @ids5, @ids6, @ids7, @ids8, @ids9, @ids10)
+</code></pre>
+<p>The last two parameters <code>@ids9</code> and <code>@ids10</code> are added by EF to reduce the number of SQLs generated, and contain the same value as <code>@ids8</code>, so that the query returns the same result.</p>
+<p>Unfortunately, parameterized collections are a case where EF simply cannot always make the right choice: selecting between multiple parameters (the new default), a single JSON array parameter (with e.g. SQL Server <code>OPENJSON</code>) or multiple inlined constants can require knowledge about the data in your database, and different choices may work better for different queries. As a result, EF exposes full control to the user to control the translation strategy, both at the global configuration level:</p>
+<pre><code class="lang-c#">protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    =&gt; optionsBuilder
+        .UseSqlServer("&lt;CONNECTION STRING&gt;", o =&gt; o.UseParameterizedCollectionMode(ParameterTranslationMode.Constant));
+</code></pre>
+<p>... and at the per-query level:</p>
+<pre><code class="lang-c#">var blogs = await context.Blogs.Where(b =&gt; EF.Constant(ids).Contains(b.Id)).ToListAsync();
+</code></pre>
+<h3 id="support-for-the-net-10-leftjoin-and-rightjoin-operators">Support for the .NET 10 <code>LeftJoin</code> and <code>RightJoin</code> operators</h3>
+<p><code>LEFT JOIN</code> is a common and useful operation when working with EF Core. In previous versions, implementing <code>LEFT JOIN</code> in LINQ was quite complicated, requiring <code>SelectMany</code>, <code>GroupJoin</code> and <code>DefaultIfEmpty</code> operations <a href="/en-us/dotnet/csharp/linq/standard-query-operators/join-operations#perform-left-outer-joins" data-linktype="absolute-path">in a particular configuration</a>.</p>
+<p>.NET 10 adds first-class LINQ support for <code>LeftJoin</code> method, making those queries much simpler to write. EF Core recognizes the new method, so it can be used in EF LINQ queries instead of the old construct:</p>
+<pre><code class="lang-C#">var query = context.Students
+    .LeftJoin(
+        context.Departments,
+        student =&gt; student.DepartmentID,
+        department =&gt; department.ID,
+        (student, department) =&gt; new 
+        { 
+            student.FirstName,
+            student.LastName,
+            Department = department.Name ?? "[NONE]"
+        });
+</code></pre>
+<div class="NOTE">
+<p>Note</p>
+<p>EF 10 also supports the analogous <code>RightJoin</code> operator, which keeps all the data from the second collection and only the matching data from the first collection. EF 10 translates this to <code>RIGHT JOIN</code> operation in the database.</p>
+</div>
+<p>Unfortunately, C# query syntax (<code>from x select x.Id</code>) doesn't yet support expressing left/right join operations in this way.</p>
+<p>See <a href="https://github.com/dotnet/efcore/issues/12793" data-linktype="external">#12793</a> and <a href="https://github.com/dotnet/efcore/issues/35367" data-linktype="external">#35367</a> for more details.</p>
+<h3 id="more-consistent-ordering-for-split-queries">More consistent ordering for split queries</h3>
+<p>Split queries can be essential to avoid performance issues associated with JOINs, such as the so-called "cartesian explosion" effect (see <a href="../../querying/single-split-queries" data-linktype="relative-path">Single vs. Split Queries</a> to learn more). However, since split queries loads related data in separate SQL queries, consistency issues can arise, possibly leading to non-deterministic, hard-to-detect data corruption.</p>
+<p>For example, consider the following query:</p>
+<pre><code class="lang-C#">var blogs = await context.Blogs
+    .AsSplitQuery()
+    .Include(b =&gt; b.Posts)
+    .OrderBy(b =&gt; b.Name)
+    .Take(2)
+    .ToListAsync();
+</code></pre>
+<p>Prior to EF10, the following two SQL queries were generated:</p>
+<pre><code class="lang-sql">SELECT TOP(@__p_0) [b].[Id], [b].[Name]
+FROM [Blogs] AS [b]
+ORDER BY [b].[Name], [b].[Id]
+
+SELECT [p].[Id], [p].[BlogId], [p].[Title], [b0].[Id]
+FROM (
+    SELECT TOP(@__p_0) [b].[Id], [b].[Name]
+    FROM [Blogs] AS [b]
+    ORDER BY [b].[Name]
+) AS [b0]
+INNER JOIN [Post] AS [p] ON [b0].[Id] = [p].[BlogId]
+ORDER BY [b0].[Name], [b0].[Id]
+</code></pre>
+<p>Note that the first query (the one reading Blogs) is integrated as a subquery within the second (the one reading Posts). However, the ordering within the subquery omits the <code>Id</code> column, leading to possible incorrect data being returned.</p>
+<p>EF10 fixes this by ensuring that the ordering is consistent across the queries:</p>
+<pre><code class="lang-sql">SELECT [p].[Id], [p].[BlogId], [p].[Title], [b0].[Id]
+FROM (
+    SELECT TOP(@p) [b].[Id], [b].[Name]
+    FROM [Blogs] AS [b]
+    ORDER BY [b].[Name], [b].[Id]
+) AS [b0]
+INNER JOIN [Post] AS [p] ON [b0].[Id] = [p].[BlogId]
+ORDER BY [b0].[Name], [b0].[Id]
+</code></pre>
+<p><a name="other-query-improvements"></a></p>
+<h3 id="other-query-improvements">Other query improvements</h3>
+<h4 id="new-translations">New translations</h4>
+<ul>
+<li>Translate <a href="/en-us/dotnet/api/system.dateonly.todatetime" data-linktype="absolute-path">DateOnly.ToDateTime()</a> (<a href="https://github.com/dotnet/efcore/pull/35194" data-linktype="external">#35194</a>, contributed by <a href="https://github.com/mseada94" data-linktype="external">@mseada94</a>).</li>
+<li>Translate <a href="/en-us/dotnet/api/system.dateonly.daynumber" data-linktype="absolute-path">DateOnly.DayNumber</a> and <code>DayNumber</code> subtraction for SQL Server and SQLite (<a href="https://github.com/dotnet/efcore/issues/36183" data-linktype="external">#36183</a>).</li>
+<li>Translate date/time functions using <code>DatePart.Microsecond</code> and <code>DatePart.Nanosecond</code> arguments (<a href="https://github.com/dotnet/efcore/pull/34861" data-linktype="external">#34861</a>).</li>
+<li>Translate <code>COALESCE</code> as <code>ISNULL</code> on SQL Server, for most cases (<a href="https://github.com/dotnet/efcore/pull/34171" data-linktype="external">#34171</a>, contributed by <a href="https://github.com/ranma42" data-linktype="external">@ranma42</a>).</li>
+<li>Support some string functions taking <code>char</code> as arguments (<a href="https://github.com/dotnet/efcore/pull/34999" data-linktype="external">#34999</a>, contributed by <a href="https://github.com/ChrisJollyAU" data-linktype="external">@ChrisJollyAU</a>).</li>
+<li>Support <code>MAX</code>/<code>MIN</code>/<code>ORDER BY</code> using <code>decimal</code> on SQLite (<a href="https://github.com/dotnet/efcore/pull/35606" data-linktype="external">#35606</a>, contributed by <a href="https://github.com/ranma42" data-linktype="external">@ranma42</a>).</li>
+<li>Support projecting different navigations (but same type) via conditional operator (<a href="https://github.com/dotnet/efcore/issues/34589" data-linktype="external">#34589</a>, contributed by <a href="https://github.com/ranma42" data-linktype="external">@ranma42</a>).</li>
+</ul>
+<h4 id="bug-fixes-and-optimizations">Bug fixes and optimizations</h4>
+<ul>
+<li>Fix Microsoft.Data.Sqlite behavior around <code>DateTime</code>, <code>DateTimeOffset</code> and UTC, <a href="breaking-changes#DateTimeOffset-read" data-linktype="relative-path">see breaking change notes</a> (<a href="https://github.com/dotnet/efcore/issues/36195" data-linktype="external">#36195</a>).</li>
+<li>Fix translation of <code>DefaultIfEmpty</code> in various scenarios:
+<ul>
+<li><a href="https://github.com/dotnet/efcore/issues/19095" data-linktype="external">DefaultIfEmpty applied on child collection wipes the parent info in query result</a></li>
+<li><a href="https://github.com/dotnet/efcore/issues/33343" data-linktype="external">Logic for lifting DefaultIfEmpty out of SelectMany (to LEFT JOIN/OUTER APPLY) is incorrect</a></li>
+<li><a href="https://github.com/dotnet/efcore/issues/36208" data-linktype="external">NavigationExpandingExpressionVisitor moves Select() behind DefaultIfEmpty()</a></li>
+<li><a href="https://github.com/dotnet/efcore/issues/35950" data-linktype="external">EF Core 9 no longer applies COALESCE in SQL translation for DefaultIfEmpty() which causing an InvalidOperationException</a></li>
+</ul>
+</li>
+<li>Optimize multiple consecutive <code>LIMIT</code>s (<a href="https://github.com/dotnet/efcore/pull/35384" data-linktype="external">#35384</a>, contributed by <a href="https://github.com/ranma42" data-linktype="external">@ranma42</a>).</li>
+<li>Optimize use of <code>Count</code> operation on <code>ICollection&lt;T&gt;</code> (<a href="https://github.com/dotnet/efcore/pull/35381" data-linktype="external">#35381</a>, contributed by <a href="https://github.com/ChrisJollyAU" data-linktype="external">@ChrisJollyAU</a>).</li>
+<li>Optimize <code>MIN</code>/<code>MAX</code> over <code>DISTINCT</code> (<a href="https://github.com/dotnet/efcore/pull/34699" data-linktype="external">#34699</a>, contributed by <a href="https://github.com/ranma42" data-linktype="external">@ranma42</a>).</li>
+<li>Simplify parameter names (e.g. from <code>@__city_0</code> to <code>@city</code>) (<a href="https://github.com/dotnet/efcore/pull/35200" data-linktype="external">#35200</a>).</li>
+</ul>
+<p><a name="execute-update-json"></a></p>
+<h2 id="executeupdate-support-for-relational-json-columns">ExecuteUpdate support for relational JSON columns</h2>
+<div class="NOTE">
+<p>Note</p>
+<p>ExecuteUpdate support for JSON requires mapping your types as complex types (<a href="#json" data-linktype="self-bookmark">see above</a>), and does not work when your types are mapped as owned entities.</p>
+</div>
+<p>Although EF has support JSON columns for some time and allows updating them via <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.dbcontext.savechanges" class="no-loc" data-linktype="absolute-path">SaveChanges</a>, <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.relationalqueryableextensions.executeupdateasync" class="no-loc" data-linktype="absolute-path">ExecuteUpdateAsync</a> lacked support for them. EF10 now allows referencing JSON columns and properties within them in <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.relationalqueryableextensions.executeupdateasync" class="no-loc" data-linktype="absolute-path">ExecuteUpdateAsync</a>, allowing efficient bulk updating of document-modeled data within relational databases.</p>
+<p>For example, given the following model, mapping the <code>BlogDetails</code> type to a complex JSON column in the database:</p>
+<pre><code class="lang-c#">public class Blog
+{
+    public int Id { get; set; }
+
+    public BlogDetails Details { get; set; }
+}
+
+public class BlogDetails
+{
+    public string Title { get; set; }
+    public int Views { get; set; }
+}
+
+protected override void OnModelCreating(ModelBuilder modelBuilder)
+{
+    modelBuilder.Entity&lt;Blog&gt;().ComplexProperty(b =&gt; b.Details, bd =&gt; bd.ToJson());
+}
+</code></pre>
+<p>You can now use <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.relationalqueryableextensions.executeupdateasync" class="no-loc" data-linktype="absolute-path">ExecuteUpdateAsync</a> as usual, referencing properties within <code>BlogDetails</code>:</p>
+<pre><code class="lang-c#">await context.Blogs.ExecuteUpdateAsync(s =&gt;
+    s.SetProperty(b =&gt; b.Details.Views, b =&gt; b.Details.Views + 1));
+</code></pre>
+<p>This generates the following for SQL Server 2025, using the efficient, new <a href="/en-us/sql/t-sql/data-types/json-data-type#the-modify-method" data-linktype="absolute-path"><code>modify</code></a> function to increment the JSON property <code>Views</code> by one:</p>
+<pre><code class="lang-sql">UPDATE [b]
+SET [Details].modify('$.Views', JSON_VALUE([b].[Details], '$.Views' RETURNING int) + 1)
+FROM [Blogs] AS [b]
+</code></pre>
+<p>Older versions of SQL Server are also supported, where the JSON data is stored in an <code>nvarchar(max)</code> column rather than the new JSON data type support. For support with other databases, consult the documentation for your EF provider.</p>
+<p><a name="named-query-filters"></a></p>
+<h2 id="named-query-filters">Named query filters</h2>
+<p>EF's <a href="../../querying/filters" data-linktype="relative-path">global query filters</a> feature has long enabled users to configuring filters to entity types which apply to all queries by default. This has simplified implementing common patterns and scenarios such as soft deletion, multitenancy and others. However, up to now EF has only supported a single query filter per entity type, making it difficult to have multiple filters and selectively disabling only some of them in specific queries.</p>
+<p>EF 10 introduces <em>named query filters</em>, which allow attaching names to query filter and managing each one separately:</p>
+<pre><code class="lang-csharp" name="Main">modelBuilder.Entity&lt;Blog&gt;()
+    .HasQueryFilter("SoftDeletionFilter", b =&gt; !b.IsDeleted)
+    .HasQueryFilter("TenantFilter", b =&gt; b.TenantId == tenantId);
+</code></pre>
+<p>This notably allows disabling only certain filters in a specific LINQ query:</p>
+<pre><code class="lang-csharp" name="Main">var allBlogs = await context.Blogs.IgnoreQueryFilters(["SoftDeletionFilter"]).ToListAsync();
+</code></pre>
+<p>For more information on named query filters, <a href="../../querying/filters" data-linktype="relative-path">see the documentation</a>.</p>
+<p>This feature was contributed by <a href="https://github.com/bittola" data-linktype="external">@bittola</a>.</p>
+<h2 id="executeupdateasync-now-accepts-a-regular-non-expression-lambda">ExecuteUpdateAsync now accepts a regular, non-expression lambda</h2>
+<p>The <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.relationalqueryableextensions.executeupdateasync" class="no-loc" data-linktype="absolute-path">ExecuteUpdateAsync</a> can be used to express arbitrary update operations in the database. In previous versions, the changes to be performed on the database rows were provided via an expression tree parameter; this made it quite difficult to build those changes dynamically. For example, let's assume we want to update a Blog's Views, but conditionally also its Name. Since the setters argument was an expression tree, code such as the following needed to be written:</p>
+<pre><code class="lang-c#">// Base setters - update the Views only
+Expression&lt;Func&lt;SetPropertyCalls&lt;Blog&gt;, SetPropertyCalls&lt;Blog&gt;&gt;&gt; setters =
+    s =&gt; s.SetProperty(b =&gt; b.Views, 8);
+
+// Conditionally add SetProperty(b =&gt; b.Name, "foo") to setters, based on the value of nameChanged
+if (nameChanged)
+{
+    var blogParameter = Expression.Parameter(typeof(Blog), "b");
+
+    setters = Expression.Lambda&lt;Func&lt;SetPropertyCalls&lt;Blog&gt;, SetPropertyCalls&lt;Blog&gt;&gt;&gt;(
+        Expression.Call(
+            instance: setters.Body,
+            methodName: nameof(SetPropertyCalls&lt;Blog&gt;.SetProperty),
+            typeArguments: [typeof(string)],
+            arguments:
+            [
+                Expression.Lambda&lt;Func&lt;Blog, string&gt;&gt;(Expression.Property(blogParameter, nameof(Blog.Name)), blogParameter),
+                Expression.Constant("foo")
+            ]),
+        setters.Parameters);
+}
+
+await context.Blogs.ExecuteUpdateAsync(setters);
+</code></pre>
+<p>Manually creating expression trees is complicated and error-prone, and made this common scenario much more difficult than it should have been. Starting with EF 10, you can now write the following instead:</p>
+<pre><code class="lang-c#">await context.Blogs.ExecuteUpdateAsync(s =&gt;
+{
+    s.SetProperty(b =&gt; b.Views, 8);
+    if (nameChanged)
+    {
+        s.SetProperty(b =&gt; b.Name, "foo");
+    }
+});
+</code></pre>
+<p>Thanks to <a href="https://github.com/aradalvand" data-linktype="external">@aradalvand</a> for proposing and pushing for this change (in <a href="https://github.com/dotnet/efcore/issues/32018" data-linktype="external">#32018</a>).</p>
+<p><a name="other-improvements"></a></p>
+<h2 id="security-related-improvements">Security-related improvements</h2>
+<h3 id="redact-inlined-constants-from-logging-by-default">Redact inlined constants from logging by default</h3>
+<p>When logging executed SQL, EF does not log parameter values by default, since these may contain sensitive or personally-identifiable information (PII); <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.dbcontextoptionsbuilder.enablesensitivedatalogging" class="no-loc" data-linktype="absolute-path">EnableSensitiveDataLogging</a> can be used to enable logging parameter values in diagnostic or debugging scenarios (<a href="../../logging-events-diagnostics/extensions-logging#sensitive-data" data-linktype="relative-path">see documentation</a>).</p>
+<p>However, EF sometimes inlines parameters into the SQL statement rather than sending them separately; in those scenarios, the potentially sensitive values were logged. EF10 no longer does this, redacting such inlined parameters by default and replacing them with a question mark character (<code>?</code>). For example, let's say we have a function that accepts a list of roles, and returns the list of users which have one of those roles:</p>
+<pre><code class="lang-c#">Task&lt;List&lt;User&gt;&gt; GetUsersByRoles(BlogContext context, string[] roles)
+    =&gt; context.Users.Where(b =&gt; roles.Contains(b.Role)).ToListAsync();
+</code></pre>
+<p>Although the roles here are parameterized (may differ across invocations), we know that the actual sets of roles queried will be quite limited. We can therefore tell EF to <em>inline</em> the roles, so that the database's planner can plan execution separately for this query with its specific set of roles:</p>
+<pre><code class="lang-c#">Task&lt;List&lt;User&gt;&gt; GetUsersByRoles(BlogContext context, string[] roles)
+    =&gt; context.Users.Where(b =&gt; EF.Constant(roles).Contains(b.Role)).ToListAsync();
+</code></pre>
+<p>On previous versions of EF, this produced the following SQL:</p>
+<pre><code class="lang-sql">SELECT [u].[Id], [u].[Role]
+FROM [Users] AS [u]
+WHERE [u].[Role] IN (N'Administrator', N'Manager')
+</code></pre>
+<p>EF10 sends the same SQL to the database, but logs the following SQL, where the roles have been redacted:</p>
+<pre><code class="lang-sql">SELECT [b].[Id], [b].[Role]
+FROM [Blogs] AS [b]
+WHERE [b].[Role] IN (?, ?)
+</code></pre>
+<p>If the roles represent sensitive information, this prevents that information from leaking into the application logs. As with regular parameters, full logging can be reenabled via <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.dbcontextoptionsbuilder.enablesensitivedatalogging" class="no-loc" data-linktype="absolute-path">EnableSensitiveDataLogging</a>.</p>
+<h3 id="warn-for-string-concatenation-with-raw-sql-apis">Warn for string concatenation with raw SQL APIs</h3>
+<p>SQL injection is one of the most serious security vulnerabilities in database applications; if unsanitized external input is inserted into SQL queries, a malicious user may be able to perform SQL injection, executing arbitrary SQL on your database. For more information about EF's SQL querying APIs and SQL injection, <a href="../../querying/sql-queries#passing-parameters" data-linktype="relative-path">see the documentation</a>.</p>
+<p>While EF users rarely deal with SQL directly, EF does provide SQL-based APIs for the cases where they're needed. Most of these APIs are safe in the face of SQL injection; for example <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.relationalqueryableextensions.fromsql" class="no-loc" data-linktype="absolute-path">FromSql</a> accepts a .NET <code>FormattableString</code>, and any parameter will automatically be send as a separate SQL parameter, preventing SQL injection. However, in some scenarios it's necessary to build up a dynamic SQL query by piecing together multiple fragments; <a href="/en-us/dotnet/api/microsoft.entityframeworkcore.relationalqueryableextensions.fromsqlraw" class="no-loc" data-linktype="absolute-path">FromSqlRaw</a> is designed specifically for this, and requires the user to ensure that all fragments are trusted or properly sanitized.</p>
+<p>Starting with EF10, EF has an analyzer which warns if concatenation is performed within a "raw" SQL method invocation:</p>
+<pre><code class="lang-c#">var users = context.Users.FromSqlRaw("SELECT * FROM Users WHERE [" + fieldName + "] IS NULL");
+</code></pre>
+<p>If <code>fieldName</code> is trusted or has been properly sanitized, the warning can be safely suppressed.</p>
+<h2 id="other-improvements">Other improvements</h2>
+<ul>
+<li>AUTOINCREMENT can now be disabled for SQLite and is also supported for properties with value converters. For more information, see <a href="../../providers/sqlite/value-generation" data-linktype="relative-path">SQLite Value Generation</a>.</li>
+<li>Stop spanning all migrations with a single transaction (<a href="https://github.com/dotnet/efcore/issues/35096" data-linktype="external">#35096</a>). This reverts a change done in EF9 which caused issues in various migration scenarios.</li>
+<li>Make SQL Server scaffolding compatible with Azure Data Explorer (<a href="https://github.com/dotnet/efcore/pull/34832" data-linktype="external">#34832</a>, contributed by <a href="https://github.com/barnuri" data-linktype="external">@barnuri</a>).</li>
+<li>Associate the DatabaseRoot with the scoped options instance and not the singleton options (<a href="https://github.com/dotnet/efcore/pull/34477" data-linktype="external">#34477</a>, contributed by <a href="https://github.com/koenigst" data-linktype="external">@koenigst</a>).</li>
+<li>Improve LoadExtension to work correctly with dotnet run and lib* named libs (<a href="https://github.com/dotnet/efcore/pull/35617" data-linktype="external">#35617</a>, contributed by <a href="https://github.com/krwq" data-linktype="external">@krwq</a>).</li>
+<li>Changes to AsyncLocal usage for better lazy loading performance (<a href="https://github.com/dotnet/efcore/pull/35835" data-linktype="external">#35835</a>, contributed by <a href="https://github.com/henriquewr" data-linktype="external">@henriquewr</a>).</li>
+</ul>
+<p><a href="https://github.com/dotnet/efcore/issues?q=is%3Aissue%20milestone%3A10.0.0" data-linktype="external">The full list of issues for the release can be found here</a>.</p>
+</div>
+					
+		<div
+			id="ms--inline-notifications"
+			class="margin-block-xs"
+			data-bi-name="inline-notification"
+		></div>
+	 
+		<div
+			id="assertive-live-region"
+			role="alert"
+			aria-live="assertive"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+		<div
+			id="polite-live-region"
+			role="status"
+			aria-live="polite"
+			class="visually-hidden"
+			aria-relevant="additions"
+			aria-atomic="true"
+		></div>
+	
+					
+			
+		<!-- feedback section -->
+		<section
+			class="feedback-section position-relative margin-top-lg border border-radius padding-xxs display-none-print"
+			data-bi-name="open-source-feedback-section"
+			data-open-source-feedback-section
+			hidden
+		>
+			<div class="display-flex flex-direction-column flex-direction-row-tablet">
+				<div
+					class="width-450-tablet padding-inline-xs padding-inline-xs-tablet padding-top-xs padding-bottom-sm padding-top-xs-tablet background-color-body-medium"
+				>
+					<div class="display-flex flex-direction-column">
+						<div class="padding-bottom-xxs">
+							<span class="icon margin-right-xxs" aria-hidden="true">
+								<span class="docon docon-brand-github"></span>
+							</span>
+							<span class="font-weight-semibold">
+								Collaborate with us on GitHub
+							</span>
+						</div>
+						<span class="line-height-normal">
+							The source for this content can be found on GitHub, where you can also create and review issues and pull requests. For more information, see <a href="https://learn.microsoft.com/contribute/content/dotnet/dotnet-contribute">our contributor guide</a>.
+						</span>
+					</div>
+				</div>
+				<div
+					class="display-flex gap-xs width-full-tablet flex-direction-column padding-xs justify-content-space-evenly"
+				>
+					<div class="media">
+						
+					<div class="media-left">
+						<div class="image image-36x36" hidden data-open-source-image-container>
+							<img
+								class="theme-display is-light"
+								src="https://learn.microsoft.com/media/logos/logo_net.svg"
+								aria-hidden="true"
+								data-open-source-image-light
+							/>
+							<img
+								class="theme-display is-dark is-high-contrast"
+								src="https://learn.microsoft.com/media/logos/logo_net.svg"
+								aria-hidden="true"
+								data-open-source-image-dark
+							/>
+						</div>
+					</div>
+			  
+
+						<div class="media-content">
+							<p
+								class="font-size-xl font-weight-semibold margin-bottom-xxs"
+								data-open-source-product-title
+							>
+								.NET
+							</p>
+							<div class="display-flex gap-xs flex-direction-column">
+								<p class="line-height-normal" data-open-source-product-description></p>
+								<div class="display-flex gap-xs flex-direction-column">
+									<a href="#" data-github-link>
+										<span class="icon margin-right-xxs" aria-hidden="true">
+											<span class="docon docon-bug"></span>
+										</span>
+										<span>Open a documentation issue</span>
+									</a>
+									<a
+										href="https://github.com/dotnet/efcore/issues/new/choose"
+										class="display-block margin-top-auto font-size-md"
+										data-feedback-product-url
+									>
+										<span class="icon margin-right-xxs" aria-hidden="true">
+											<span class="docon docon-feedback"></span>
+										</span>
+										<span>Provide product feedback</span>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- end feedback section -->
+	
+			
+		<!-- feedback section -->
+		<section
+			id="site-user-feedback-footer"
+			class="font-size-sm margin-top-md display-none-print display-none-desktop"
+			data-test-id="site-user-feedback-footer"
+			data-bi-name="site-feedback-section"
+		>
+			<hr class="hr" />
+			<h2 id="ms--feedback" class="title is-3">Feedback</h2>
+			<div class="display-flex flex-wrap-wrap align-items-center">
+				<p class="font-weight-semibold margin-xxs margin-left-none">
+					Was this page helpful?
+				</p>
+				<div class="buttons">
+					<button
+						class="thumb-rating-button like button button-primary button-sm"
+						data-test-id="footer-rating-yes"
+						data-binary-rating-response="rating-yes"
+						type="button"
+						title="This article is helpful"
+						data-bi-name="button-rating-yes"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-like"></span>
+						</span>
+						<span>Yes</span>
+					</button>
+					<button
+						class="thumb-rating-button dislike button button-primary button-sm"
+						id="standard-rating-no-button"
+						hidden
+						data-test-id="footer-rating-no"
+						data-binary-rating-response="rating-no"
+						type="button"
+						title="This article is not helpful"
+						data-bi-name="button-rating-no"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-dislike"></span>
+						</span>
+						<span>No</span>
+					</button>
+					<details
+						class="popover popover-top"
+						id="mobile-help-popover"
+						data-test-id="footer-feedback-popover"
+					>
+						<summary
+							class="thumb-rating-button dislike button button-primary button-sm"
+							data-test-id="details-footer-rating-no"
+							data-binary-rating-response="rating-no"
+							title="This article is not helpful"
+							data-bi-name="button-rating-no"
+							aria-pressed="false"
+							data-bi-an="feedback-unhelpful-popover"
+						>
+							<span class="icon" aria-hidden="true">
+								<span class="docon docon-dislike"></span>
+							</span>
+							<span>No</span>
+						</summary>
+						<div
+							class="popover-content width-200 width-300-tablet"
+							role="dialog"
+							aria-labelledby="popover-heading"
+							aria-describedby="popover-description"
+						>
+							<p id="popover-heading" class="font-size-lg margin-bottom-xxs font-weight-semibold">
+								Need help with this topic?
+							</p>
+							<p id="popover-description" class="font-size-sm margin-bottom-xs">
+								Want to try using Ask Learn to clarify or guide you through this topic?
+							</p>
+							
+		<div class="buttons flex-direction-row flex-wrap justify-content-center gap-xxs">
+			<div>
+		<button
+			class="button button-sm border inner-focus display-none margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-test-id="ask-learn-assistant-modal-entry-mobile-feedback"
+			data-ask-learn-modal-entry-feedback
+			data-bi-an=feedback-unhelpful-popover
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-inline-flex display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-modal-entry-tablet-feedback"
+			data-ask-learn-modal-entry-feedback
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-flyout-entry-feedback"
+			data-ask-learn-flyout-entry-show-only
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	</div>
+			<button
+				type="button"
+				class="button button-sm margin-right-xxs"
+				data-help-option="suggest-fix"
+				data-bi-name="feedback-suggest"
+				data-bi-an="feedback-unhelpful-popover"
+				data-test-id="suggest-fix"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-feedback"></span>
+				</span>
+				<span> Suggest a fix? </span>
+			</button>
+		</div>
+	
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+		<!-- end feedback section -->
+	
+		
+				</div>
+				
+		<div id="ms--additional-resources-mobile" class="display-none-print">
+			<hr class="hr" hidden />
+			<h2 id="ms--additional-resources-mobile-heading" class="title is-3" hidden>
+				Additional resources
+			</h2>
+			
+		<section
+			id="right-rail-recommendations-mobile"
+			class=""
+			data-bi-name="recommendations"
+			hidden
+		></section>
+	 
+		<section
+			id="right-rail-training-mobile"
+			class=""
+			data-bi-name="learning-resource-card"
+			hidden
+		></section>
+	 
+		<section
+			id="right-rail-events-mobile"
+			class=""
+			data-bi-name="events-card"
+			hidden
+		></section>
+	
+		</div>
+	 
+		<div
+			id="article-metadata-footer"
+			data-bi-name="article-metadata-footer"
+			data-test-id="article-metadata-footer"
+			class="page-metadata-container"
+		>
+			<hr class="hr" />
+			<ul class="metadata page-metadata" data-bi-name="page info" lang="en-us" dir="ltr">
+				<li class="visibility-hidden-visual-diff">
+			<span class="badge badge-sm text-wrap-pretty">
+				<span>Last updated on <local-time format="twoDigitNumeric"
+		datetime="2025-10-02T09:07:00.000Z"
+		data-article-date-source="calculated"
+		class="is-invisible"
+	>
+		2025-10-02
+	</local-time></span>
+			</span>
+		</li>
+			</ul>
+		</div>
+	
+			</div>
+		
+				</main>
+				<aside
+					id="layout-body-aside"
+					class="layout-body-aside  "
+					data-bi-name="aside"
+					aria-label="Additional resources"
+			  >
+					
+		<div
+			id="ms--additional-resources"
+			class="right-container padding-sm display-none display-block-desktop height-full"
+			data-bi-name="pageactions"
+		>
+			<div id="affixed-right-container" data-bi-name="right-column">
+				
+		<nav
+			id="side-doc-outline"
+			class="doc-outline border-bottom padding-bottom-xs margin-bottom-xs scrollbar-width-thin"
+			data-bi-name="intopic toc"
+			aria-label="In this article"
+		>
+			<h3>In this article</h3>
+		</nav>
+	
+				<!-- Feedback -->
+				
+		<section
+			id="ms--site-user-feedback-right-rail"
+			class="font-size-sm display-none-print"
+			data-test-id="site-user-feedback-right-rail"
+			data-bi-name="site-feedback-right-rail"
+		>
+			<div class="display-flex flex-wrap-wrap align-items-center">
+				<p class="font-weight-semibold margin-xxs margin-left-none">
+					Was this page helpful?
+				</p>
+				<div class="display-flex flex-wrap-nowrap">
+					<button
+						class="thumb-rating-button like inner-focus"
+						data-test-id="right-rail-rating-yes"
+						data-binary-rating-response="rating-yes"
+						type="button"
+						title="This article is helpful"
+						aria-label="This article is helpful"
+						data-bi-name="button-rating-yes"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-like"></span>
+						</span>
+					</button>
+					<button
+						class="thumb-rating-button dislike inner-focus"
+						id="right-rail-no-button"
+						hidden
+						data-test-id="right-rail-rating-no"
+						data-binary-rating-response="rating-no"
+						type="button"
+						title="This article is not helpful"
+						aria-label="This article is not helpful"
+						data-bi-name="button-rating-no"
+						aria-pressed="false"
+					>
+						<span class="icon" aria-hidden="true">
+							<span class="docon docon-dislike"></span>
+						</span>
+					</button>
+					<details class="popover popover-right" id="help-popover" data-test-id="feedback-popover">
+						<summary
+							tabindex="0"
+							class="thumb-rating-button dislike inner-focus"
+							data-test-id="details-right-rail-rating-no"
+							data-binary-rating-response="rating-no"
+							title="This article is not helpful"
+							aria-label="This article is not helpful"
+							data-bi-name="button-rating-no"
+							aria-pressed="false"
+							data-bi-an="feedback-unhelpful-popover"
+						>
+							<span class="icon" aria-hidden="true">
+								<span class="docon docon-dislike"></span>
+							</span>
+						</summary>
+						<div
+							class="popover-content width-200 width-300-tablet"
+							role="dialog"
+							aria-labelledby="popover-heading-right-rail"
+							aria-describedby="popover-description-right-rail"
+						>
+							<p
+								id="popover-heading-right-rail"
+								class="font-size-lg margin-bottom-xxs font-weight-semibold"
+							>
+								Need help with this topic?
+							</p>
+							<p id="popover-description-right-rail" class="font-size-sm margin-bottom-xs">
+								Want to try using Ask Learn to clarify or guide you through this topic?
+							</p>
+							
+		<div class="buttons flex-direction-row flex-wrap justify-content-center gap-xxs">
+			<div>
+		<button
+			class="button button-sm border inner-focus display-none margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-test-id="ask-learn-assistant-modal-entry-mobile-feedback"
+			data-ask-learn-modal-entry-feedback
+			data-bi-an=feedback-unhelpful-popover
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-label="Ask Learn"
+			hidden
+		>
+			<span class="icon" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+		</button>
+		<button
+			class="button button-sm display-inline-flex display-none-desktop flex-shrink-0 margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-modal-entry-tablet-feedback"
+			data-ask-learn-modal-entry-feedback
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+		<button
+			class="button button-sm display-none flex-shrink-0 display-inline-flex-desktop margin-right-xxs border-color-ask-learn margin-right-xxs"
+			data-bi-name="ask-learn-assistant-entry-troubleshoot"
+			data-bi-an=feedback-unhelpful-popover
+			data-test-id="ask-learn-assistant-flyout-entry-feedback"
+			data-ask-learn-flyout-entry-show-only
+			data-flyout-button="toggle"
+			type="button"
+			style="min-width: max-content;"
+			aria-expanded="false"
+			aria-controls="ask-learn-flyout"
+			hidden
+		>
+			<span class="icon font-size-lg" aria-hidden="true">
+				<span class="docon docon-chat-sparkle-fill gradient-ask-learn-logo"></span>
+			</span>
+			<span>Ask Learn</span>
+		</button>
+	</div>
+			<button
+				type="button"
+				class="button button-sm margin-right-xxs"
+				data-help-option="suggest-fix"
+				data-bi-name="feedback-suggest"
+				data-bi-an="feedback-unhelpful-popover"
+				data-test-id="suggest-fix"
+			>
+				<span class="icon" aria-hidden="true">
+					<span class="docon docon-feedback"></span>
+				</span>
+				<span> Suggest a fix? </span>
+			</button>
+		</div>
+	
+						</div>
+					</details>
+				</div>
+			</div>
+		</section>
+	
+			</div>
+		</div>
+	
+			  </aside> <section
+					id="layout-body-flyout"
+					class="layout-body-flyout "
+					data-bi-name="flyout"
+			  >
+					 <div
+	class="height-full border-left background-color-body-medium"
+	id="ask-learn-flyout"
+></div>
+			  </section> <div class="layout-body-footer " data-bi-name="layout-footer">
+		<footer
+			id="footer"
+			data-test-id="footer"
+			data-bi-name="footer"
+			class="footer-layout padding-xs padding-sm-desktop has-default-focus border-top"
+			role="contentinfo"
+		>
+			<div class="display-flex gap-xs flex-wrap-wrap is-full-height padding-right-lg-desktop">
+				
+		<a
+			data-mscc-ic="false"
+			href="#"
+			data-bi-name="select-locale"
+			class="locale-selector-link flex-shrink-0 button button-sm button-clear external-link-indicator"
+			id=""
+			title=""
+			><span class="icon" aria-hidden="true"
+				><span class="docon docon-world"></span></span
+			><span class="local-selector-link-text">en-us</span></a
+		>
+	 <div class="ccpa-privacy-link" data-ccpa-privacy-link hidden>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://aka.ms/yourcaliforniaprivacychoices"
+			data-bi-name="your-privacy-choices"
+			class="button button-sm button-clear flex-shrink-0 external-link-indicator"
+			id=""
+			title=""
+			>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 30 14"
+			xml:space="preserve"
+			height="16"
+			width="43"
+			aria-hidden="true"
+			focusable="false"
+		>
+			<path
+				d="M7.4 12.8h6.8l3.1-11.6H7.4C4.2 1.2 1.6 3.8 1.6 7s2.6 5.8 5.8 5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#fff"
+			></path>
+			<path
+				d="M22.6 0H7.4c-3.9 0-7 3.1-7 7s3.1 7 7 7h15.2c3.9 0 7-3.1 7-7s-3.2-7-7-7zm-21 7c0-3.2 2.6-5.8 5.8-5.8h9.9l-3.1 11.6H7.4c-3.2 0-5.8-2.6-5.8-5.8z"
+				style="fill-rule:evenodd;clip-rule:evenodd;fill:#06f"
+			></path>
+			<path
+				d="M24.6 4c.2.2.2.6 0 .8L22.5 7l2.2 2.2c.2.2.2.6 0 .8-.2.2-.6.2-.8 0l-2.2-2.2-2.2 2.2c-.2.2-.6.2-.8 0-.2-.2-.2-.6 0-.8L20.8 7l-2.2-2.2c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0l2.2 2.2L23.8 4c.2-.2.6-.2.8 0z"
+				style="fill:#fff"
+			></path>
+			<path
+				d="M12.7 4.1c.2.2.3.6.1.8L8.6 9.8c-.1.1-.2.2-.3.2-.2.1-.5.1-.7-.1L5.4 7.7c-.2-.2-.2-.6 0-.8.2-.2.6-.2.8 0L8 8.6l3.8-4.5c.2-.2.6-.2.9 0z"
+				style="fill:#06f"
+			></path>
+		</svg>
+	
+			<span>Your Privacy Choices</span></a
+		>
+	
+	</div>
+				<div class="flex-shrink-0">
+		<div class="dropdown has-caret-up">
+			<button
+				data-test-id="theme-selector-button"
+				class="dropdown-trigger button button-clear button-sm inner-focus theme-dropdown-trigger"
+				aria-controls="{{ themeMenuId }}"
+				aria-haspopup="true"
+				aria-expanded="false"
+				data-bi-name="theme"
+			>
+				<span class="icon" aria-hidden="true"><span class="docon docon-sun"></span></span>
+				<span>Theme</span>
+				<span class="icon expanded-indicator" aria-hidden="true">
+					<span class="docon docon-chevron-down-light"></span>
+				</span>
+			</button>
+			<div class="dropdown-menu" id="{{ themeMenuId }}" role="menu">
+				<ul class="theme-selector padding-xxs" data-test-id="theme-dropdown-menu" role="none">
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="light"
+							tabindex="-1"
+						>
+							<span class="theme-light margin-right-xxs">
+								<span
+									class="theme-selector-icon border display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Light </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="dark"
+							tabindex="-1"
+						>
+							<span class="theme-dark margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> Dark </span>
+						</button>
+					</li>
+					<li class="theme display-block" role="none">
+						<button
+							class="button button-clear button-sm theme-control button-block justify-content-flex-start text-align-left"
+							role="menuitemradio"
+							aria-checked="false"
+							data-theme-to="high-contrast"
+							tabindex="-1"
+						>
+							<span class="theme-high-contrast margin-right-xxs">
+								<span
+									class="border theme-selector-icon display-inline-block has-body-background"
+									aria-hidden="true"
+								>
+									<svg class="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 14">
+										<rect width="22" height="14" class="has-fill-body-background" />
+										<rect x="5" y="5" width="12" height="4" class="has-fill-secondary" />
+										<rect x="5" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="8" y="2" width="2" height="1" class="has-fill-secondary" />
+										<rect x="11" y="2" width="3" height="1" class="has-fill-secondary" />
+										<rect x="1" y="1" width="2" height="2" class="has-fill-secondary" />
+										<rect x="5" y="10" width="7" height="2" rx="0.3" class="has-fill-primary" />
+										<rect x="19" y="1" width="2" height="2" rx="1" class="has-fill-secondary" />
+									</svg>
+								</span>
+							</span>
+							<span> High contrast </span>
+						</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+			</div>
+			<ul class="links" data-bi-name="footerlinks">
+				<li class="manage-cookies-holder" hidden=""></li>
+				<li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/principles-for-ai-generated-content"
+			data-bi-name="aiDisclaimer"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>AI Disclaimer</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/previous-versions/"
+			data-bi-name="archivelink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Previous Versions</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog"
+			data-bi-name="bloglink"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Blog</a
+		>
+	
+	</li> <li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/contribute"
+			data-bi-name="contributorGuide"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Contribute</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?LinkId=521839"
+			data-bi-name="privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://go.microsoft.com/fwlink/?linkid=2259814"
+			data-bi-name="consumer-health-privacy"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Consumer Health Privacy</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://learn.microsoft.com/en-us/legal/termsofuse"
+			data-bi-name="termsofuse"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Terms of Use</a
+		>
+	
+	</li><li>
+		
+		<a
+			data-mscc-ic="false"
+			href="https://www.microsoft.com/legal/intellectualproperty/Trademarks/"
+			data-bi-name="trademarks"
+			class=" external-link-indicator"
+			id=""
+			title=""
+			>Trademarks</a
+		>
+	
+	</li>
+				<li>&copy; Microsoft 2026</li>
+			</ul>
+		</footer>
+	</footer>
+			</body>
+		</html>

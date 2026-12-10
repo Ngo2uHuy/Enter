@@ -1,0 +1,83 @@
+/* Semantic tokens. Page không hardcode hex/radius/font; đổi theme/density qua data-attribute trên <html>. */
+:root {
+  --ds-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ds-font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+
+  --ds-radius-control: 6px;
+  --ds-radius-surface: 8px;
+  --ds-motion-fast: 120ms;
+
+  --ds-row-height: 44px;
+  --ds-control-height: 36px;
+
+  --ds-bg: #f8fafc;
+  --ds-surface: #ffffff;
+  --ds-surface-muted: #f1f5f9;
+  --ds-text: #0f172a;
+  --ds-text-muted: #475569;
+  --ds-border: #cbd5e1;
+  --ds-border-strong: #64748b; /* ranh giới control cần contrast (WCAG 1.4.11) */
+
+  --ds-accent: #1e40af;
+  --ds-accent-hover: #1e3a8a;
+  --ds-accent-fg: #ffffff;
+  --ds-accent-soft: #eff4ff;
+  --ds-focus: #2563eb;
+
+  --ds-success-fg: #15803d; --ds-success-bg: #f0fdf4; --ds-success-border: #bbf7d0;
+  --ds-warning-fg: #92400e; --ds-warning-bg: #fffbeb; --ds-warning-border: #fde68a;
+  --ds-danger-fg: #b91c1c;  --ds-danger-bg: #fef2f2;  --ds-danger-border: #fecaca;
+  --ds-info-fg: #1e40af;    --ds-info-bg: #eff4ff;    --ds-info-border: #c7d7fe;
+
+  --ds-shadow-overlay: 0 8px 24px rgb(15 23 42 / 0.16);
+  color-scheme: light;
+}
+
+/* Dark: chưa qua review contrast từng component/state (EXPERIENCE §2); light là baseline. */
+:root[data-theme="dark"] {
+  --ds-bg: #0b1220;
+  --ds-surface: #111a2c;
+  --ds-surface-muted: #172238;
+  --ds-text: #e6ebf5;
+  --ds-text-muted: #9aa7bd;
+  --ds-border: #243049;
+  --ds-border-strong: #7b89a3;
+  --ds-accent: #6c93f0;
+  --ds-accent-hover: #86a6f4;
+  --ds-accent-fg: #0b1220;
+  --ds-accent-soft: #16233f;
+  --ds-focus: #8fb0ff;
+  --ds-success-fg: #5fd38a; --ds-success-bg: #0f2a1b; --ds-success-border: #1f5a37;
+  --ds-warning-fg: #f0b45a; --ds-warning-bg: #2e2208; --ds-warning-border: #6a4f12;
+  --ds-danger-fg: #f48a8a;  --ds-danger-bg: #2f1214;  --ds-danger-border: #6e2a2d;
+  --ds-info-fg: #8fb0ff;    --ds-info-bg: #16233f;    --ds-info-border: #2c4378;
+  --ds-shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+:root[data-density="compact"] {
+  --ds-row-height: 36px;
+  --ds-control-height: 32px;
+}
+@media (max-width: 767px) {
+  :root, :root[data-density="compact"] {
+    --ds-control-height: 44px;
+    --ds-row-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ds-motion-fast: 0ms; }
+}
+
+html { font-family: var(--ds-font-sans); font-size: 14px; line-height: 1.5; background: var(--ds-bg); color: var(--ds-text); }
+body { margin: 0; }
+:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+.ds-num { font-variant-numeric: tabular-nums; text-align: right; }

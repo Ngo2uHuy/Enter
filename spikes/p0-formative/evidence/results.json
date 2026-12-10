@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-07T13:32:04.563Z",
+  "method": "Automated agent cognitive walkthrough of isolated throwaway prototype",
+  "reviewer": "Codex agent",
+  "humanParticipants": 0,
+  "formativeHuman": "not_run",
+  "summative": "not_run",
+  "gateConclusion": "G0 pending",
+  "scope": "P0 UX-01..05; tenant DEMO, company AN/BINH; synthetic data; no real posting/authentication",
+  "sourceHashes": {
+    "spikes/p0-experience/app.js": "cba24ac2ecca82695b7adb1c77bf164f13861ab80e3bfbd9f93d2738c864cf6f",
+    "spikes/p0-experience/index.html": "424bb1ac11c54fe8459a5a55bb4bf20f7552da0725d8fdb68527da5307acf2a4",
+    "spikes/p0-experience/style.css": "d8c37bae14deef578c4d4be1924acf160b1d308ad1f7b61f4f63b998b1813924",
+    "spikes/p0-experience/server.mjs": "9cb51a0a18876605132c1009f549b58ec8766757931321384475fecebef4a5e4"
+  },
+  "checks": [
+    {
+      "id": "keyboard-skip",
+      "observation": "First keyboard tab reaches skip navigation link",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:05.663Z"
+    },
+    {
+      "id": "keyboard-main",
+      "observation": "Skip navigation moves focus to main",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:05.674Z"
+    },
+    {
+      "id": "UX-01-credit",
+      "observation": "201 × 50.000 exceeds credit fixture; submit stays draft with explicit notice",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:05.740Z"
+    },
+    {
+      "id": "company-cancel",
+      "observation": "Cancel dirty company switch keeps AN and entered quantity",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:05.817Z"
+    },
+    {
+      "id": "company-confirm",
+      "observation": "Confirmed switch shows empty BINH context without AN document fixture",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:05.829Z"
+    },
+    {
+      "id": "UX-01-save",
+      "observation": "Keyboard Enter saves 100-Ram draft; 5.000.000 VND visible",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:05.886Z"
+    },
+    {
+      "id": "UX-01-submit",
+      "observation": "Keyboard Enter submits; fields lock and notice distinguishes no posting",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:05.899Z"
+    },
+    {
+      "id": "keyboard-navigation-focus",
+      "observation": "Task navigation sets focus to main",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:05.968Z"
+    },
+    {
+      "id": "UX-02-overreceipt",
+      "observation": "Browser validation blocks 61 while remaining60; receipt stays draft",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.025Z"
+    },
+    {
+      "id": "UX-02-receive",
+      "observation": "Receive20 -> remaining40; GRNI800.000 notice, no AP invoice, retry button disabled",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.134Z"
+    },
+    {
+      "id": "UX-03-initial-hold",
+      "observation": "Invoice70 versus receipts60 exposes variance10 and payment disabled",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.220Z"
+    },
+    {
+      "id": "UX-03-evidence-required",
+      "observation": "Missing reason blocks matching mutation",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.335Z"
+    },
+    {
+      "id": "UX-03-match",
+      "observation": "Corrected60 clears fixture hold with new version and invalidated prior approval notice",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.384Z"
+    },
+    {
+      "id": "UX-04-stale",
+      "observation": "Simulated maker version change rejects stale approval with409 and recovery instruction",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.596Z"
+    },
+    {
+      "id": "UX-04-approve",
+      "observation": "Fresh snapshot2 approval records reason; no posting/payment, no duplicate button",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.707Z"
+    },
+    {
+      "id": "UX-05-drill",
+      "observation": "Keyboard drill TB → J-2026-007 → GRN-2026-007/PO-2026-014; AN and cutoff retained, balanced1.600.000 snapshot",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.812Z"
+    },
+    {
+      "id": "viewport-1024",
+      "observation": "Recorded viewport layout; screenshot needs visual review",
+      "documentWidth": 1024,
+      "viewportWidth": 1024,
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.932Z"
+    },
+    {
+      "id": "viewport-390",
+      "observation": "Recorded viewport layout; screenshot needs visual review",
+      "documentWidth": 398,
+      "viewportWidth": 390,
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.977Z"
+    },
+    {
+      "id": "page-errors",
+      "observation": "No uncaught page JavaScript errors during walkthrough",
+      "outcome": "observed",
+      "recordedAt": "2026-12-07T13:32:06.977Z"
+    }
+  ],
+  "screenshots": [
+    "01-sales-credit-hold.png",
+    "02-company-binh-empty.png",
+    "03-ux01-sales-completed.png",
+    "04-receipt-over-tolerance.png",
+    "05-ux02-receipt-completed.png",
+    "06-invoice-hold.png",
+    "07-ux03-matching-completed.png",
+    "08-approval-conflict.png",
+    "09-ux04-approval-completed.png",
+    "10-ux05-trial-drill-completed.png",
+    "11-trial-responsive-1024.png",
+    "11-trial-responsive-390.png"
+  ],
+  "consoleErrors": [],
+  "blockedNetwork": [],
+  "environment": {
+    "node": "v24.15.0",
+    "playwright": "1.64.1",
+    "browser": "156.0.8078.4",
+    "profile": "isolated fresh temporary profile; deleted after run",
+    "baseURL": "http://127.0.0.1:4310",
+    "device": "headless desktop browser, no device or network throttling; not workload baseline"
+  },
+  "limitations": [
+    "No human observations, timing or completion metrics.",
+    "No screen-reader, IME, backend concurrency, MFA, real permission or posting verification.",
+    "Source-informed expert walkthrough; cannot establish discoverability for new users.",
+    "Prototype fixtures do not represent 100-line documents or production scale."
+  ],
+  "runOutcome": "supporting_walkthrough_completed",
+  "endedAt": "2026-12-07T13:32:06.977Z"
+}

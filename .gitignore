@@ -1,0 +1,47 @@
+# Build output
+bin/
+obj/
+artifacts/
+out/
+publish/
+*.nupkg
+*.snupkg
+
+# IDE / user state
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+
+# Node / web
+node_modules/
+dist/
+coverage/
+.next/
+
+# Test / tooling output
+TestResults/
+*.trx
+*.coverage
+sbom/
+
+# Secrets và cấu hình cục bộ (repo chỉ chứa mẫu không có giá trị thật)
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.pem
+*.key
+secrets.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Spike runtime artefacts
+__pycache__/

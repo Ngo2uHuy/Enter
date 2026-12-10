@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concepts &mdash; Citus 13.0.1 documentation</title>
+  <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/citus.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/flexboxgrid.min.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/pygments.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  <script id="documentation_options" data-url_root="../" src="../_static/documentation_options.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/underscore.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script src="../_static/doctools.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Determining Application Type" href="../develop/app_type.html" />
+    <link rel="prev" title="Timeseries Data" href="../use_cases/timeseries.html" />
+
+   
+
+  
+  <script>
+    // Read The Docs is responsible for loading GA by
+    // injecting a script into all pages. The function
+    // below assumes that this has happened.
+    window.trackOutboundLink = function(url) {
+      if (typeof(ga) == 'function') {
+        ga('send', 'event', 'outbound', 'click', url, {
+          'transport': 'beacon',
+          'hitCallback': function(){document.location = url;}
+        });
+        // cancel navigation due to click, allow the hitCallback to
+        // navigate to the next page after ga() has registered event
+        return false;
+      } else {
+        console.log("trackOutboundLink: Unable to access ga()");
+        // ga() was a no-go so allow navigation to proceed
+        return true;
+      }
+    };
+  </script>
+
+  
+  <meta name="google-site-verification" content="v8MtCUC2nV2dO-4CSGb5flD1MyPKJvw7wBDOYRwBadw" />
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  
+  
+
+  
+  <meta property="og:image" content="https://docs.citusdata.com/en/stable/_images/citus-docs-og-logo.png" />
+  <meta property="og:title" content="Concepts - Citus 13.0.1 documentation" />
+  <meta property="og:description" content="Docs for the Citus open source extension to Postgres. Citus gives you Postgres at any scale—from a single node to a large distributed database cluster. Available as 100% open source &amp; as a managed service with Azure Cosmos DB for PostgreSQL." />
+
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="citus-docs" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/get_started/concepts.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  <a class="skiplink" href="#maincontent">Skip to main content ></a>
+  <a href="https://citusdata.com" class="homepage">
+    <img src=../_images/logo.png class="logo" alt="Citus Data logo" />
+  </a>
+
+  
+            <a href="../index.html" class="icon icon-home"> Citus
+          </a>
+              <div class="version">
+                13.0
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" id="main-search" autocomplete="off" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div>
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Main">
+              <p class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="what_is_citus.html">What is Citus?</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="what_is_citus.html#citus-gives-you-postgres-at-any-scale">Citus Gives You Postgres At Any Scale</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="what_is_citus.html#when-to-use-citus">When to Use Citus</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="what_is_citus.html#multi-tenant-saas-database">Multi-Tenant SaaS Database</a></li>
+<li class="toctree-l2"><a class="reference internal" href="what_is_citus.html#real-time-analytics">Real-Time Analytics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="what_is_citus.html#microservices">Microservices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="what_is_citus.html#considerations-for-use">Considerations for Use</a></li>
+<li class="toctree-l2"><a class="reference internal" href="what_is_citus.html#when-citus-is-inappropriate">When Citus is Inappropriate</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials.html">Quick Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_multi_tenant.html">Multi-tenant Applications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_multi_tenant.html#data-model-and-sample-data">Data model and sample data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_multi_tenant.html#creating-tables">Creating tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_multi_tenant.html#distributing-tables-and-loading-data">Distributing tables and loading data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_multi_tenant.html#running-queries">Running queries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_realtime_analytics.html">Real-time Analytics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_realtime_analytics.html#data-model-and-sample-data">Data model and sample data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_realtime_analytics.html#creating-tables">Creating tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_realtime_analytics.html#distributing-tables-and-loading-data">Distributing tables and loading data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_realtime_analytics.html#running-queries">Running queries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_microservices.html">Microservices</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_microservices.html#distributed-schemas">Distributed schemas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_microservices.html#creating-tables">Creating tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_microservices.html#configure-services">Configure services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_microservices.html#running-the-services">Running the services</a></li>
+<li class="toctree-l3"><a class="reference internal" href="tutorial_microservices.html#exploring-the-database">Exploring the database</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Install</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation/single_node.html">Single-Node Citus</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/single_node_docker.html">Docker (Mac or Linux)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/single_node_debian.html">Ubuntu or Debian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/single_node_rhel.html">Fedora, CentOS, or Red Hat</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/multi_node.html">Multi-Node Citus</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation/multi_node_debian.html">Ubuntu or Debian</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation/multi_node_debian.html#steps-to-be-executed-on-all-nodes">Steps to be executed on all nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation/multi_node_debian.html#steps-to-be-executed-on-the-coordinator-node">Steps to be executed on the coordinator node</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../installation/multi_node_rhel.html">Fedora, CentOS, or Red Hat</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation/multi_node_rhel.html#steps-to-be-executed-on-all-nodes">Steps to be executed on all nodes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../installation/multi_node_rhel.html#steps-to-be-executed-on-the-coordinator-node">Steps to be executed on the coordinator node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../installation/citus_cloud.html">Managed Service</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use-Case Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../use_cases/multi_tenant.html">Multi-tenant Applications</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#let-s-make-an-app-ad-analytics">Let’s Make an App – Ad Analytics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#scaling-the-relational-data-model">Scaling the Relational Data Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#preparing-tables-and-ingesting-data">Preparing Tables and Ingesting Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../use_cases/multi_tenant.html#try-it-yourself">Try it Yourself</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#integrating-applications">Integrating Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#sharing-data-between-tenants">Sharing Data Between Tenants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#online-changes-to-the-schema">Online Changes to the Schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#when-data-differs-across-tenants">When Data Differs Across Tenants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#scaling-hardware-resources">Scaling Hardware Resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#dealing-with-big-tenants">Dealing with Big Tenants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/multi_tenant.html#where-to-go-from-here">Where to Go From Here</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../use_cases/realtime_analytics.html">Real-Time Dashboards</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/realtime_analytics.html#data-model">Data Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/realtime_analytics.html#rollups">Rollups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/realtime_analytics.html#expiring-old-data">Expiring Old Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/realtime_analytics.html#approximate-distinct-counts">Approximate Distinct Counts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/realtime_analytics.html#unstructured-data-with-jsonb">Unstructured Data with JSONB</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../use_cases/timeseries.html">Timeseries Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/timeseries.html#scaling-timeseries-data-on-citus">Scaling Timeseries Data on Citus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/timeseries.html#automating-partition-creation">Automating Partition Creation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../use_cases/timeseries.html#archiving-with-columnar-storage">Archiving with Columnar Storage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../use_cases/timeseries.html#archiving-a-row-partition-to-columnar-storage">Archiving a Row Partition to Columnar Storage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architecture</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#nodes">Nodes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#coordinator-and-workers">Coordinator and Workers</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sharding-models">Sharding models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#row-based-sharding">Row-based sharding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#schema-based-sharding">Schema-based sharding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sharding-tradeoffs">Sharding tradeoffs</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#distributed-data">Distributed Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#table-types">Table Types</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#type-1-distributed-tables">Type 1: Distributed Tables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#type-2-reference-tables">Type 2: Reference Tables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#type-3-local-tables">Type 3: Local Tables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#type-4-local-managed-tables">Type 4: Local Managed Tables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#type-5-schema-tables">Type 5: Schema Tables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#shards">Shards</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#shard-placements">Shard Placements</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#co-location">Co-Location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parallelism">Parallelism</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#query-execution">Query Execution</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Develop</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../develop/app_type.html">Determining Application Type</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../develop/app_type.html#at-a-glance">At a Glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/app_type.html#examples-and-characteristics">Examples and Characteristics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../sharding/data_modeling.html">Choosing Distribution Column</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../sharding/data_modeling.html#multi-tenant-apps">Multi-Tenant Apps</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#best-practices">Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sharding/data_modeling.html#real-time-apps">Real-Time Apps</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#id1">Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sharding/data_modeling.html#timeseries-data">Timeseries Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#id2">Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sharding/data_modeling.html#table-co-location">Table Co-Location</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#data-co-location-in-citus-for-hash-distributed-tables">Data co-location in Citus for hash-distributed tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#a-practical-example-of-co-location">A practical example of co-location</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#using-regular-postgresql-tables">Using Regular PostgreSQL Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#distributing-tables-by-id">Distributing tables by ID</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#distributing-tables-by-tenant">Distributing tables by tenant</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#co-location-means-better-feature-support">Co-location means better feature support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sharding/data_modeling.html#query-performance">Query Performance</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/migration.html">Migrating an Existing App</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../develop/migration_mt_schema.html">Identify Distribution Strategy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_mt_schema.html#pick-distribution-key">Pick distribution key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_mt_schema.html#identify-types-of-tables">Identify types of tables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/migration_mt_schema.html#prepare-source-tables-for-migration">Prepare Source Tables for Migration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_mt_schema.html#add-distribution-keys">Add distribution keys</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_mt_schema.html#backfill-newly-created-columns">Backfill newly created columns</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/migration_mt_query.html">Prepare Application for Citus</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_mt_query.html#set-up-development-citus-cluster">Set up Development Citus Cluster</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/migration_mt_query.html#include-distribution-column-in-keys">Include distribution column in keys</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_mt_query.html#add-distribution-key-to-queries">Add distribution key to queries</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/migration_mt_ror.html">Ruby on Rails</a></li>
+<li class="toctree-l4"><a class="reference external" href="https://django-multitenant.readthedocs.io/en/latest/migration_mt_django.html">Django Multitenant</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/migration_mt_asp.html">ASP.NET</a></li>
+<li class="toctree-l4"><a class="reference external" href="https://www.citusdata.com/blog/2018/02/13/using-hibernate-and-spring-to-build-multitenant-java-apps/">Java Hibernate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/migration_mt_query.html#other-sql-principles">Other (SQL Principles)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_mt_query.html#enable-secure-connections">Enable Secure Connections</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_mt_query.html#check-for-cross-node-traffic">Check for cross-node traffic</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/migration_data.html">Migrate Production Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_data_small.html">Small Database Migration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/migration_data_big.html">Big Database Migration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/migration_data_big.html#duplicate-schema">Duplicate schema</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/migration_data_big.html#enable-logical-replication">Enable logical replication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/migration_data_big.html#open-access-for-network-connection">Open access for network connection</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/migration_data_big.html#begin-replication">Begin Replication</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/migration_data_big.html#switch-over-to-citus-and-stop-all-connections-to-old-database">Switch over to Citus and stop all connections to old database</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/reference.html">SQL Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../develop/reference_ddl.html">Creating and Modifying Distributed Objects (DDL)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_ddl.html#creating-and-distributing-schemas">Creating and Distributing Schemas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_ddl.html#creating-and-distributing-tables">Creating And Distributing Tables</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_ddl.html#reference-tables">Reference Tables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_ddl.html#distributing-coordinator-data">Distributing Coordinator Data</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_ddl.html#co-locating-tables">Co-Locating Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_ddl.html#dropping-tables">Dropping Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_ddl.html#modifying-tables">Modifying Tables</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_ddl.html#adding-modifying-columns">Adding/Modifying Columns</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_ddl.html#adding-removing-constraints">Adding/Removing Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_ddl.html#using-not-valid-constraints">Using NOT VALID Constraints</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_ddl.html#adding-removing-indices">Adding/Removing Indices</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_ddl.html#types-and-functions">Types and Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_ddl.html#manual-modification">Manual Modification</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/reference_dml.html">Ingesting, Modifying Data (DML)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_dml.html#inserting-data">Inserting Data</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_dml.html#from-select-clause-distributed-rollups">“From Select” Clause (Distributed Rollups)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_dml.html#copy-command-bulk-load">COPY Command (Bulk load)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/reference_dml.html#caching-aggregations-with-rollups">Caching Aggregations with Rollups</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_dml.html#updates-and-deletion">Updates and Deletion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_dml.html#maximizing-write-performance">Maximizing Write Performance</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/reference_sql.html">Querying Distributed Tables (SQL)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_sql.html#aggregate-functions">Aggregate Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_sql.html#count-distinct-aggregates">Count (Distinct) Aggregates</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_sql.html#estimating-top-n-items">Estimating Top N Items</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_sql.html#percentile-calculations">Percentile Calculations</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_sql.html#limit-pushdown">Limit Pushdown</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_sql.html#views-on-distributed-tables">Views on Distributed Tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_sql.html#joins">Joins</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_sql.html#co-located-joins">Co-located joins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_sql.html#reference-table-joins">Reference table joins</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_sql.html#repartition-joins">Repartition joins</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/reference_processing.html">Query Processing</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_processing.html#distributed-query-planner">Distributed Query Planner</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_processing.html#distributed-query-executor">Distributed Query Executor</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_processing.html#subquery-cte-push-pull-execution">Subquery/CTE Push-Pull Execution</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_processing.html#postgresql-planner-and-executor">PostgreSQL planner and executor</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/reference_propagation.html">Manual Query Propagation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_propagation.html#running-on-all-workers">Running on all Workers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_propagation.html#running-on-all-shards">Running on all Shards</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_propagation.html#limitations">Limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/reference_workarounds.html">SQL Support and Workarounds</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_workarounds.html#limitations">Limitations</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_workarounds.html#general">General</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_workarounds.html#cross-node-sql-queries">Cross-Node SQL Queries</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_workarounds.html#schema-based-sharding-sql-compatibility">Schema-based Sharding SQL compatibility</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/reference_workarounds.html#workarounds">Workarounds</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_workarounds.html#work-around-limitations-using-ctes">Work around limitations using CTEs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_workarounds.html#temp-tables-the-workaround-of-last-resort">Temp Tables: the Workaround of Last Resort</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/reference_workarounds.html#subqueries-within-insert-queries">Subqueries within INSERT queries</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/api.html">Citus API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../develop/api_udf.html">Citus Utility Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_udf.html#table-and-shard-ddl">Table and Shard DDL</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-schema-distribute">citus_schema_distribute</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-schema-undistribute">citus_schema_undistribute</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-schema-move">citus_schema_move</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#create-distributed-table">create_distributed_table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#truncate-local-data-after-distributing-table">truncate_local_data_after_distributing_table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#undistribute-table">undistribute_table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#alter-distributed-table">alter_distributed_table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#alter-table-set-access-method">alter_table_set_access_method</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#remove-local-tables-from-metadata">remove_local_tables_from_metadata</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#create-reference-table">create_reference_table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-add-local-table-to-metadata">citus_add_local_table_to_metadata</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#update-distributed-table-colocation">update_distributed_table_colocation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#create-distributed-function">create_distributed_function</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#alter-columnar-table-set">alter_columnar_table_set</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#create-time-partitions">create_time_partitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#drop-old-time-partitions">drop_old_time_partitions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#alter-old-partitions-set-access-method">alter_old_partitions_set_access_method</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_udf.html#metadata-configuration-information">Metadata / Configuration Information</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-add-node">citus_add_node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-update-node">citus_update_node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-set-node-property">citus_set_node_property</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-add-inactive-node">citus_add_inactive_node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-activate-node">citus_activate_node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-disable-node">citus_disable_node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-add-secondary-node">citus_add_secondary_node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-remove-node">citus_remove_node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-get-active-worker-nodes">citus_get_active_worker_nodes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-backend-gpid">citus_backend_gpid</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-check-cluster-node-health">citus_check_cluster_node_health</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-set-coordinator-host">citus_set_coordinator_host</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#get-shard-id-for-distribution-column">get_shard_id_for_distribution_column</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#column-to-column-name">column_to_column_name</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-relation-size">citus_relation_size</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-table-size">citus_table_size</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-total-relation-size">citus_total_relation_size</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-stat-statements-reset">citus_stat_statements_reset</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_udf.html#cluster-management-and-repair-functions">Cluster Management And Repair Functions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-move-shard-placement">citus_move_shard_placement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-rebalance-start">citus_rebalance_start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-rebalance-status">citus_rebalance_status</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-rebalance-stop">citus_rebalance_stop</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-rebalance-wait">citus_rebalance_wait</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#rebalance-table-shards">rebalance_table_shards</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#get-rebalance-table-shards-plan">get_rebalance_table_shards_plan</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#get-rebalance-progress">get_rebalance_progress</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-add-rebalance-strategy">citus_add_rebalance_strategy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-set-default-rebalance-strategy">citus_set_default_rebalance_strategy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-remote-connection-stats">citus_remote_connection_stats</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-drain-node">citus_drain_node</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#isolate-tenant-to-new-shard">isolate_tenant_to_new_shard</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_udf.html#citus-create-restore-point">citus_create_restore_point</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/api_metadata.html">Citus Tables and Views</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_metadata.html#coordinator-metadata">Coordinator Metadata</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#partition-table">Partition table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#shard-table">Shard table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#shard-information-view">Shard information view</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#shard-placement-table">Shard placement table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#worker-node-table">Worker node table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#distributed-object-table">Distributed object table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#citus-schemas-view">Citus schemas view</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#citus-tables-view">Citus tables view</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#time-partitions-view">Time partitions view</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#co-location-group-table">Co-location group table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#rebalancer-strategy-table">Rebalancer strategy table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#query-statistics-table">Query statistics table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#tenant-level-query-statistics-view">Tenant-level query statistics view</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#distributed-query-activity">Distributed Query Activity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_metadata.html#tables-on-all-nodes">Tables on all Nodes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#connection-credentials-table">Connection Credentials Table</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_metadata.html#connection-pooling-credentials">Connection Pooling Credentials</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/api_guc.html">Configuration Reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_guc.html#general-configuration">General configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-max-background-task-executors-per-node-integer">citus.max_background_task_executors_per_node (integer)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-max-worker-nodes-tracked-integer">citus.max_worker_nodes_tracked (integer)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-use-secondary-nodes-enum">citus.use_secondary_nodes (enum)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-cluster-name-text">citus.cluster_name (text)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-enable-version-checks-boolean">citus.enable_version_checks (boolean)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-log-distributed-deadlock-detection-boolean">citus.log_distributed_deadlock_detection (boolean)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-distributed-deadlock-detection-factor-floating-point">citus.distributed_deadlock_detection_factor (floating point)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-node-connection-timeout-integer">citus.node_connection_timeout (integer)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-node-conninfo-text">citus.node_conninfo (text)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-local-hostname-text">citus.local_hostname (text)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-show-shards-for-app-name-prefixes-text">citus.show_shards_for_app_name_prefixes (text)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-rebalancer-by-disk-size-base-cost-integer">citus.rebalancer_by_disk_size_base_cost (integer)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_guc.html#query-statistics">Query Statistics</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-stat-statements-purge-interval-integer">citus.stat_statements_purge_interval (integer)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-stat-statements-max-integer">citus.stat_statements_max (integer)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-stat-statements-track-enum">citus.stat_statements_track (enum)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-stat-tenants-untracked-sample-rate-floating-point">citus.stat_tenants_untracked_sample_rate (floating point)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_guc.html#data-loading">Data Loading</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-multi-shard-commit-protocol-enum">citus.multi_shard_commit_protocol (enum)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-shard-count-integer">citus.shard_count (integer)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-shard-max-size-integer">citus.shard_max_size (integer)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-replicate-reference-tables-on-activate-boolean">citus.replicate_reference_tables_on_activate (boolean)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-metadata-sync-mode-enum">citus.metadata_sync_mode (enum)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_guc.html#planner-configuration">Planner Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-local-table-join-policy-enum">citus.local_table_join_policy (enum)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-limit-clause-row-fetch-count-integer">citus.limit_clause_row_fetch_count (integer)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-count-distinct-error-rate-floating-point">citus.count_distinct_error_rate (floating point)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-task-assignment-policy-enum">citus.task_assignment_policy (enum)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#enable-non-colocated-router-query-pushdown-boolean">enable_non_colocated_router_query_pushdown (boolean)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_guc.html#intermediate-data-transfer">Intermediate Data Transfer</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-binary-worker-copy-format-boolean">citus.binary_worker_copy_format (boolean)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-max-intermediate-result-size-integer">citus.max_intermediate_result_size (integer)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_guc.html#ddl">DDL</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-enable-ddl-propagation-boolean">citus.enable_ddl_propagation (boolean)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-enable-local-reference-table-foreign-keys-boolean">citus.enable_local_reference_table_foreign_keys (boolean)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-enable-change-data-capture-boolean">citus.enable_change_data_capture (boolean)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#citus-enable-schema-based-sharding-boolean">citus.enable_schema_based_sharding (boolean)</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/api_guc.html#executor-configuration">Executor Configuration</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#general">General</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../develop/api_guc.html#explain-output">Explain output</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../develop/integrations.html">External Integrations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../develop/integrations.html#change-data-capture-cdc">Change Data Capture (CDC)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/integrations.html#differences-from-single-node-postgresql">Differences from single-node PostgreSQL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/integrations.html#logical-replication-of-distributed-tables-to-postgresql-tables">Logical replication of distributed tables to PostgreSQL tables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../develop/integrations.html#logical-decoding-caveats">Logical decoding caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/integrations.html#ingesting-data-from-kafka">Ingesting Data from Kafka</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../develop/integrations.html#caveats">Caveats</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/integrations.html#ingesting-data-from-spark">Ingesting Data from Spark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../develop/integrations.html#business-intelligence-with-tableau">Business Intelligence with Tableau</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Administer</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../admin_guide/cluster_management.html">Cluster Management</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#choosing-cluster-size">Choosing Cluster Size</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#shard-count">Shard Count</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../admin_guide/cluster_management.html#multi-tenant-saas-use-case">Multi-Tenant SaaS Use-Case</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../admin_guide/cluster_management.html#real-time-analytics-use-case">Real-Time Analytics Use-Case</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#initial-hardware-size">Initial Hardware Size</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#id2">Multi-Tenant SaaS Use-Case</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#id3">Real-Time Analytics Use-Case</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#scaling-the-cluster">Scaling the cluster</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#add-a-worker">Add a worker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#rebalance-shards-without-downtime">Rebalance Shards without Downtime</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../admin_guide/cluster_management.html#parallel-rebalancing">Parallel Rebalancing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../admin_guide/cluster_management.html#how-it-works">How it Works</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#adding-a-coordinator">Adding a coordinator</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#dealing-with-node-failures">Dealing With Node Failures</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#worker-node-failures">Worker Node Failures</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#coordinator-node-failures">Coordinator Node Failures</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#tenant-isolation">Tenant Isolation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#row-based-sharding">Row-based sharding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#schema-based-sharding">Schema-based sharding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#make-the-move">Make the move</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#viewing-query-statistics">Viewing Query Statistics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#tenant-level-statistics">Tenant-level Statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#statistics-expiration">Statistics Expiration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#resource-conservation">Resource Conservation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#limiting-long-running-queries">Limiting Long-Running Queries</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#security">Security</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#connection-management">Connection Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#setup-certificate-authority-signed-certificates">Setup Certificate Authority signed certificates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#increasing-worker-security">Increasing Worker Security</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/cluster_management.html#row-level-security">Row-Level Security</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#postgresql-extensions">PostgreSQL extensions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/cluster_management.html#creating-a-new-database">Creating a New Database</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin_guide/table_management.html">Table Management</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/table_management.html#determining-table-and-relation-size">Determining Table and Relation Size</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/table_management.html#vacuuming-distributed-tables">Vacuuming Distributed Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/table_management.html#analyzing-distributed-tables">Analyzing Distributed Tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/table_management.html#columnar-storage">Columnar Storage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/table_management.html#usage">Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/table_management.html#measuring-compression">Measuring compression</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/table_management.html#example">Example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/table_management.html#gotchas">Gotchas</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/table_management.html#limitations">Limitations</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin_guide/upgrading_citus.html">Upgrading Citus</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/upgrading_citus.html#upgrading-citus-versions">Upgrading Citus Versions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/upgrading_citus.html#patch-version-upgrade">Patch Version Upgrade</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/upgrading_citus.html#major-and-minor-version-upgrades">Major and Minor Version Upgrades</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../admin_guide/upgrading_citus.html#step-1-update-citus-package">Step 1. Update Citus Package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../admin_guide/upgrading_citus.html#step-2-apply-update-in-db">Step 2. Apply Update in DB</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/upgrading_citus.html#upgrading-postgresql-version-from-16-to-17">Upgrading PostgreSQL version from 16 to 17</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/upgrading_citus.html#for-every-node">For Every Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Troubleshoot</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../performance/performance_tuning.html">Query Performance Tuning</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../performance/performance_tuning.html#table-distribution-and-shards">Table Distribution and Shards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../performance/performance_tuning.html#postgresql-tuning">PostgreSQL tuning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../performance/performance_tuning.html#scaling-out-performance">Scaling Out Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../performance/performance_tuning.html#distributed-query-performance-tuning">Distributed Query Performance Tuning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../performance/performance_tuning.html#general">General</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../performance/performance_tuning.html#subquery-cte-network-overhead">Subquery/CTE Network Overhead</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../performance/performance_tuning.html#advanced">Advanced</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../performance/performance_tuning.html#connection-management">Connection Management</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../performance/performance_tuning.html#task-assignment-policy">Task Assignment Policy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../performance/performance_tuning.html#intermediate-data-transfer-format">Intermediate Data Transfer Format</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../performance/performance_tuning.html#binary-protocol">Binary protocol</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../performance/performance_tuning.html#scaling-out-data-ingestion">Scaling Out Data Ingestion</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../performance/performance_tuning.html#real-time-insert-and-updates">Real-time Insert and Updates</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../performance/performance_tuning.html#insert-throughput">Insert Throughput</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../performance/performance_tuning.html#update-throughput">Update Throughput</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../performance/performance_tuning.html#insert-and-update-throughput-checklist">Insert and Update: Throughput Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../performance/performance_tuning.html#insert-and-update-latency">Insert and Update: Latency</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../performance/performance_tuning.html#staging-data-temporarily">Staging Data Temporarily</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../performance/performance_tuning.html#bulk-copy-250k-2m-s">Bulk Copy (250K - 2M/s)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../admin_guide/diagnostic_queries.html">Useful Diagnostic Queries</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#finding-which-shard-contains-data-for-a-specific-tenant">Finding which shard contains data for a specific tenant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#finding-which-node-hosts-a-distributed-schema">Finding which node hosts a distributed schema</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#finding-the-distribution-column-for-a-table">Finding the distribution column for a table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#detecting-locks">Detecting locks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#querying-the-size-of-your-shards">Querying the size of your shards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#querying-the-size-of-all-distributed-tables">Querying the size of all distributed tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#identifying-unused-indices">Identifying unused indices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#monitoring-client-connection-count">Monitoring client connection count</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#viewing-system-queries">Viewing system queries</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#active-queries">Active queries</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#why-are-queries-waiting">Why are queries waiting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#index-hit-rate">Index hit rate</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../admin_guide/diagnostic_queries.html#cache-hit-rate">Cache hit rate</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/common_errors.html">Common Error Messages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#could-not-receive-query-results">Could not receive query results</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#resolution">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#canceling-the-transaction-since-it-was-involved-in-a-distributed-deadlock">Canceling the transaction since it was involved in a distributed deadlock</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id1">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#could-not-connect-to-server-cannot-assign-requested-address">Could not connect to server: Cannot assign requested address</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id2">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#ssl-error-certificate-verify-failed">SSL error: certificate verify failed</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id3">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#could-not-connect-to-any-active-placements">Could not connect to any active placements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id4">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#remaining-connection-slots-are-reserved-for-non-replication-superuser-connections">Remaining connection slots are reserved for non-replication superuser connections</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id5">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#pgbouncer-cannot-connect-to-server">PgBouncer cannot connect to server</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id6">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#relation-foo-is-not-distributed">Relation <em>foo</em> is not distributed</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id7">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#unsupported-clause-type">Unsupported clause type</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id8">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#cannot-open-new-connections-after-the-first-modification-command-within-a-transaction">Cannot open new connections after the first modification command within a transaction</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id9">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#cannot-create-uniqueness-constraint">Cannot create uniqueness constraint</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id10">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#function-create-distributed-table-does-not-exist">Function create_distributed_table does not exist</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id11">Resolution</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/common_errors.html#stable-functions-used-in-update-queries-cannot-be-called-with-column-references">STABLE functions used in UPDATE queries cannot be called with column references</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../reference/common_errors.html#id12">Resolution</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">FAQ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq/faq.html">Frequently Asked Questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#can-i-create-primary-keys-on-distributed-tables">Can I create primary keys on distributed tables?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#how-do-i-add-nodes-to-an-existing-citus-cluster">How do I add nodes to an existing Citus cluster?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#how-does-citus-handle-failure-of-a-worker-node">How does Citus handle failure of a worker node?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#how-does-citus-handle-failover-of-the-coordinator-node">How does Citus handle failover of the coordinator node?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#are-there-any-postgresql-features-not-supported-by-citus">Are there any PostgreSQL features not supported by Citus?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#how-do-i-choose-the-shard-count-when-i-hash-partition-my-data">How do I choose the shard count when I hash-partition my data?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#how-do-i-change-the-shard-count-for-a-hash-partitioned-table">How do I change the shard count for a hash partitioned table?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#how-does-citus-support-count-distinct-queries">How does citus support count(distinct) queries?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#in-which-situations-are-uniqueness-constraints-supported-on-distributed-tables">In which situations are uniqueness constraints supported on distributed tables?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#how-do-i-create-database-roles-functions-extensions-etc-in-a-citus-cluster">How do I create database roles, functions, extensions etc in a Citus cluster?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#what-if-a-worker-node-s-address-changes">What if a worker node’s address changes?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#which-shard-contains-data-for-a-particular-tenant">Which shard contains data for a particular tenant?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#i-forgot-the-distribution-column-of-a-table-how-do-i-find-it">I forgot the distribution column of a table, how do I find it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#can-i-distribute-a-table-by-multiple-keys">Can I distribute a table by multiple keys?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#why-does-pg-relation-size-report-zero-bytes-for-a-distributed-table">Why does pg_relation_size report zero bytes for a distributed table?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#why-am-i-seeing-an-error-about-max-intermediate-result-size">Why am I seeing an error about max_intermediate_result_size?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#can-i-run-citus-on-microsoft-azure">Can I run Citus on Microsoft Azure?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#can-i-shard-by-schema-on-citus-for-multi-tenant-applications">Can I shard by schema on Citus for multi-tenant applications?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#how-does-cstore-fdw-work-with-citus">How does cstore_fdw work with Citus?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/faq.html#what-happened-to-pg-shard">What happened to pg_shard?</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Articles</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../articles/index.html">Related Articles</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../articles/efficient_rollup.html">Efficient Rollup Tables with HyperLogLog in Postgres</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../articles/efficient_rollup.html#rollup-tables-without-hllusing-github-events-data-as-an-example">Rollup tables without HLL—using GitHub events data as an example</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/efficient_rollup.html#without-hll-rollup-tables-have-a-few-limitations">Without HLL, rollup tables have a few limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/efficient_rollup.html#hll-to-the-rescue">HLL to the rescue</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/efficient_rollup.html#hll-and-rollup-tables-in-action-together">HLL and rollup tables in action, together</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/efficient_rollup.html#what-kinds-of-queries-can-hll-answer">What kinds of queries can HLL answer?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/efficient_rollup.html#a-rollup-table-with-hll-is-worth-a-thousand-rollup-tables-without-hll">A rollup table with HLL is worth a thousand rollup tables without HLL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/efficient_rollup.html#want-to-learn-more-about-hll-in-postgres">Want to learn more about HLL in Postgres?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../articles/hll_count_distinct.html">Distributed Distinct Count with HyperLogLog on Postgres</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../articles/hll_count_distinct.html#what-does-hll-do-behind-the-curtains">What does HLL do behind the curtains?</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../articles/hll_count_distinct.html#hash-all-elements">Hash all elements</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../articles/hll_count_distinct.html#observe-the-data-for-rare-patterns">Observe the data for rare patterns</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../articles/hll_count_distinct.html#stochastic-averaging">Stochastic Averaging</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../articles/hll_count_distinct.html#more">More?</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/hll_count_distinct.html#hll-in-distributed-systems">HLL in distributed systems</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/hll_count_distinct.html#hands-on-with-hll">Hands on with HLL</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../articles/hll_count_distinct.html#setup">Setup</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../articles/hll_count_distinct.html#examples">Examples</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../articles/hll_count_distinct.html#conclusion">Conclusion</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../articles/parallel_indexing.html">Postgres Parallel Indexing in Citus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../articles/aggregation.html">Real-time Event Aggregation at Scale Using Postgres with Citus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../articles/outer_joins.html">How Distributed Outer Joins on PostgreSQL with Citus Work</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../articles/outer_joins.html#distributed-outer-joins-with-citus">Distributed Outer Joins with Citus</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../articles/designing_saas.html">Designing your SaaS Database for Scale with Postgres</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../articles/metrics_dashboard.html">Building a Scalable Postgres Metrics Backend using the Citus Extension</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../articles/metrics_dashboard.html#time-series-metrics">Time-Series Metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/metrics_dashboard.html#events">Events</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../articles/sharding_mt_app.html">Sharding a Multi-Tenant App with Postgres</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../articles/sharding_mt_app.html#tenancy">Tenancy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/sharding_mt_app.html#multi-tenancy-and-co-location-a-perfect-pair">Multi-tenancy and co-location, a perfect pair</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/sharding_mt_app.html#in-conclusion">In conclusion</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../articles/semi_structured_data.html">Sharding Postgres with Semi-Structured Data and Its Performance Implications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../articles/semi_structured_data.html#one-large-table-without-joins">One large table, without joins</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/semi_structured_data.html#enter-citus">Enter Citus</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/semi_structured_data.html#the-query-workload">The query workload</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../articles/semi_structured_data.html#every-distribution-has-its-thorns">Every distribution has its thorns</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../articles/faceted_search.html">Scalable Real-time Product Search using PostgreSQL with Citus</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" aria-label="Top" >
+          <button data-toggle="wy-nav-top" class="fa fa-bars"></button>
+          <a href="../index.html">Citus</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+<div role="navigation" aria-label="Breadcrumbs">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Documentation home page"></a> &raquo;</li>
+      <li>Concepts</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <div id="maincontent" />
+
+  
+  <div class="section" id="concepts">
+<span id="citus-concepts"></span><h1>Concepts<a class="headerlink" href="#concepts" title="Permalink to this heading"></a></h1>
+<div class="section" id="nodes">
+<span id="distributed-arch"></span><h2>Nodes<a class="headerlink" href="#nodes" title="Permalink to this heading"></a></h2>
+<p>Citus is a PostgreSQL <a class="reference external" href="https://www.postgresql.org/docs/current/static/external-extensions.html">extension</a> that allows commodity database servers (called <em>nodes</em>) to coordinate with one another in a “shared nothing” architecture. The nodes form a <em>cluster</em> that allows PostgreSQL to hold more data and use more CPU cores than would be possible on a single computer. This architecture also allows the database to scale by simply adding more nodes to the cluster.</p>
+<div class="section" id="coordinator-and-workers">
+<h3>Coordinator and Workers<a class="headerlink" href="#coordinator-and-workers" title="Permalink to this heading"></a></h3>
+<p>Every cluster has one special node called the <em>coordinator</em> (the others are known as workers). Applications send their queries to the coordinator node which relays it to the relevant workers and accumulates the results.</p>
+<p>For each query, the coordinator either <em>routes</em> it to a single worker node, or <em>parallelizes</em> it across several depending on whether the required data lives on a single node or multiple.  The coordinator knows how to do this by consulting its metadata tables. These Citus-specific tables track the DNS names and health of worker nodes, and the distribution of data across nodes. For more information, see our <a class="reference internal" href="../develop/api_metadata.html#metadata-tables"><span class="std std-ref">Citus Tables and Views</span></a>.</p>
+</div>
+</div>
+<div class="section" id="sharding-models">
+<span id="id1"></span><h2>Sharding models<a class="headerlink" href="#sharding-models" title="Permalink to this heading"></a></h2>
+<p>Sharding is a technique used in database systems and distributed computing to horizontally partition data across multiple servers or nodes. It involves breaking up a large database or dataset into smaller, more manageable parts called <a class="reference internal" href="#shards"><span class="std std-ref">Shards</span></a>. Each shard contains a subset of the data, and together, they form the complete dataset.</p>
+<p>Citus offers two types of data sharding: row-based and schema-based. Each option comes with its own <a class="reference internal" href="#sharding-tradeoffs"><span class="std std-ref">Sharding tradeoffs</span></a>, allowing you to choose the approach that best aligns with your application’s requirements.</p>
+<div class="section" id="row-based-sharding">
+<span id="id2"></span><h3>Row-based sharding<a class="headerlink" href="#row-based-sharding" title="Permalink to this heading"></a></h3>
+<p>The traditional way in which Citus shards tables is the single database, shared schema model also known as row-based sharding, tenants co-exist as rows within the same table. The tenant is determined by defining a <a class="reference internal" href="#dist-column"><span class="std std-ref">Distribution Column</span></a> which allows splitting up a table horizontally.</p>
+<p>This is the most hardware efficient way of sharding. Tenants are densely packed and distributed among the nodes in the cluster. This approach however requires making sure that all tables in the schema have the distribution column and that all queries in the application filter by it. Row-based sharding shines in IoT workloads and for achieving the best margin out of hardware use.</p>
+<p>Benefits:</p>
+<ul class="simple">
+<li><p>Best performance</p></li>
+<li><p>Best tenant density per node</p></li>
+</ul>
+<p>Drawbacks:</p>
+<ul class="simple">
+<li><p>Requires schema modifications</p></li>
+<li><p>Requires application query modifications</p></li>
+<li><p>All tenants must share the same schema</p></li>
+</ul>
+</div>
+<div class="section" id="schema-based-sharding">
+<span id="id3"></span><h3>Schema-based sharding<a class="headerlink" href="#schema-based-sharding" title="Permalink to this heading"></a></h3>
+<p>Available since Citus 12.0, schema-based sharding is the shared database, separate schema model, the schema becomes the logical shard within the database. Multi-tenant apps can a use a schema per tenant to easily shard along the tenant dimension. Query changes are not required and the application usually only needs a small modification to set the proper <cite>search_path</cite> when switching tenants. Schema-based sharding is an ideal solution for microservices, and for ISVs deploying applications that cannot undergo the changes required to onboard row-based sharding.</p>
+<p>Benefits:</p>
+<ul class="simple">
+<li><p>Tenants can have heterogeneous schemas</p></li>
+<li><p>No schema modifications required</p></li>
+<li><p>No application query modifications required</p></li>
+<li><p><a class="reference internal" href="../develop/reference_workarounds.html#schema-based-sharding-limits"><span class="std std-ref">Schema-based Sharding SQL compatibility</span></a> is better compared to row-based sharding</p></li>
+</ul>
+<p>Drawbacks:</p>
+<ul class="simple">
+<li><p>Fewer tenants per node compared to row-based sharding</p></li>
+</ul>
+</div>
+<div class="section" id="sharding-tradeoffs">
+<span id="id4"></span><h3>Sharding tradeoffs<a class="headerlink" href="#sharding-tradeoffs" title="Permalink to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 22%" />
+<col style="width: 58%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Schema-based sharding</p></th>
+<th class="head"><p>Row-based sharding</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Multi-tenancy model</p></td>
+<td><p>Separate schema per tenant</p></td>
+<td><p>Shared tables with tenant ID columns</p></td>
+</tr>
+<tr class="row-odd"><td><p>Citus version</p></td>
+<td><p>12.0+</p></td>
+<td><p>All versions</p></td>
+</tr>
+<tr class="row-even"><td><p>Additional steps compared to vanilla PostgreSQL</p></td>
+<td><p>None, only a config change</p></td>
+<td><p>Use create_distributed_table on each table to distribute &amp; co-locate tables by tenant ID</p></td>
+</tr>
+<tr class="row-odd"><td><p>Number of tenants</p></td>
+<td><p>1-10k</p></td>
+<td><p>1-1M+</p></td>
+</tr>
+<tr class="row-even"><td><p>Data modelling requirement</p></td>
+<td><p>No foreign keys across distributed schemas</p></td>
+<td><p>Need to include a tenant ID column (a distribution column, also known as a sharding key) in each table, and in primary keys, foreign keys</p></td>
+</tr>
+<tr class="row-odd"><td><p>SQL requirement for single node queries</p></td>
+<td><p>Use a single distributed schema per query</p></td>
+<td><p>Joins and WHERE clauses should include tenant_id column</p></td>
+</tr>
+<tr class="row-even"><td><p>Parallel cross-tenant queries</p></td>
+<td><p>No</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Custom table definitions per tenant</p></td>
+<td><p>Yes</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p>Access control</p></td>
+<td><p>Schema permissions</p></td>
+<td><p>Schema permissions</p></td>
+</tr>
+<tr class="row-odd"><td><p>Data sharing across tenants</p></td>
+<td><p>Yes, using reference tables (in a separate schema)</p></td>
+<td><p>Yes, using reference tables</p></td>
+</tr>
+<tr class="row-even"><td><p>Tenant to shard isolation</p></td>
+<td><p>Every tenant has its own shard group by definition</p></td>
+<td><p>Can give specific tenant IDs their own shard group via isolate_tenant_to_new_shard</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section" id="distributed-data">
+<h2>Distributed Data<a class="headerlink" href="#distributed-data" title="Permalink to this heading"></a></h2>
+<div class="section" id="table-types">
+<span id="id5"></span><h3>Table Types<a class="headerlink" href="#table-types" title="Permalink to this heading"></a></h3>
+<p>There are three types of tables in a Citus cluster, each used for different purposes.</p>
+<div class="section" id="type-1-distributed-tables">
+<h4>Type 1: Distributed Tables<a class="headerlink" href="#type-1-distributed-tables" title="Permalink to this heading"></a></h4>
+<p>The first type, and most common, is <em>distributed</em> tables. These appear to be normal tables to SQL statements, but are horizontally <em>partitioned</em> across worker nodes.</p>
+<img alt="select statement parallelized across shards" src="../_images/diagram-parallel-select.png" />
+<p>Here the rows of <code class="docutils literal notranslate"><span class="pre">table</span></code> are stored in tables <code class="docutils literal notranslate"><span class="pre">table_1001</span></code>, <code class="docutils literal notranslate"><span class="pre">table_1002</span></code> etc on the workers. The component worker tables are called <em>shards</em>.</p>
+<p>Citus runs not only SQL but DDL statements throughout a cluster, so changing the schema of a distributed table cascades to update all the table’s shards across workers.</p>
+<p>To learn how to create a distributed table, see <a class="reference internal" href="../develop/reference_ddl.html#ddl"><span class="std std-ref">Creating and Modifying Distributed Objects (DDL)</span></a>.</p>
+<div class="section" id="distribution-column">
+<span id="dist-column"></span><h5>Distribution Column<a class="headerlink" href="#distribution-column" title="Permalink to this heading"></a></h5>
+<p>Citus uses algorithmic sharding to assign rows to shards. This means the assignment is made deterministically – in our case based on the value of a particular table column called the <em>distribution column.</em> The cluster administrator must designate this column when distributing a table. Making the right choice is important for performance and functionality, as described in the general topic of <a class="reference internal" href="../sharding/data_modeling.html#distributed-data-modeling"><span class="std std-ref">Distributed Data Modeling</span></a>.</p>
+</div>
+</div>
+<div class="section" id="type-2-reference-tables">
+<h4>Type 2: Reference Tables<a class="headerlink" href="#type-2-reference-tables" title="Permalink to this heading"></a></h4>
+<p>A reference table is a type of distributed table whose entire contents are concentrated into a single shard which is replicated on every worker. Thus queries on any worker can access the reference information locally, without the network overhead of requesting rows from another node. Reference tables have no distribution column because there is no need to distinguish separate shards per row.</p>
+<p>Reference tables are typically small, and are used to store data that is relevant to queries running on any worker node. For example, enumerated values like order statuses, or product categories.</p>
+<p>When interacting with a reference table we automatically perform two-phase commits (<a class="reference external" href="https://en.wikipedia.org/wiki/Two-phase_commit_protocol">2PC</a>) on transactions. This means that Citus makes sure your data is always in a consistent state, regardless of whether you are writing, modifying, or deleting it.</p>
+<p>The <a class="reference internal" href="../develop/reference_ddl.html#reference-tables"><span class="std std-ref">Reference Tables</span></a> section talks more about these tables and how to create them.</p>
+</div>
+<div class="section" id="type-3-local-tables">
+<h4>Type 3: Local Tables<a class="headerlink" href="#type-3-local-tables" title="Permalink to this heading"></a></h4>
+<p>When you use Citus, the coordinator node you connect to and interact with is a regular PostgreSQL database with the Citus extension installed. Thus you can create ordinary tables and choose not to shard them. This is useful for small administrative tables that don’t participate in join queries. An example would be users table for application login and authentication.</p>
+<p>Creating standard PostgreSQL tables is easy because it’s the default. It’s what you get when you run CREATE TABLE. In almost every Citus deployment we see standard PostgreSQL tables co-existing with distributed and reference tables. Indeed, Citus itself uses local tables to hold cluster metadata, as mentioned earlier.</p>
+</div>
+<div class="section" id="type-4-local-managed-tables">
+<h4>Type 4: Local Managed Tables<a class="headerlink" href="#type-4-local-managed-tables" title="Permalink to this heading"></a></h4>
+<p>When <a class="reference internal" href="../develop/api_guc.html#enable-local-ref-fkeys"><span class="std std-ref">citus.enable_local_reference_table_foreign_keys (boolean)</span></a> is enabled, Citus may automatically add local tables to metadata if a foreign key reference exists between a local table and a reference table. Additionally this tables can be manually created by executing <a class="reference internal" href="../develop/api_udf.html#citus-add-local-table-to-metadata"><span class="std std-ref">citus_add_local_table_to_metadata</span></a> function on regular local tables. Tables present in metadata are considered managed tables and can be queried from any node, Citus will know to route to the coordinator to obtain data from the local managed table. Such tables are displayed as <cite>local</cite> in <a class="reference internal" href="../develop/api_metadata.html#citus-tables"><span class="std std-ref">Citus tables view</span></a>.</p>
+</div>
+<div class="section" id="type-5-schema-tables">
+<h4>Type 5: Schema Tables<a class="headerlink" href="#type-5-schema-tables" title="Permalink to this heading"></a></h4>
+<p>WHen using <a class="reference internal" href="#schema-based-sharding"><span class="std std-ref">Schema-based sharding</span></a> introduced in Citus 12.0, distributed schemas are automatically associated with individual colocation groups such that the tables created in those schemas are automatically converted to colocated distributed tables without a shard key. Such tables are considered schema tables and are displayed as <cite>schema</cite> in <a class="reference internal" href="../develop/api_metadata.html#citus-tables"><span class="std std-ref">Citus tables view</span></a>.</p>
+</div>
+</div>
+<div class="section" id="shards">
+<span id="id6"></span><h3>Shards<a class="headerlink" href="#shards" title="Permalink to this heading"></a></h3>
+<p>The previous section described a shard as containing a subset of the rows of a distributed table in a smaller table within a worker node. This section gets more into the technical details.</p>
+<p>The <a class="reference internal" href="../develop/api_metadata.html#pg-dist-shard"><span class="std std-ref">pg_dist_shard</span></a> metadata table on the coordinator contains a row for each shard of each distributed table in the system. The row matches a shardid with a range of integers in a hash space (shardminvalue, shardmaxvalue):</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">pg_dist_shard</span><span class="p">;</span>
+<span class="w"> </span><span class="n">logicalrelid</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="n">shardid</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">shardstorage</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">shardminvalue</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">shardmaxvalue</span>
+<span class="c1">---------------+---------+--------------+---------------+---------------</span>
+<span class="w"> </span><span class="n">github_events</span><span class="w"> </span><span class="o">|</span><span class="w">  </span><span class="mi">102026</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">t</span><span class="w">            </span><span class="o">|</span><span class="w"> </span><span class="mi">268435456</span><span class="w">     </span><span class="o">|</span><span class="w"> </span><span class="mi">402653183</span>
+<span class="w"> </span><span class="n">github_events</span><span class="w"> </span><span class="o">|</span><span class="w">  </span><span class="mi">102027</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">t</span><span class="w">            </span><span class="o">|</span><span class="w"> </span><span class="mi">402653184</span><span class="w">     </span><span class="o">|</span><span class="w"> </span><span class="mi">536870911</span>
+<span class="w"> </span><span class="n">github_events</span><span class="w"> </span><span class="o">|</span><span class="w">  </span><span class="mi">102028</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">t</span><span class="w">            </span><span class="o">|</span><span class="w"> </span><span class="mi">536870912</span><span class="w">     </span><span class="o">|</span><span class="w"> </span><span class="mi">671088639</span>
+<span class="w"> </span><span class="n">github_events</span><span class="w"> </span><span class="o">|</span><span class="w">  </span><span class="mi">102029</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">t</span><span class="w">            </span><span class="o">|</span><span class="w"> </span><span class="mi">671088640</span><span class="w">     </span><span class="o">|</span><span class="w"> </span><span class="mi">805306367</span>
+<span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="w"> </span><span class="k">rows</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If the coordinator node wants to determine which shard holds a row of <code class="docutils literal notranslate"><span class="pre">github_events</span></code>, it hashes the value of the distribution column in the row, and checks which shard’s range contains the hashed value. (The ranges are defined so that the image of the hash function is their disjoint union.)</p>
+<div class="section" id="shard-placements">
+<h4>Shard Placements<a class="headerlink" href="#shard-placements" title="Permalink to this heading"></a></h4>
+<p>Suppose that shard 102027 is associated with the row in question. This means the row should be read or written to a table called <code class="docutils literal notranslate"><span class="pre">github_events_102027</span></code> in one of the workers. Which worker? That is determined entirely by the metadata tables, and the mapping of shard to worker is known as the shard <em>placement</em>.</p>
+<p>Joining some <a class="reference internal" href="../develop/api_metadata.html#metadata-tables"><span class="std std-ref">metadata tables</span></a> gives us the answer. These are the types of lookups that the coordinator does to route queries. It rewrites queries into fragments that refer to the specific tables like <code class="docutils literal notranslate"><span class="pre">github_events_102027</span></code>, and runs those fragments on the appropriate workers.</p>
+<div class="highlight-sql notranslate"><div class="highlight"><pre><span></span><span class="k">SELECT</span>
+<span class="w">    </span><span class="n">shardid</span><span class="p">,</span>
+<span class="w">    </span><span class="n">node</span><span class="p">.</span><span class="n">nodename</span><span class="p">,</span>
+<span class="w">    </span><span class="n">node</span><span class="p">.</span><span class="n">nodeport</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">pg_dist_placement</span><span class="w"> </span><span class="n">placement</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">pg_dist_node</span><span class="w"> </span><span class="n">node</span>
+<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">placement</span><span class="p">.</span><span class="n">groupid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">node</span><span class="p">.</span><span class="n">groupid</span>
+<span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">node</span><span class="p">.</span><span class="n">noderole</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;primary&#39;</span><span class="p">::</span><span class="n">noderole</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">shardid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">102027</span><span class="p">;</span>
+</pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>┌─────────┬───────────┬──────────┐
+│ shardid │ nodename  │ nodeport │
+├─────────┼───────────┼──────────┤
+│  102027 │ localhost │     5433 │
+└─────────┴───────────┴──────────┘
+</pre></div>
+</div>
+<p>In our example of <code class="docutils literal notranslate"><span class="pre">github_events</span></code> there were four shards. The number of shards is configurable per table at the time of its distribution across the cluster. The best choice of shard count depends on your use case, see <a class="reference internal" href="../admin_guide/cluster_management.html#prod-shard-count"><span class="std std-ref">Shard Count</span></a>.</p>
+<p>Finally note that Citus allows shards to be replicated for protection against data loss using PostgreSQL streaming replication. Streaming replication to back up the entire database of each node to a follower database. This is transparent and does not require the involvement of Citus metadata tables.</p>
+</div>
+</div>
+<div class="section" id="co-location">
+<h3>Co-Location<a class="headerlink" href="#co-location" title="Permalink to this heading"></a></h3>
+<p>Since shards can be placed on nodes as desired, it makes sense to place shards containing related rows of related tables together on the same nodes. That way join queries between them can avoid sending as much information over the network, and can be performed inside a single Citus node.</p>
+<p>One example is a database with stores, products, and purchases. If all three tables contain – and are distributed by – a store_id column, then all queries restricted to a single store can run efficiently on a single worker node. This is true even when the queries involve any combination of these tables.</p>
+<p>For a full explanation and examples of this concept, see <a class="reference internal" href="../sharding/data_modeling.html#colocation"><span class="std std-ref">Table Co-Location</span></a>.</p>
+</div>
+<div class="section" id="parallelism">
+<h3>Parallelism<a class="headerlink" href="#parallelism" title="Permalink to this heading"></a></h3>
+<p>Spreading queries across multiple machines allows more queries to run at once, and allows processing speed to scale by adding new machines to the cluster. Additionally splitting a single query into fragments as described in the previous section boosts the processing power devoted to it. The latter situation achieves the greatest <em>parallelism,</em> meaning utilization of CPU cores.</p>
+<p>Queries reading or affecting shards spread evenly across many nodes are able to run at “real-time” speed. Note that the results of the query still need to pass back through the coordinator node, so the speedup is most apparent when the final results are compact, such as aggregate functions like counting and descriptive statistics.</p>
+<p><a class="reference internal" href="../develop/reference_processing.html#citus-query-processing"><span class="std std-ref">Query Processing</span></a> explains more about how queries are broken into fragments and how their execution is managed.</p>
+</div>
+</div>
+<div class="section" id="query-execution">
+<span id="id7"></span><h2>Query Execution<a class="headerlink" href="#query-execution" title="Permalink to this heading"></a></h2>
+<p>When executing multi-shard queries, Citus must balance the gains from
+parallelism with the overhead from database connections (network latency and
+worker node resource usage). To configure Citus’ query execution for best
+results with your database workload, it helps to understand how Citus manages
+and conserves database connections between the coordinator node and worker
+nodes.</p>
+<p>Citus transforms each incoming multi-shard query session into per-shard queries
+called tasks. It queues the tasks, and runs them once it’s able to obtain
+connections to the relevant worker nodes. For queries on distributed tables
+<code class="docutils literal notranslate"><span class="pre">foo</span></code> and <code class="docutils literal notranslate"><span class="pre">bar</span></code>, here’s a diagram of the connection management:</p>
+<img alt="tasks connecting to worker pools" src="../_images/executor-overview.png" />
+<p>The coordinator node has a connection pool for each session. Each query (such
+as <code class="docutils literal notranslate"><span class="pre">SELECT</span> <span class="pre">*</span> <span class="pre">FROM</span> <span class="pre">foo</span></code> in the diagram) is limited to opening at most
+<a class="reference internal" href="../develop/api_guc.html#max-adaptive-executor-pool-size"><span class="std std-ref">citus.max_adaptive_executor_pool_size (integer)</span></a> simultaneous connections for its tasks
+per worker.  That setting is configurable at the session level, for priority
+management.</p>
+<p>It can be faster to execute short tasks sequentially over the same connection
+rather than establishing new connections for them in parallel. Long running
+tasks, on the other hand, benefit from more immediate parallelism.</p>
+<p>To balance the needs of short and long tasks, Citus uses
+<a class="reference internal" href="../develop/api_guc.html#executor-slow-start-interval"><span class="std std-ref">citus.executor_slow_start_interval (integer)</span></a>. That setting specifies a delay between
+connection attempts for the tasks in a multi-shard query. When a query first
+queues tasks, the tasks can acquire just one connection. At the end of each
+interval where there are pending connections, Citus increases the number of
+simultaneous connections it will open.  The slow start behavior can be disabled
+entirely by setting the GUC to 0.</p>
+<p>When a task finishes using a connection, the session pool will hold the
+connection open for later. Caching the connection avoids the overhead of
+connection reestablishment between coordinator and worker. However, each pool
+will hold no more than <a class="reference internal" href="../develop/api_guc.html#max-cached-conns-per-worker"><span class="std std-ref">citus.max_cached_conns_per_worker (integer)</span></a> idle connections open
+at once, to limit idle connection resource usage in the worker.</p>
+<p>Finally, the setting <a class="reference internal" href="../develop/api_guc.html#max-shared-pool-size"><span class="std std-ref">citus.max_shared_pool_size (integer)</span></a> acts as a fail-safe. It
+limits the total connections per worker between all tasks.</p>
+<p>For recommendations about tuning these parameters to match your workload, see
+<a class="reference internal" href="../performance/performance_tuning.html#connection-management"><span class="std std-ref">Connection Management</span></a>.</p>
+</div>
+</div>
+
+
+
+
+           </div>
+          </div>
+        </div>
+        <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../use_cases/timeseries.html" class="btn btn-neutral float-left" title="Timeseries Data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../develop/app_type.html" class="btn btn-neutral float-right" title="Determining Application Type" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Citus Data, a Microsoft Company.</p>
+  </div>
+
+   
+
+</footer>
+      </div>
+
+    </section>
+  </div>
+
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+   
+
+  <script>
+    var cookieBanner = document.createElement('div');
+    cookieBanner.id = 'cookie-banner';
+    document.body.prepend(cookieBanner);
+  </script>
+
+  
+  <script src='https://wcpstatic.microsoft.com/mscc/lib/v2/wcp-consent.js'></script>
+
+  
+  <script type="text/javascript">
+    function loadHeap() {
+      window.heap=window.heap||[],heap.load=function(e,t){window.heap.appid=e,window.heap.config=t=t||{};var r=t.forceSSL||"https:"===document.location.protocol,a=document.createElement("script");a.type="text/javascript",a.async=!0,a.src=(r?"https:":"http:")+"//cdn.heapanalytics.com/js/heap-"+e+".js";var n=document.getElementsByTagName("script")[0];n.parentNode.insertBefore(a,n);for(var o=function(e){return function(){heap.push([e].concat(Array.prototype.slice.call(arguments,0)))}},p=["addEventProperties","addUserProperties","clearEventProperties","identify","removeEventProperty","setEventProperties","track","unsetEventProperty"],c=0;c<p.length;c++)heap[p[c]]=o(p[c])};
+      heap.load("4002524638");
+      console.log("loading tracking scripts");
+    }
+    function onConsentChanged(categoryPreferences) {
+      ga('send', 'event', 'cookie consent', 'changed', window.location.href + "(" + categoryPreferences + ")");
+      console.log("onConsentChanged", categoryPreferences);
+      if (categoryPreferences.Analytics) {
+        loadHeap();
+      }
+    }
+    function manageConsent() {
+      if(siteConsent.isConsentRequired){
+        siteConsent.manageConsent();
+      }
+    }
+    window.WcpConsent && WcpConsent.init("en-US", "cookie-banner", function (err, _siteConsent) {
+      if (!err) {
+        siteConsent = _siteConsent;
+        console.log(siteConsent);
+        if (_siteConsent.isConsentRequired == false) {
+          loadHeap();
+          var mngLink = document.createElement('span'),
+              userConsent = siteConsent.getConsent();
+          mngLink.innerHTML = '<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Privacy Statement</a><br><br>';
+          document.querySelector("footer div[role=contentinfo]").prepend(mngLink);
+        }
+        else {
+          var mngLink = document.createElement('span'),
+              userConsent = siteConsent.getConsent();
+          mngLink.innerHTML = '<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Privacy</a> | <a href="javascript:void(0)" id="mng-cookies">Manage Cookies</a><br><br>';
+          document.querySelector("footer div[role=contentinfo]").prepend(mngLink);
+          if (userConsent.Analytics == true) {
+            loadHeap();
+          }
+          var clickMng = document.querySelector('#mng-cookies');
+          clickMng.addEventListener('click', function (event) {
+          	manageConsent();
+          });
+        }
+      } else {
+        console.log("Error initializing WcpConsent: "+ err);
+      }
+    }, onConsentChanged, WcpConsent.themes.dark);
+    window.consentCheckRequired = true;
+  </script>
+
+</body>
+</html>

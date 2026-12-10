@@ -1,0 +1,34 @@
+{
+  "scope": "Document checks only; no ERP runtime tests or legal/vendor validation",
+  "documents": 13,
+  "local_links": 108,
+  "tables": 143,
+  "modules": 39,
+  "capabilities": 378,
+  "tiers": {
+    "S": 129,
+    "M": 124,
+    "E": 96,
+    "T": 29
+  },
+  "s1_slices": 11,
+  "tier_s_and_slice_permission_coverage": 140,
+  "algorithms": 32,
+  "posting_rows": 85,
+  "uat_cases": 25,
+  "changed_files": [
+    "ERP-ARCHITECTURE.md",
+    "ERP-DECISIONS.md",
+    "ERP-IMPLEMENTATION-BLUEPRINT.md",
+    "ERP-REQUIREMENTS.md",
+    "ERP-VERIFICATION.md"
+  ],
+  "errors": [],
+  "review_date": "2026-12-07",
+  "plan_revision": "1.4.1",
+  "is_runtime_evidence": false,
+  "semantic_manifest_and_gate_checks": "exit 0",
+  "git_diff_check": "exit 0",
+  "environment_inventory": "Docker Linux Engine reachable after starting existing Docker Desktop; SDK10/Node installed",
+  "ERP_runtime_tests": "NOT RUN"
+}

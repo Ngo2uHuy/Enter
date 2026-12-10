@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Erp.Analyzers/Erp.Analyzers.csproj" />
+  <Project Path="Erp.BuildingBlocks/Erp.BuildingBlocks.csproj" />
+  <Project Path="Erp.Core/Erp.Core.csproj" />
+  <Project Path="Erp.Infrastructure/Erp.Infrastructure.csproj" />
+  <Project Path="Erp.Api/Erp.Api.csproj" />
+  <Project Path="Erp.Worker/Erp.Worker.csproj" />
+</Solution>

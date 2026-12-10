@@ -1,0 +1,447 @@
+{
+  "review_date": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "task": "User-directed VErp and public ERP business-practice comparison",
+  "scope": "Documentation changes in D:\\Project\\Enter; D:\\Source read-only; only public generic URLs requested externally.",
+  "public_sources": [
+    {
+      "source_id": "B01",
+      "kind": "official_product_documentation",
+      "requested_url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching",
+      "final_url": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Accounts payable invoice matching overview - Finance | Dynamics 365 | Microsoft Learn",
+      "text_sha256": "8ad66ab1d1bfb305d5cfe7ccdedf65114a94d270d9014ee75a8d810fc4bfabee",
+      "sections_reviewed": [
+        "two-way and three-way",
+        "price/quantity matching",
+        "tolerances"
+      ],
+      "evidence_excerpt": "eptable price tolerance, you can save the invoice until it's approved for posting, or until you receive a correction from the vendor.\nFor more information, see Three-way matching policies and Set up Accounts payable invoice matching validation .\nFeedback\nWas this page helpful?\nYes No No\nNeed help with this topic?\nWant to try using Ask Learn to clarify or guide you through this topic?\nAsk Learn Ask Learn Suggest a fix?\nAdditional resources\nLast updated on 2025-05-15\nIn this article\nWas this page helpful?\nNeed help with this topic?\nWant to try using Ask Learn to clarify or guide you through this topic?\nAsk Learn Ask Learn Suggest a fix?\nen-us\nYour Privacy Choices\nTheme\nLight\nDark\nHigh contrast\nAI Disclaimer\nPrevious Versions\nBlog\nContribute\nPrivacy\nConsumer Health Privacy\nTerms of Use\nTrademarks\n© Microsoft 2026",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\MS-MATCH.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B02",
+      "kind": "official_product_documentation",
+      "requested_url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions",
+      "final_url": "https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Work with dimensions to track and analyze data - Business Central | Microsoft Learn",
+      "text_sha256": "1fe9be6128a2e094d86b23266e248dae1f0c773cc163478e5bd10d331fc116f6",
+      "sections_reviewed": [
+        "default dimensions",
+        "mandatory dimension",
+        "blocked/limited combinations"
+      ],
+      "evidence_excerpt": "mension value combination is allowed. Repeat if multiple combinations are blocked.\nNote\nThe same dimensions are displayed in both rows and columns, meaning all dimension combinations appear two times. Business Central automatically displays the setting in both fields. You can't select anything in the fields from the upper-left corner and down, because those fields have the same dimension in both rows and columns.\nThe selected option isn't visible before you exit the field.\nTo show the name of the dimensions instead of the code, select the Show Column Name field.\nTo set up global and shortcut dimensions\nYou can use global and shortcut dimensions as filters on reports, batch jobs, ledger entry pages, and analysis views. You an add global and shortcut dimensions without first opening the Dimensions page. On journal and document lines, you can select global and shortcut dimensions in a field on the line. You can set up two global dimensions and eight shortcut dimensions. Choose the dimensions that you use most frequently.\nImportant\nChanging a global or shortcut dimension requires all entries posted with the dimension be updated. To change a global dimension, you can use the Change Global Dimensions action, but that can be time-consuming, might affect performance, and might lock tables during the update. Choose your global and shortcut dimensions carefully to avoid changing them later. To change a shortcut dimension, use the Change Dimensions action.\nLearn more in the To change global dimensions section.\nNote\nWhen you add or change a global or shortcut dimension, Business Central needs to prepare it for use. While it's working, you're automatically signed out and back in.\nSelect Search ( Alt + Q ) in the upper-right corner, enter General Ledger Setup , then choose the related link.\nOn the Dimensions FastTab, fill in the fields. Hover over a field to read a short description. To change global dimensions\nWhen you change a global or shortcut dimension, all entries posted with that dimension are updated. Because this process might be",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\MS-DIM.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B03",
+      "kind": "official_product_documentation",
+      "requested_url": "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace",
+      "final_url": "https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Financial period close workspace - Finance | Dynamics 365 | Microsoft Learn",
+      "text_sha256": "2f2a7fa2b0168ea6219c2f609c08eb8112e83ad18be4d46e2d49293853c4db79",
+      "sections_reviewed": [
+        "company/area/owner",
+        "dependency",
+        "templates and close schedule"
+      ],
+      "evidence_excerpt": "e multiple financial close templates. Use the various templates to track the closing processes for different period types, such as month end or year end, or to track companies that use different closing processes. After you create one template, you can copy it to a new template and make the required changes. You can assign only one template to each closing schedule.\nClosing schedules\nYou use a closing schedule to assign a financial close template to a specific financial period that must be closed. The tasks from the template are then automatically generated for the specified period, and the new closing schedule is added to the workspace. When you create a new closing schedule, the Period end date field is used to determine the actual due dates for the closing tasks, based on the relative due date that is assigned in the financial close template.\nAssign the calendar appropriate for the closing schedule to indicate the working days to use in task scheduling. If you don't define a specific calendar, the task due dates use all days of the week.\nYou must also define the companies that you associate with the closing schedule. If you assign template tasks to multiple companies, the system creates separate tasks for each company that is in the closing schedule and assigned to the template task.\nAfter you complete a closing schedule, select the Closed option. The task history remains available from the All financial period close tasks list page, but the closing schedule is removed from the workspace. After you mark a closing schedule as Closed , you can't add tasks to it, edit tasks, or remove tasks from it.\nFeedback\nWas this page helpful?\nYes No No\nNeed help with this topic?\nWant to try using Ask Learn to clarify or guide you through this topic?\nAsk Learn Ask Learn Suggest a fix?\nAdditional resources\nLast updated on 2026-04-03\nIn this article\nWas this page helpful?\nNeed help with this topic?\nWant to try using Ask Learn to clarify or guide you through this topic?\nAsk Learn Ask Learn Suggest a fix?\nen-us\nYour Privacy Choices\nTheme\nLig",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\MS-CLOSE.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B04",
+      "kind": "official_product_documentation",
+      "requested_url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately",
+      "final_url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Reconcile bank accounts - Business Central | Microsoft Learn",
+      "text_sha256": "3f9dbbc1fc044b515cacbe0f9ae5767b9a442a003e60d60c7667973eb452c374",
+      "sections_reviewed": [
+        "statement-ledger matching",
+        "fees/interest",
+        "outstanding entries and cutoff"
+      ],
+      "evidence_excerpt": "Balance as follows:\nbalance last statement + sum of all lines in the payment reconciliation journal\nYou can use the value to compare to your bank statement.\nTo create missing ledger entries to match bank statement lines\nSometimes bank statement contains amounts for interest or fees charged. Such bank statement lines can't be matched because there aren't related ledger entries in Business Central. You must then post a journal line for each transaction to create a related ledger entry that it can be matched with.\nOn the Bank Acc. Reconciliation page, choose the Transfer to General Journal action.\nOn the Trans. Bank Rec. to Gen. Jnl. page, specify which general journal to use, and then choose the OK button.\nThe General Journals page opens with new journal lines for any banks statement lines that are missing ledger entries.\nComplete the journal line with information such as the balancing account. For more information, see Work with General Journals .\nTo review the result of posting before you post, choose the Test Report action, and then choose an option for accessing the report. The Bank Account Statement report shows the same fields as at the header of the Bank Acc. Reconciliation page.\nChoose the Post action.\nAfter the entry is posted, match the bank statement line to it.\nRefresh or reopen the Bank Acc. Reconciliation page. The new ledger entry appears in the Bank Account Ledger Entries pane.\nMatch the bank statement line with the bank account ledger entry, either manually or automatically.\nReview posted bank reconciliations\nAfter you post a bank reconciliation, use the Bank Account Statement List page to review the completed reconciliation. You can inspect statement lines and applied entries, compare posted statements in analysis mode, or print the Bank Account Statement report for a period-end review or audit.\nLearn more about reviewing completed reconciliations in Review and analyze posted bank reconciliations .\nFind outstanding transactions in previous periods\nYou can use the Bank Statement report to find outstanding tran",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\MS-BANK-OK.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B05",
+      "kind": "official_product_documentation",
+      "requested_url": "https://www.odoo.com/documentation/19.0/applications/sales/sales/invoicing/invoicing_policy.html",
+      "final_url": "https://www.odoo.com/documentation/19.0/applications/sales/sales/invoicing/invoicing_policy.html",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Invoicing policies — Odoo 19.0 documentation",
+      "text_sha256": "0672b6cccc0add5b48fe4e270897580086dad856554e59680096f54bfe3a5b5d",
+      "sections_reviewed": [
+        "ordered vs delivered",
+        "partial delivery",
+        "policy per product"
+      ],
+      "evidence_excerpt": "uct. Locate the Invoicing Policy option located under the General Information tab. Use the\ndrop-down menu to change the policy.\nInvoicing what is ordered ¶\nThe Invoice what is ordered option is used as the default mode in the Sales app, which means\ncustomers are invoiced once a quotation has been sent to the customer and confirmed. The creation of\na quotation in turn leads to the creation and confirmation of a sales order. An invoice can then be\ncreated as soon as the sales order is confirmed.\nThis invoicing policy has no impact on the basic Odoo sales flow.\nInvoice ordered quantity workflow ¶\nConfirm that the product’s invoicing policy is set to Ordered quantities in the product\nform. Create a quotation and sales order as\nnormal. After the sales order has been confirmed, create an invoice by clicking the Create Invoice button on the sales order form. Choose the type of invoice to be sent,\nclick Create Draft Invoice , confirm the invoice when ready, and proceed with the payment\nflow as normal.\nExample\nA independent artisan with a small business sells handmade jewelery nationwide online. Because\nthey have direct control over their inventory levels and ship with 3rd party carriers, they\ninvoice their customers after a sales order has been confirmed.\nThe artisan receives an order for a necklace. They send their customer a quotation, confirm it,\nand create a sales order. After the sales order has been confirmed, an invoice can be created and\nsent to the customer for payment without any additional steps be taken. The invoice gets paid,\nthe necklace is shipped and delivered, and the transaction is complete.\nInvoicing what is delivered ¶\nThe Invoice what is delivered option invoices customers as different amounts of the ordered goods\nare delivered. This option is often used for businesses that sell large quantities of physical goods\nin each sales order, but may not always be able to completely fulfill a given order all at once. In\nthese cases, the ordered quantity may differ slightly from the delivered quantity based on product\nava",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\ODOO-INVOICE.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B06",
+      "kind": "official_product_documentation",
+      "requested_url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html",
+      "final_url": "https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Control policies — Odoo 19.0 documentation",
+      "text_sha256": "93068911173e723ca17b172e02077dc14da1f9ded43b839e08c44d12fabbead6",
+      "sections_reviewed": [
+        "ordered vs received",
+        "three-way matching",
+        "Should Be Paid manual override"
+      ],
+      "evidence_excerpt": "ice of the products\nin the bill, and add additional products to the bill.\nIf the draft bill’s information is changed, the Should Be Paid field status is set to Exception . This means that Odoo notices the discrepancy, but does not block the changes\nor display an error message, since there might be a valid reason for making changes to the draft\nbill.\nTo process the vendor bill, select a date in the Bill Date field, and click Confirm , followed by Register Payment .\nThis opens a Register Payment pop-up window. From this window, accounting information is\npre-populated based on the database’s accounting settings. Click Create Payment to\nprocess the vendor bill.\nOnce payment has been registered for a vendor bill, and the bill displays the green Paid banner, the Should Be Paid field status is set to No .\nTip\nThe Should Be Paid status on bills is automatically set by Odoo. However, the status\ncan be manually changed by clicking the field’s drop-down menu inside the Other Info tab.\nView a purchase order’s billing status ¶\nOnce a PO is confirmed, its Billing Status can be viewed under the Other\nInformation tab on the PO form.\nTo view the Billing Status of a PO , navigate to Purchase app ‣\nOrders ‣ Purchase Orders , and select a PO to view.\nClick the Other Information tab, and locate the Billing Status field.\nThe table below details the different values the Billing Status field could read, and\nwhen they are displayed, depending on the Bill Control policy used.\nBilling Status\nOn received quantities\nOn ordered quantities\nNothing to Bill\nPO confirmed; no products received\nNot applicable\nWaiting Bills\nAll/some products received; bill not created\nPO confirmed\nFully Billed\nAll/some products received; draft bill created\nDraft bill created\nSee also\nManage vendor bills Edit on GitHub\nOn this page\nControl policies\nConfiguration\nPay vendor bills with 3-way matching\nView a purchase order’s billing status\nGet Help\nContact Support Ask the Odoo Community\nNavigation\nindex\nmodules |\nnext |\nprevious |\nOdoo 19.0 documentation »\nUser Docs »\nSupply Chain ",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\ODOO-BILL.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B07",
+      "kind": "official_product_documentation",
+      "requested_url": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/customer_invoices/credit_notes.html",
+      "final_url": "https://www.odoo.com/documentation/19.0/applications/finance/accounting/customer_invoices/credit_notes.html",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Credit notes and refunds — Odoo 19.0 documentation",
+      "text_sha256": "ade30247ab267b8b498f7e5d88e847612d249c70c89bc7476d2f2d0636046926",
+      "sections_reviewed": [
+        "credit/debit note",
+        "reversal",
+        "refund and physical return are separate"
+      ],
+      "evidence_excerpt": "dated invoice. Make sure to register the payment afterward if money is being refunded to\nthe customer and/or validate the return if a storable product is being\nreturned.\nIssue a customer credit note ¶\nIn most cases, credit notes are created directly from the corresponding invoices. To do so,\ngo to Accounting ‣ Customers ‣ Invoices , open the relevant invoice, and click Credit Note .\nIn the Credit Note window, fill in the Reason and update the Journal and Reversal date if needed. There are two options:\nClick Reverse to open a draft credit note prefilled with the exact details from the\noriginal invoice. Update the Product and Quantity and click Confirm . This option allows for a partial refund or modifications to the credit note.\nClick Reverse and Create invoice to create a credit note that is automatically\nvalidated and reconciled with the related invoice, and to open a new draft invoice prefilled with\nthe exact details from the original invoice.\nTo create a credit note from scratch, go to Accounting ‣ Customers ‣ Credit\nNotes , and click New . Filling out a credit note follows the same process as completing\nan invoice .\nNote\nA credit note sequence starts with R and is followed by the related document number (e.g.,\nRINV/2025/0004 is associated with the invoice INV/2025/0004).\nIssue a customer debit note ¶\nIn most cases, debit notes are created directly from the corresponding invoices. To do so,\ngo to Accounting ‣ Customers ‣ Invoices , open the relevant invoice, and click Debit Note . Then, follow these steps:\nIn the Create Debit Note window, fill in the Reason and update the Use Specific Journal and Debit Note Date fields.\nEnable the Copy Lines option to copy the invoice lines and click Create\nDebit Note .\nIn the debit note, update the Product and Quantity and click Confirm .\nTip\nTo create a debit note from the invoice list view, select the desired invoice(s), click Actions , and select Create Debit Note .\nRecord a vendor refund ¶\nVendor refunds or vendor credit notes are recorded the same way as credit notes :\nTo record a v",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\ODOO-CREDIT.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B08",
+      "kind": "official_product_documentation",
+      "requested_url": "https://docs.frappe.io/erpnext/immutable-ledger-in-erpnext",
+      "final_url": "https://docs.frappe.io/erpnext/immutable-ledger-in-erpnext",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Immutable Ledger | ERPNext Documentation",
+      "text_sha256": "0ba8e15139ad0ddc3f5bfbd12b0c4839b60ff629f72c74f28fa7eee9e5bb83fa",
+      "sections_reviewed": [
+        "original plus reversal",
+        "closed periods",
+        "controlled backdated reposting"
+      ],
+      "evidence_excerpt": "ntries\nAccounting Entries Adding reference to Journal Entry\nLast updated 4 months ago\nWas this helpful?\nSubmit Thanks! On this page Why the ledger is protected What happens when you cancel a transaction Why cancelled transactions cannot normally be deleted Backdated stock transactions and reposting Corrections in a closed period Verify the audit trail Troubleshooting A cancelled voucher does not appear in the General Ledger ERPNext will not let me delete a cancelled transaction A backdated stock transaction is blocked Stock values changed after a backdated posting A cancellation is blocked by a closed period FAQs Is immutable ledger a blockchain? Can System Manager delete GL Entries directly? Does cancelling a document erase its original accounting entry? Are all backdated stock entries prohibited? Is Repost Accounting Ledger the same as cancelling a transaction? Related topics",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\ERP-IMMUTABLE-OK.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B09",
+      "kind": "official_product_documentation",
+      "requested_url": "https://docs.frappe.io/erpnext/user/manual/en/perpetual-inventory",
+      "final_url": "https://docs.frappe.io/erpnext/perpetual-inventory",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Perpetual Inventory",
+      "text_sha256": "47e80ab5decb7b509e80fd165af07362952c0ed62e13bc0edb9fee1c2c8470aa",
+      "sections_reviewed": [
+        "receipt and GRNI",
+        "delivery COGS",
+        "same-account warehouse transfer"
+      ],
+      "evidence_excerpt": " Activate Perpetual Inventory 1.1 Warehouse Accounts 2. Example 2.1 Purchase Receipt 2.2 Purchase Invoice 2.3 Delivery Note 2.4 Sales Invoice with Update Stock 2.5 Stock Entry (Material Transfer) 2.6 Stock Entry (Material Issue) 2.7 Stock Entry (Material Receipt) 3. Related Topics",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\ERP-PERPETUAL.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B10",
+      "kind": "official_product_documentation",
+      "requested_url": "https://docs.frappe.io/erpnext/user/manual/en/quality-inspection",
+      "final_url": "https://docs.frappe.io/erpnext/quality-inspection",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Quality Inspection",
+      "text_sha256": "23085346c6ab6be6b13845fa7a7fa69ae1bcd24e712c6cf6c632ecf1fb52495c",
+      "sections_reviewed": [
+        "incoming/outgoing/in-process",
+        "inspection prerequisites",
+        "manual inspection exception"
+      ],
+      "evidence_excerpt": "and using a Quality Inspection, it is advised that you do the following first:\nCreate the Item .\nEnable the inspection criteria in the Quality tab of the Item: Inspection Required before Purchase and/or Inspection Required before Delivery . When either checkbox is enabled, the stock receipt/delivery document can be submitted only after a Quality Inspection is done against it.\n(Optional) Create a Quality Inspection Template . You can add the inspection parameters and acceptance criteria in the template, which are then fetched into any Quality Inspection. After saving the template, set it in the Quality Inspection Template field of the Item.\nThe parameters (for example, 'Screen Brightness (nits)') are created as Quality Inspection Parameter records, and can be grouped using a Parameter Group.\n2. How to create a Quality Inspection\nFrom a draft Purchase Receipt, Subcontracting Receipt or Delivery Note, go to the Items table's Quality Inspection field and click on Create a new Quality Inspection . You can also create a Quality Inspection for a Job Card to monitor the quality of in-process items. In that case, the Quality Inspection is created for the Production Item of the Job Card.\nSelect the Inspection Type : Incoming (purchase), Outgoing (sales), or In Process (manufacturing).\nSelect the Reference Type : Purchase Receipt, Purchase Invoice, Subcontracting Receipt, Delivery Note, Sales Invoice, Stock Entry, or Job Card, and the Reference Name .\nSelect the Item Code and set the Sample Size to be inspected. Only Items with inspection criteria enabled in the Item master are shown.\nThe Quality Inspection Template set in the Item is fetched, along with its parameters in the Readings table.\nEnter the readings. You can change the Inspected By user and add who it is Verified By .\nAdd any additional Remarks about the inspection.\nSave. The Status of each reading and of the Quality Inspection is set automatically. Submit.\nIf any reading is rejected, the Status of the Quality Inspection is set to 'Rejected'. Depending on the Action if Quali",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\ERP-QC.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "B11",
+      "kind": "official_product_documentation",
+      "requested_url": "https://docs.frappe.io/erpnext/user/manual/en/production-plan",
+      "final_url": "https://docs.frappe.io/erpnext/production-plan",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Production Plan",
+      "text_sha256": "7e1d1dcdfc77455dea6280b0a10f2f717bfa9a3179117c26b79404ea387928a7",
+      "sections_reviewed": [
+        "sales order/material request demand",
+        "BOM and subassembly",
+        "projected quantity and work orders"
+      ],
+      "evidence_excerpt": "A Production Plan helps in production and material planning for the Items planned for manufacturing. These production items can be committed via Sales Order (to Customers) or Material Requests (internally).\nProduction Plan helps the user to plan production against multiple Sales Orders or the Material Requests. Also, it helps in Material Procurement planning for the raw material item, based on the quantity of finished products to be manufactured.\nTo access the Production Plan list, go to:\nHome > Manufacturing > Production > Production Plan\nPrerequisites\nBefore creating and using a Production Plan, it is advised that you create the following first:\nItem\nMaterial Request\nSales Order\nBill Of Materials\nRouting\nHow to Create a Production Plan\nAs mentioned earlier, a Production Plan can be used for planning the manufacture of Items against Sales Orders or Material Requests.\nThe common steps are:\nGo to the Production Plan list, click on New.\nSelect whether to get items from a Sales Order or a Material Request .\nA Production Plan can also be created manually where you can select the Items to manufacture.\n2.1 Production Against Sales Orders\nSelect option as Sales Order from the 'Get Items From' drop-down list. The system will show the filters, using that you can pull the Sales Orders for the production. You don't need to use all these filters if you have only a few Sales Orders in a particular time frame.\n2. Click on Get Sales Orders to fetch sales orders based on the above filters.\n3. Click on 'Get Items for Work Order' to fetch the items from the above Sales Orders. Items only for which a BOM is present will be fetched.\n4. On expanding a row in the Items to Manufacture table, you'll see an option to 'Include Exploded Items'. Ticking this includes raw materials of the sub-assembly items in the production process.\n5. If \"Consolidate Items\" is ticked and saved, items with the s",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\ERP-PLAN.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "C01",
+      "kind": "vendor_partner_case_study",
+      "requested_url": "https://frappe.io/stories/Rocin%20Enterprises%20India%20Pvt%20Ltd",
+      "final_url": "https://frappe.io/stories/Rocin%20Enterprises%20India%20Pvt%20Ltd",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Rocin Enterprises India Pvt. Ltd.",
+      "text_sha256": "debaf6634128de6c887fded85a4d575e7df9fe059a309b1b9075e68d5ce1d4ce",
+      "sections_reviewed": [
+        "branch reporting",
+        "bank integration",
+        "approval and budget"
+      ],
+      "evidence_excerpt": "\nChallenges\nRocin grew quickly across several branches, but its processes did not keep up.\nNo branch-wise view: operations and transactions could not be tracked branch by branch, so it was hard to tell which branch was profitable and which needed attention.\nScattered communication: emails to employees, suppliers and customers went out from individual accounts, with no Microsoft 365 connection to the system and no organised WhatsApp channel.\nManual bank payments: every payment was keyed into the bank portal by hand, with no view of payment status inside the system.\nRemote attendance: there was no way to record attendance for employees working away from the office.\nWeak approvals and budget control: requests had no defined approval path, and expenses were not checked against a budget.\nBenefits\nERPNext was set up across accounting, buying, selling, inventory, quality, projects and HR, with integrations for banking and communication.\nBranch-wise tracking: purchasing, operations and accounts are tagged by branch, so branch-specific reports and documents come straight out of the system.\nBank API integration: payments are pushed to the bank from ERPNext and their status comes back into the system, removing double entry.\nMicrosoft 365 and WhatsApp: company email is connected to ERPNext and WhatsApp messaging is available from the system, so correspondence with employees, suppliers and customers is logged against the right records.\nBudget workflow: expenses are routed for approval and checked against the budget before they go through.\nRemote check-in: employees working remotely mark check-in and check-out in the system with a timestamp.\nMulti-level approvals: separate approval workflows per module (purchase, expenses, leave) give a clear audit trail.\nImpact\nSuccessful on-time ERPNext go-live\nIncreased sales order to cash\nIncreased inventory turnover\nManagement sees purchasing a",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\CASE-ROCIN.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "C02",
+      "kind": "vendor_partner_case_study",
+      "requested_url": "https://frappe.io/stories/Kyi%20Myanmar%20Trading",
+      "final_url": "https://frappe.io/stories/Kyi%20Myanmar%20Trading",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Kyi Myanmar Trading",
+      "text_sha256": "f39efe7ac265b9ffbc6465185e4a0d3cb3060d98b297965ef7344cc43b9d2bb7",
+      "sections_reviewed": [
+        "integrated trade flows",
+        "standard functionality",
+        "role training before go-live"
+      ],
+      "evidence_excerpt": "d operational reports needed to arrive sooner\nProcesses needed to be standardized to support growth\nUsers needed practical ERP training for a smooth transition\nBenefits\nERPNext became the central platform for core business operations\nAccounting, Buying, Selling, Stock, Warehouse Management and Fixed Assets are integrated\nPurchasing, sales, inventory and accounting transactions follow one common workflow\nInventory quantities and stock movements are easier to see\nManagement gets integrated financial and operational reports\nLess reliance on disconnected records and manual reconciliation\nTransaction processes are standardized across key functions\nUsers received structured training before go-live\nStandard ERPNext features were used wherever possible to keep maintenance simple\nImpact\nSuccessful on-time ERPNext go-live\nIncreased sales order to cash\nIncreased inventory turnover\nERPNext training was completed in July 2026, and the system went live on 1 August 2026\nERPNext is now the central system for day-to-day operations\nSales, purchasing, inventory and accounting are better integrated\nStock and financial information is available sooner\nTransactions are easier to trace across processes\nInventory and warehouse operations are more visible\nThe platform can scale with future growth\nUsers handle routine transactions and reporting in one integrated system",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\CASE-KYI.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "C03",
+      "kind": "vendor_partner_case_study",
+      "requested_url": "https://frappe.io/stories/Sequoia%20Healthcare",
+      "final_url": "https://frappe.io/stories/Sequoia%20Healthcare",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Sequoia Healthcare",
+      "text_sha256": "fa96a959b5782c7860f5ef44593279e4c524f0f18d2ff2d58578c778664f9e8f",
+      "sections_reviewed": [
+        "BOM and QC",
+        "service links",
+        "workshops/migration/training"
+      ],
+      "evidence_excerpt": "ts and policies for a production workforce.\nAfter-sales service: service for installed scanners in the field was not linked back to the original asset or sale.\nBenefits\nAccounting: invoicing, receivables and payables, tax setup, budgets and cost centres, period close and management reports.\nBuying and selling: vendor management, RFQs, purchase orders and goods receipt through to quotations, sales orders, delivery and billing, with customer and vendor masters linked to finance.\nManufacturing: multi-level BOMs, work orders, job cards, routing and production planning for MRI and CT scanners, with shop-floor visibility.\nQuality and compliance: quality inspections at incoming, in-process and pre-dispatch stages, delivery-time inspection of finished equipment, and role-based approval and validation sign-offs.\nHR and payroll: employee lifecycle from onboarding to exit, attendance, leave, shifts, salary structures, statutory compliance, employee advances and expense claims.\nService and helpdesk: service requests, maintenance schedules and AMCs, with every ticket linked to the customer, the installed asset and the original sale.\nRollout: process workshops with each function, data migration of masters and opening balances, role-based training with SOPs, and hyper-care after go-live.\nImpact\nSuccessful on-time ERPNext go-live\nIncreased sales order to cash\nIncreased inventory turnover\nOne system from procurement and production through dispatch, billing and service.\nFull traceability across MRI and CT scanner production.\nInspection and validation evidence is captured as work happens, not rebuilt before audits.\nFaster, more accurate financial reporting and period close.\nHR and payroll with statutory compliance built in.\nService teams see the full history of each installed machine.",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\CASE-SEQUOIA.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    },
+    {
+      "source_id": "C04",
+      "kind": "vendor_partner_case_study",
+      "requested_url": "https://frappe.io/stories/Petsplus",
+      "final_url": "https://frappe.io/stories/Petsplus",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "title": "Petsplus",
+      "text_sha256": "64a7515ef6386b118f75b53b6f3a7d16ba9527f93481209449d244ec62aca0b3",
+      "sections_reviewed": [
+        "controlled catalog publishing",
+        "business-owned content",
+        "order integration and headless frontend"
+      ],
+      "evidence_excerpt": " avoid split catalogues and orders\nPublishing standards: Items needed descriptions, images, groups and web prices, excluding counter-only or discontinued lines\nBenefits\nNo-code homepage: Custom \"Landing Page Section\" DocType lets the business team update or reorder sections without code\nDynamic sections: Auto-populate by rules, e.g. items tagged \"New Arrival\"\nFlexible layouts: Display styles (Slider, Grid, Circle Grid, Mixed) and desktop/mobile columns set from the UI\nHeadless setup: Next.js frontend with ERPNext backend, separating content management from build pipelines\nIntegrated checkout: Web orders flow into standard Sales Orders and Payment Entries\nService scheduling: Four custom DocTypes (Service, Service Schedule, Service Booking, Service Slot Block)\nAuto slots: Managers set a weekly schedule once; bookable slots generate automatically\nSmooth bookings: Paid bookings auto-submit; Slot Block pauses availability during disruptions\nService billing: Services linked to stock items and filterable separately from products\nCore ERPNext features: Web shop settings, Website Item publishing, promotions and Product Bundles\nUpgraded system: Moved to a modern ERPNext version with refreshed item, UOM and price list defaults\nLasting training: Permanent reference guides instead of a one-time handover\nImpact\nSuccessful on-time ERPNext go-live\nIncreased sales order to cash\nIncreased inventory turnover\nSelf-run catalogue: PetsPlus grew its web catalogue from 224 to 550 products on its own after handover\nIndependent marketing: Team ran a full seasonal homepage redesign with promo banners and clearance cards\nOnline services: Aquarium cleaning booked and paid online at AED 300 per session, fully automated\nOne system at scale: 17,504 items, 272 item groups, 17,493 prices, 239 UOMs, 47 brands, 9 landing sections, 6 pricing rules, 2 price lists, 5 customer groups\nMinimal dev reliance: Developers needed only for brand-new layout types\n\"As PetsPlus expanded its pet retail business in Dubai, UAE, managing 17,500+ products, 4,000+ brands, pricing,",
+      "full_text_cache": "C:\\Users\\Admin\\AppData\\Local\\Temp\\erp-business-research-20261207\\CASE-PETS.txt",
+      "limitations": "No independent validation of customer results; no ERP runtime test or Vietnam legal sign-off."
+    }
+  ],
+  "local_sources": [
+    {
+      "source_id": "L01",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "CONTEXT.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "b87e6e87980498110dae69a2ba54a1a095286105d629ba3b14d80cc05c07dd81",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L01",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "docs/modules/ordering-voucher/index.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "6c450f174ff6db42ad4a092fe4c8ef08fa152ee211f57c3f0b435f5792008f67",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L02",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "docs/modules/purchase-orders/index.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "3e54ed49514bca64bf298a622c3393c54bec267b1cec8098318eb1a11741c6b0",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L02",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "Services/PurchaseOrder/Services.PurchaseOrder.Service/Po/Implement/PurchaseOrderDetailStatusCalculator.cs",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "22c3e048c902d94a1a15879fb893d3af4cfc988bb6c3d21b35716e27b3948948",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L02",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "Services/PurchaseOrder/Services.PurchaseOrder.Service/Po/Implement/PurchaseOrderDetailCalcService.cs",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "8cf34f24e4c8fa7a56554aa06603a1816d18f3ca619b527b408ac8bba154fd3a",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L03",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "docs/modules/stock/index.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "10e37359f8617f2eb859fb190d7039ed2b6cb0b9bb55068a3eb3b39376a14458",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L03",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "Services/Stock/Services.Stock.Service/Inventory/Input/Implements/InventoryInputAggrService.cs",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "065aafe6609242142a266c8d542f476e27f64d9745e34afcca82afbd46f59acb",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L04",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "docs/modules/accountancy/index.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "6a0723859f74c47ba119c7c0ec96b10788eb6286f2420afa951c542bb523ef1b",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L04",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "docs/modules/accountancy/production-order-material-cost-source.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "1d9502b8ab4ff7dcc651c703820452bbd190d80b13935cba3c97207717043292",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L04",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "Services/Accountancy/Services.Accountancy.Service/Input/Calcs/Implements/CalcProductPriceFeeService.cs",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "99a00ef3fff08500b6b5637248a6065295c82644efcb4ee48d026f413d8f1102",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L05",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "docs/modules/manufacturing/index.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "3b4a53666e59a5ba76409cd4b598d72561d3e11529110719e0783b4398c01856",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L05",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "docs/modules/manufacturing/production-order-material-snapshot.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "e856e1dfdf7cb2ecc4eecc72d3ac25c8d5a2feef0e9137c23b8c034743cfe475",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L06",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "docs/modules/organization/index.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "4b636d94e6d88d362f504bdf3933e2b53c693773b4d1c1c23169fc5884b89b88",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L06",
+      "repo_root": "D:\\Source\\verp-api",
+      "relative_path": "docs/modules/payroll-3p/index.md",
+      "head_commit": "ac04db28272fe8bf33fcfe617976382fe18e9e52",
+      "working_file_sha256": "a905c489e87d18eceab6603d5e194338f4916c321a214df3e6c2dbb3e67d4e07",
+      "inspection": "Relevant sections/symbols read statically; hash covers the file, not a claim that every line was reviewed."
+    },
+    {
+      "source_id": "L01",
+      "repo_root": "D:\\Source\\verp-web",
+      "relative_path": "src/app/general-bill/sales/sale-order-progress/sale-order-progress.service.ts",
+      "head_commit": "0fec7e96993f1a4ca5dbdb1e908fa47240939ced",
+      "working_file_sha256": "60663c8044990b5385ae3b4ddfec7f1260155d44cbc2ab165972d36f68af4a47",
+      "inspection": "UI service read; no claim of full backend/runtime verification."
+    }
+  ],
+  "failed_discovery_urls": [
+    {
+      "id": "MS-POST",
+      "requested_url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-post-sales-orders",
+      "error": "404 Client Error: Not Found for url: https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-post-sales-orders"
+    },
+    {
+      "id": "MS-CREDIT",
+      "requested_url": "https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-unpaid-sales-invoices",
+      "error": "404 Client Error: Not Found for url: https://learn.microsoft.com/en-us/dynamics365/business-central/sales-how-correct-cancel-unpaid-sales-invoices"
+    },
+    {
+      "id": "MS-BANK",
+      "requested_url": "https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts",
+      "error": "404 Client Error: Not Found for url: https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts"
+    },
+    {
+      "id": "ERP-IMMUTABLE",
+      "requested_url": "https://docs.frappe.io/erpnext/user/manual/en/immutable-ledger",
+      "error": "404 Client Error: NOT FOUND for url: https://docs.frappe.io/erpnext/immutable-ledger"
+    },
+    {
+      "id": "ODOO-STORIES",
+      "requested_url": "https://www.odoo.com/blog/customer-reviews-6",
+      "error": "403 Client Error: Forbidden for url: https://www.odoo.com/blog/customer-reviews-6"
+    }
+  ],
+  "source_worktree_status": {
+    "verp-api": "",
+    "verp-web": "MM src/app/shared/components/data/outSideMapping/outSideMapping.component.html\nMM src/app/shared/components/data/outSideMapping/outSideMapping.component.ts\nM  src/app/shared/components/data/outSideMapping/outSideMappingItem.component.html\nM  src/app/shared/components/data/outSideMapping/outSideMappingItem.component.ts\nM  src/app/shared/services/outsideMappingHelperServiceV2.ts\nM  src/app/system/models/IOutsideMappingService.ts\nM  src/app/system/models/OutsideImportMapping.ts\nM  src/app/system/outside-import-base-mapping/outside-import-base-mapping-edit/outside-import-base-mapping-edit.component.html\nM  src/app/system/outside-import-base-mapping/outside-import-base-mapping-edit/outside-import-base-mapping-edit.component.ts\nM  src/app/system/outside-import-base-mapping/outside-import-base-mapping.component.ts\nM  src/app/system/services/outsideBaseMapping.service.ts\nM  src/environments/environment.development.ts\nM  src/style-custom/_other-custom.scss\n"
+  },
+  "verification": "Static reading only. No ERP product tests, benchmark, production DB access, deployment or legal validation."
+}

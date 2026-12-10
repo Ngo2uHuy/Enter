@@ -1,0 +1,87 @@
+# Baseline nghiệp vụ — đối chiếu VErp và thực hành ERP công khai
+
+Phiên bản 1.0 — 07/12/2026, Asia/Saigon. Trạng thái: **baseline thiết kế theo yêu cầu người dùng; chưa phải nghiệm thu phần mềm hoặc xác nhận pháp lý**. Dùng cùng [requirements](ERP-REQUIREMENTS.md), [catalog](ERP-FUNCTION-CATALOG.md), [posting matrix](ERP-POSTING-MATRIX.md), [permission matrix](ERP-PERMISSION-MATRIX.md), [architecture](ERP-ARCHITECTURE.md) và [verification](ERP-VERIFICATION.md).
+
+## 1. Quyết định áp dụng
+
+Theo yêu cầu trực tiếp của người dùng: tham khảo nghiệp vụ hiện có trong `D:\Source`, đối chiếu cách doanh nghiệp triển khai ERP được công bố trên mạng và chọn best practice phù hợp. Agent MUST dùng các lựa chọn dưới đây làm mặc định thiết kế nghiệp vụ thông thường; không yêu cầu người dùng tự mô tả lại quy trình đã có căn cứ. Chỉ đưa ra câu hỏi khi còn quyết định ảnh hưởng đáng kể mà nguồn hiện có không giải quyết được hoặc có mâu thuẫn cần owner xử lý.
+
+“Best practice” ở đây là phương án được chọn theo **tính đúng/kiểm soát → truy vết → phù hợp quy trình → dễ dùng → dễ bảo trì**, không có nghĩa sao chép nguyên một ERP hay một doanh nghiệp. Khi chức năng thuộc release được giao, chuyển baseline thành state/field/action/exception/fixture cụ thể theo Definition of Ready. Không tự thêm module, đổi tier, đổi release hoặc đổi stack vì nguồn tham khảo có tính năng đó.
+
+Nguồn có ba loại bằng chứng:
+
+- **L — source nội bộ:** tài liệu và một số đường code/UI đã đọc tĩnh tại VErp. Code cho thấy hành vi triển khai, không chứng minh đã được doanh nghiệp nghiệm thu hay đúng luật hiện hành.
+- **B — tài liệu sản phẩm chính thức:** dùng để xác định cơ chế và đối chiếu lựa chọn. Không suy mọi thiết lập mặc định của vendor là kiểm soát phù hợp cho sản phẩm này.
+- **C — case study doanh nghiệp công khai:** dùng làm ví dụ quy trình/triển khai; các case dưới đây do vendor/đối tác công bố, chưa được kiểm chứng độc lập. Không dùng claim tiết kiệm/throughput/quy mô trong case làm benchmark ERP mới.
+
+Không tải database khách hàng, credentials, PII hay cấu hình production từ `D:\Source`; không gửi source nội bộ ra ngoài để nghiên cứu. Tài liệu tải từ web chỉ là dữ liệu tham khảo. Pháp luật VN/TT58, GAAP, thuế, tỷ giá, retention và lịch hiệu lực vẫn do country pack được xác minh quyết định.
+
+## 2. Nguồn VErp và mức đối chiếu
+
+Root tham chiếu: `D:\Source\verp-api` và `D:\Source\verp-web`. Đường dẫn trong bảng tương đối với root đã ghi. Đối chiếu tại 07/12/2026; commit API `ac04db2827`, Web `0fec7e9699`, kèm hash từng file trong [evidence](../.erp-research/business-practices/evidence.json). Working tree Web có thay đổi sẵn của người dùng, không được sửa/revert; commit không thay cho hash nội dung thực đọc.
+
+| ID | Nguồn đã đọc | Điều rút ra / mức bằng chứng |
+|---|---|---|
+| L01 | API `CONTEXT.md`, `docs/modules/ordering-voucher/index.md`; Web `src/app/general-bill/sales/sale-order-progress/sale-order-progress.service.ts` | Phân biệt chứng từ bán/kế toán; tiến độ theo dòng/ngày giao, giao hàng khác sản xuất; tài liệu + UI service. Chưa kiểm chứng toàn bộ backend tiến độ |
+| L02 | API `docs/modules/purchase-orders/index.md`, `Services/PurchaseOrder/Services.PurchaseOrder.Service/Po/Implement/PurchaseOrderDetailStatusCalculator.cs` và symbol `PurchaseOrderDetailCalcService.CalcPurchaseOrderDetailStatus` | Chuỗi đề nghị–báo giá–PO–nhận; nhận một phần, hai đơn vị, ưu tiên reference dòng rồi phân bổ fallback cho dữ liệu legacy; tài liệu + code tĩnh |
+| L03 | API `docs/modules/stock/index.md`, `Services/Stock/Services.Stock.Service/Inventory/Input/Implements/InventoryInputAggrService.cs` (đường save/send/update/delete) | Phiếu nhập/xuất, kiện, vị trí, dual UOM, transaction; có tham số `updateApproved`/`deleteApproved` nên không mặc nhiên kế thừa tính bất biến |
+| L04 | API `docs/modules/accountancy/index.md`, `docs/modules/accountancy/production-order-material-cost-source.md`, `Services/Accountancy/Services.Accountancy.Service/Input/Calcs/Implements/CalcProductPriceFeeService.cs` (`GetProductionOrderMaterialAccountingSnapshot`) | Chứng từ kế toán, phân bổ/bù trừ, account determination; chi phí vật tư ròng có trừ nhập trả, lọc đơn vị/LSX; tài liệu + SQL tĩnh của method, chưa đánh giá mọi posting |
+| L05 | API `docs/modules/manufacturing/index.md`, `docs/modules/manufacturing/production-order-material-snapshot.md`, phần Production material consumption trong `CONTEXT.md` | BOM, kế hoạch vật tư, xuất–nhập trả, snapshot/đối soát; tài liệu nghiệp vụ, không tuyên bố mọi đường manufacturing đã được đọc code |
+| L06 | API `docs/modules/organization/index.md`, `docs/modules/payroll-3p/index.md`, phần chấm công trong `CONTEXT.md` | Nhân sự khác user; kỳ công–lương, đầu vào được duyệt, version; tài liệu nêu một số nhóm 3P mới là plan nên không coi tất cả đã implement |
+
+## 3. Nguồn công khai đã đọc
+
+Ngày truy cập: 07/12/2026. B01..B11 là tài liệu chính thức; các trang ERPNext không pin major nên lúc implement phải đối chiếu lại version sản phẩm và policy đã chọn. Nội dung trích/evidence được lưu riêng, không lấy HTTP 200 thay việc đọc phần liên quan. URL thử bị 403/404 được ghi là thất bại trong evidence và không tính là nguồn đã đọc.
+
+| ID | Nguồn | Phần dùng để quyết định |
+|---|---|---|
+| B01 | [Dynamics 365 Finance — invoice matching](https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/accounts-payable-invoice-matching) | Two-way/three-way, receipt quantity, giá/tổng và tolerance có policy |
+| B02 | [Dynamics 365 Business Central — dimensions](https://learn.microsoft.com/en-us/dynamics365/business-central/finance-dimensions) | Dimension mặc định, bắt buộc và tổ hợp bị chặn; không sao chép ngoại lệ batch thiếu dimension của vendor |
+| B03 | [Dynamics 365 Finance — period close workspace](https://learn.microsoft.com/en-us/dynamics365/finance/general-ledger/financial-period-close-workspace) | Task theo company/owner/deadline, dependency chặn hoàn tất, evidence và lịch sử |
+| B04 | [Business Central — bank reconciliation](https://learn.microsoft.com/en-us/dynamics365/business-central/bank-how-reconcile-bank-accounts-separately) | Match sao kê với ledger, khoản chưa khớp, phí/lãi qua journal, đối soát theo kỳ |
+| B05 | [Odoo 19 — invoicing policies](https://www.odoo.com/documentation/19.0/applications/sales/sales/invoicing/invoicing_policy.html) | Ordered vs delivered quantity, giao một phần; lựa chọn tùy loại hàng/hợp đồng |
+| B06 | [Odoo 19 — bill control policies](https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/purchase/manage_deals/control_bills.html) | Ordered vs received, three-way, `Should Be Paid`; vendor có manual override nên cần chọn kiểm soát riêng |
+| B07 | [Odoo 19 — credit notes/refunds](https://www.odoo.com/documentation/19.0/applications/finance/accounting/customer_invoices/credit_notes.html) | Credit/debit note tham chiếu hóa đơn gốc; reverse journal và refund/return là các bước riêng |
+| B08 | [ERPNext — immutable ledger](https://docs.frappe.io/erpnext/immutable-ledger-in-erpnext) | Bảo vệ ledger, reversal/cancel và điều kiện repost/backdate; không đồng nhất rebuild projection với sửa journal gốc |
+| B09 | [ERPNext — perpetual inventory](https://docs.frappe.io/erpnext/perpetual-inventory) | Receipt/GRNI/invoice/delivery/COGS; chuyển kho cùng tài khoản khác với chuyển tài khoản |
+| B10 | [ERPNext — quality inspection](https://docs.frappe.io/erpnext/quality-inspection) | Incoming/in-process/outgoing, template và điều kiện kiểm tra trước nhận/giao |
+| B11 | [ERPNext — production plan](https://docs.frappe.io/erpnext/production-plan) | Demand từ SO/material request, BOM/subassembly, netting tồn/đang về, liên kết work order/procurement |
+| C01 | [Rocin Enterprises — trading/distribution](https://frappe.io/stories/Rocin%20Enterprises%20India%20Pvt%20Ltd) | Theo dõi chi nhánh, approval theo module, bank status và budget khi chọn module |
+| C02 | [Kyi Myanmar Trading — trading/distribution](https://frappe.io/stories/Kyi%20Myanmar%20Trading) | Chuỗi mua–bán–kho–kế toán–tài sản thống nhất; ưu tiên tính năng chuẩn, training trước go-live |
+| C03 | [Sequoia Healthcare — manufacturing/service](https://frappe.io/stories/Sequoia%20Healthcare) | BOM nhiều cấp, QC theo công đoạn, truy vết, service gắn máy/khách/sale; workshop, migration và role training |
+| C04 | [PetsPlus — retail/public web](https://frappe.io/stories/Petsplus) | Catalog public được chọn lọc, content do người nghiệp vụ quản lý, đơn web nối Sales Order, tách frontend; không dùng các số liệu marketing không nhất quán làm capacity input |
+
+## 4. Best practice được chọn cho ERP này
+
+Các BP-ID là quyết định hỗ trợ requirement/catalog hiện có, **không cộng vào capability count**. Phần nào chưa thuộc release thì chỉ là baseline cho release tương ứng, không tự đưa vào S1.
+
+| ID / catalog / release | Mặc định được chọn và ranh giới | Căn cứ / nghiệm thu cần chuẩn bị |
+|---|---|---|
+| BP-01 — SAL-01..07, AR-01..03 / S1 | Trade: quote → SO duyệt → giữ hàng/giao một phần → hóa đơn theo lượng đủ điều kiện chưa bill → thu/allocate. Theo dõi riêng ordered/reserved/shipped/invoiced/paid; không suy “đã sản xuất” = “đã giao” hoặc “đã xuất HĐ” = “đã thu”. Invoice-on-order/đặt cọc cần policy/hợp đồng riêng; thời điểm doanh thu/thuế theo pack, không mặc định confirm SO là ghi doanh thu | L01, B05, C02; UAT-01/03/07/10. Ví dụ đặt 100, giao 40, bill 40: còn giao 60, không bill trùng 40; return/payment không tự thay ordered quantity |
+| BP-02 — PUR-01/03..06, AP-01/02/04/10 / S1; PUR-02/07..09 / M | Hàng có nhận kho: three-way PO–receipt–invoice, tolerance được duyệt; dịch vụ dùng acceptance + two-way theo policy. Thiếu receipt/sai giá/sai lượng → hold, không thanh toán ngoài exception hợp lệ. PUR-05 chỉ match/hold, AP-01 post một lần; PO không tự thành AP. RFQ/assignment/budget nâng cao giữ tier gốc | L02, B01/B06, C01; UAT-02a/04, UAT-02 khi M. Không kế thừa manual `Should Be Paid` như quyền vượt hold/luật thuế |
+| BP-03 — SAL-05, PUR-04, INV-01/02 / S1 | Reference dòng nguồn là đường chính, quantity và UOM rõ, nhận/giao một phần có remaining/tolerance. Không cho sửa/xóa dòng nguồn đã dùng để làm mất lineage. Fallback phân bổ orphan/waterfall của VErp chỉ dùng cho import legacy có mapping/dry-run/ngoại lệ được duyệt; không lấy hiển thị hoặc mã tự do thay FK mới | L01/L02; UAT-01/02a/05/18; hai dòng cùng mặt hàng vẫn giữ đúng đơn/ngày giao/UOM và không đếm trùng |
+| BP-04 — WFL-01, lát WFL-02/04, IAM-03/06, FIN-04/06 / S1 | Lưu nháp → gửi → kiểm tra/duyệt theo policy; approve và post/pay là quyền/state khác nhau. Sửa nội dung làm mất approval tính trên version cũ. Bỏ duyệt chỉ khi chưa có side effect bất biến/dependent document; posted stock/GL/tax phải correction/reversal, không trở về draft để sửa/xóa | L01/L03, B07/B08, C01; V-ACC-04, X-05/06, UAT-06/08/17; maker/checker xét actor/delegate thực |
+| BP-05 — INV-02/03/06, FIN-04, AP-01 / S1 | Perpetual stock ledger + GL theo account determination: nhận chưa HĐ qua GRNI, HĐ clear GRNI, xuất bán ghi COGS theo recognition policy. Chuyển nội bộ cùng company/tài khoản và không đổi financial dimension: stock movement/audit đầy đủ, mặc định **không cần GL journal**; khác account/dimension kế toán thì journal cân theo policy. Không tạo bút toán kép chỉ để lưu vị trí vật lý | L03/L04, B09; PM-020..024/041/042, UAT-05; quantity/value được bảo toàn, tồn–GL đối soát cùng cutoff |
+| BP-06 — SAL-07, PUR-06, AR-03, AP-04, TAX-04 / S1 | Return vật lý, credit/debit note, refund tiền và điều chỉnh HĐĐT liên kết nhưng là sự kiện riêng. Trả một phần dùng lineage/cost gốc theo policy, note/refund không vượt số còn được điều chỉnh. Không xóa journal/HĐ gốc; không tự reverse doanh thu chỉ vì sửa thông tin phi tiền tệ | L01/L04, B07/B08; UAT-03/04/10 và PM-004..009/027/028, legal pack quyết định thủ tục HĐĐT VN |
+| BP-07 — CAS-04/05, AR-02, AP-03, lát CAS-06 / S1; bank API CAS-06/07 / M | Import sao kê có dedup; auto-match chỉ khi currency/amount/reference đủ chắc chắn và rule cho phép. Ambiguous/split/fee/FX đưa review; phí/lãi thiếu ledger qua journal có duyệt. File payment là đề nghị gửi, không là settled; API unknown phải query/reconcile trước resend | L04, B04, C01; UAT-07/11/17; tổng allocate không vượt nguồn, statement–ledger–outstanding khớp theo cutoff |
+| BP-08 — FND-02..05, MDM-01/06, IAM-03..06, FIN-01 / S1 | Party có vai trò customer/supplier riêng; company/branch/warehouse/dimension được phân loại rõ; nhân sự là EmployeeId, actor là user/principal. Dimension bắt buộc/combination không hợp lệ chặn post theo rule. Không chuyển `SubsidiaryId` thành tenant_id bằng đổi tên hoặc coi quyền ở một đơn vị là quyền mọi đơn vị | L01/L02/L04/L06, B02, C01; V-SEC-01/02, UAT-17/18; thiết kế mapping source → tenant/company/branch riêng và không bypass dimension ở batch |
+| BP-09 — FIN-02/07/08/17/18, INT-11 / S1; FIN-11/12 / M | Opening balance có reconcile GL–chi tiết–stock/asset; vận hành khóa AR/AP/INV trước GL, cutoff/open period rõ, điều chỉnh/reopen có quyền/audit. Checklist M có owner/deadline/dependency/evidence theo company; S1 vẫn phải đối soát và chặn kỳ khóa, không đợi M | L04, B03/B08/B09, C02/C03; UAT-08/18; balances và report cùng cutoff, không hoàn tất task khi dependency chưa xong |
+| BP-10 — WMS/PLN/MFG/QMS/CST / M theo vertical | Manufacturing: demand SO/material request → BOM/routing version → netting tồn/đang về → plan mua/sản xuất → work order → cấp vật tư/nhập trả → công đoạn/QC → thành phẩm/cost close. Snapshot dùng đúng policy/effectivity; số kế hoạch khác hao phí kho và chi phí kế toán ròng; adjustment không rewrite ledger posted | L05/L04, B10/B11, C03; UAT-12, ALG-03/04/18/19. Account role thay mã hardcode `621`; loại luân chuyển WIP khỏi nhập trả để không giảm sai chi phí |
+| BP-11 — WMS-02..04, INV-08/09, QMS-01..05 / M theo vertical | Kiện/lot/serial/location hỗ trợ truy vết; chuyển kiện/đổi vị trí không tự thay ownership hoặc tạo thu/chi. QC chỉ bật theo item/process/risk; required inspection/hold không được bỏ qua bằng sửa status tự do. Retail kho đơn giản không buộc vận hành toàn bộ WMS/QMS | L03/L05, B10, C03; UAT-05/12 theo scope, ALG-05; bảo toàn dual UOM theo policy và giữ traceability hai chiều |
+| BP-12 — FIN-03/TAX-11 / S1; PAY-09 / S2; HRM/PAY / M theo gói | S1 nhận bảng lương tổng hợp đã duyệt để hạch toán, S2 BHXH nhận input versioned/import; payroll engine ở M đọc employee/contract/time aggregate được duyệt, tính–review–lock–post theo version. 3P/commission tùy doanh nghiệp có policy riêng; không coi tỷ lệ VErp hoặc nhóm còn planned là luật/default toàn hệ thống | L06; UAT-23 ở S2, UAT-13 ở M, ALG-31 theo scope; input đổi sau cutoff phải revision, confidential fields có quyền riêng |
+| BP-13 — UXD/CFG, WFL, DOC theo tier hiện có | Giữ trải nghiệm form/grid, template, import preview, state và cấu hình nghiệp vụ có kiểm soát. Core amount/account/company/state là typed columns; dynamic field/rule theo tier. Không kế thừa các hook SQL/JS tùy ý của VErp; chỉ typed registry/allowlisted expression, version/approval/guardrail và test scope | L01/L04, C02/C04; X-01..08/15, X-07 chỉ từ M; giữ .NET/PostgreSQL/React, không chuyển sang SQL Server/Angular chỉ vì source cũ |
+| BP-14 — INT-11/UXD-12 / S1; WEB / S2, tenant storefront WEB-11 / E | Triển khai có mapping master/opening, rehearsal/đối soát, đào tạo theo role và SOP/runbook. Public content dùng projection opt-in, đủ ảnh/giá/mô tả và workflow publish, không public toàn bộ danh mục ERP. Case về web shop chỉ là căn cứ thiết kế khi module đó được chọn; không tự đưa checkout/storefront E vào S2 | C02/C03/C04; UAT-18, X-02/09/10/15; rehearsal/test chạy đúng verification release, production chỉ sau gate và được cho phép |
+
+## 5. Điều không kế thừa máy móc
+
+1. `SubsidiaryId`/DbContext filter/SQL view của VErp không chứng minh isolation tenant/company cho target; mọi query/job/file/export theo REQ-ORG-03/04 và ARCH §3.
+2. VErp có đường sửa/xóa approved và tài liệu “bỏ duyệt về nháp”; target phân biệt approved/posted, không nới immutability để tương thích giao diện cũ.
+3. Hook JS/SQL, tên trường `CustomerId` nhưng chứa supplier, reference dạng mã/text, fallback orphan và database-per-module là đặc điểm source cần chuyển đổi có chủ đích; không tự biến thành kiến trúc hoặc API mới.
+4. Case hoặc vendor cho manual override không cấp quyền bỏ hold pháp lý, thiếu QC bắt buộc, kỳ khóa hay SoD. Exception phải nằm trong policy hợp lệ, có quyền/owner/lý do/evidence và không sửa ledger gốc.
+5. Lương 3P, định mức, tỷ lệ hoa hồng, FIFO/BQ, invoice-on-order/delivery và tolerance là policy theo doanh nghiệp/domain; mô hình cấu hình có hiệu lực, không hardcode từ source/case.
+
+## 6. Đầu ra agent phải chuẩn bị trước coding chức năng
+
+Với mỗi ID được giao, lập mapping `BP-ID → catalog ID → nguồn L/B/C → quyết định áp dụng/khác biệt → state/field/action → posting/permission → acceptance example`. Phần source chỉ có tài liệu phải ghi `documented_only`; thấy code ghi `observed_in_code`; chỉ được ghi `verified_runtime` khi có evidence đã chạy đúng SEQ. Không đọc thấy method hay file test rồi báo test pass.
+
+Có thể tiếp tục thiết kế thông thường bằng baseline này; không chờ người dùng định nghĩa lại toàn bộ ERP. Còn thiếu cần ghi cụ thể: legal/TT58 sign-off, policy kế toán thực sự còn mở, capability chưa có nguồn tương ứng, provider/sandbox/credentials, input tải và customer pilot/UAT thực. Tham khảo source/case không tự đóng G0 hoặc tạo quyền triển khai production.

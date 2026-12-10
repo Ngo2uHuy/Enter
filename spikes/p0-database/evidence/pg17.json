@@ -1,0 +1,14 @@
+{
+  "version": 17,
+  "image": "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+  "container": "enter-p0-db-17",
+  "volume": "enter-p0-db-17-20261207131101",
+  "memory_limit_bytes": 1073741824,
+  "network": "none",
+  "server_version": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+  "database_bytes": 8378035,
+  "data_volume_kib": 45128,
+  "row_count": 39,
+  "status": "passed_reduced_spike",
+  "stopped": true
+}

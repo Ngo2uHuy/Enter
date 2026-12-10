@@ -1,0 +1,87 @@
+{
+  "recordedAt": "2026-12-07T13:16:24.325Z",
+  "kind": "throwaway_architecture_spike",
+  "runtime": "v24.15.0",
+  "image": "quay.io/keycloak/keycloak@sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007",
+  "imageId": "sha256:9409c59bdfb65dbffa20b11e6f18b8abb9281d480c7ca402f51ed3d5977e6007",
+  "memoryLimitBytes": 805306368,
+  "issuer": "http://127.0.0.1:4311/realms/enter-p0",
+  "audience": "enter-p0-api",
+  "grant": "client_credentials",
+  "scope": "synthetic tenant-a/company-a",
+  "checks": [
+    {
+      "name": "discovery issuer exact match",
+      "result": "pass"
+    },
+    {
+      "name": "real Keycloak signed access token accepted",
+      "result": "pass"
+    },
+    {
+      "name": "empty trusted JWKS cache fails closed",
+      "result": "pass"
+    },
+    {
+      "name": "wrong issuer configuration denied",
+      "result": "pass"
+    },
+    {
+      "name": "real token for other audience denied",
+      "result": "pass"
+    },
+    {
+      "name": "tampered payload signature denied",
+      "result": "pass"
+    },
+    {
+      "name": "expired boundary denied (injected clock)",
+      "result": "pass"
+    },
+    {
+      "name": "future issued-at denied (injected clock)",
+      "result": "pass"
+    },
+    {
+      "name": "selected ERP membership accepted despite untrusted token tenant",
+      "result": "pass"
+    },
+    {
+      "name": "JWT tenant claim cannot select intruder tenant",
+      "result": "pass"
+    },
+    {
+      "name": "cross-company request denied",
+      "result": "pass"
+    },
+    {
+      "name": "replay after field revoke reprojects without PII",
+      "result": "pass"
+    },
+    {
+      "name": "idempotent reference replay no duplicate side effect",
+      "result": "pass"
+    },
+    {
+      "name": "replay after role revoke denied",
+      "result": "pass"
+    },
+    {
+      "name": "ended membership denied with otherwise valid token",
+      "result": "pass"
+    },
+    {
+      "name": "ERP session revocation denied with signed token",
+      "result": "pass"
+    }
+  ],
+  "limitations": [
+    "OAuth service identity only; browser auth-code+PKCE, user login, MFA and IdP logout not exercised",
+    "Expiry and future iat use injected verifier clock, not elapsed real-token expiration",
+    "Membership/replay/session revocation stores are in memory, single-process; no distributed invalidation evidence",
+    "Pinned historical Keycloak26.4.7 is isolated experiment only, not product support/security approval",
+    "Local HTTP loopback dev mode only; no TLS, production topology or G1/G0 conclusion"
+  ],
+  "releaseGate": "pending",
+  "scriptSha256": "24f84e7eab60c3517f41d76a00c8c69e2e0fd8bf63619d4c609e35cd122b7144"
+}

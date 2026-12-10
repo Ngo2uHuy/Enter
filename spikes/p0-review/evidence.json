@@ -1,0 +1,142 @@
+{
+  "recorded_at": "2026-12-07T13:18:44.337397+00:00",
+  "reviewer": "independent coding agent",
+  "method": "focused source review and existing artifact reconciliation; no runtime rerun",
+  "scope": "P0 throwaway DB/OIDC and formative prototype; synthetic tenants/companies only",
+  "requirements": [
+    "REQ-ORG-03/04",
+    "REQ-BIZ-01/04/11",
+    "IAM-01/03/05",
+    "FIN-03/04",
+    "INT-04/OPS-05",
+    "UX-01..05"
+  ],
+  "permission_impact": "No product grant changes; fixture-only scope",
+  "accounting_impact": "No real postings or posting matrix changes",
+  "status": "review_complete_with_documented_limits",
+  "source_and_artifact_sha256": {
+    "spikes/p0-database/schema.sql": "008b252e31b49df675a9507c3f42f432e922612094ba587127495086e9f34366",
+    "spikes/p0-database/run.py": "c03d04cc98f224a2293720050ed407ae62e30026c9fdbfcc96b747bab771061a",
+    "spikes/p0-database/race_checks.py": "2cb3f3491c4872595d55213bf1d9f87a93216a8d0932a0d4bb2ccdd973f328dd",
+    "spikes/p0-database/evidence/evidence.json": "55b358194ff8ff206f1df5a2f93680adf839a39f5f9318a612a4c3539b6c144b",
+    "spikes/p0-database/evidence/checks.jsonl": "f20bdeda4035a5fe1003da723bd4525a237e729a8900c4f9efa0291a510dd2b3",
+    "spikes/p0-database/evidence/race-evidence.json": "cea1e9521174cdc0e8a294c0745379429e63ea0d68270143a3199c021ef24162",
+    "spikes/p0-identity/run.mjs": "24f84e7eab60c3517f41d76a00c8c69e2e0fd8bf63619d4c609e35cd122b7144",
+    "spikes/p0-identity/evidence/result.json": "be0b32fa3a68eda6427413695e7493d5e87b97bb0d9359bb1bcaf5ed96097f1f",
+    "spikes/p0-experience/app.js": "cba24ac2ecca82695b7adb1c77bf164f13861ab80e3bfbd9f93d2738c864cf6f",
+    "spikes/p0-experience/index.html": "424bb1ac11c54fe8459a5a55bb4bf20f7552da0725d8fdb68527da5307acf2a4",
+    "spikes/p0-experience/style.css": "d8c37bae14deef578c4d4be1924acf160b1d308ad1f7b61f4f63b998b1813924",
+    "spikes/p0-experience/server.mjs": "9cb51a0a18876605132c1009f549b58ec8766757931321384475fecebef4a5e4",
+    "spikes/p0-experience/STATIC-REVIEW.md": "2d6dcca2e2d819790b8c388a9ddcbeb2f1845a59200315b5ac9734faed3f8fd2"
+  },
+  "database": {
+    "main_passed": 142,
+    "supplemental_passed": 30,
+    "failed": 0,
+    "source_hashes_match": true,
+    "checks_jsonl_rows": 140,
+    "expected_error_rows_main": 56,
+    "restore_checks_in_summary_only": 2,
+    "restored_tables_each_major": 11,
+    "versions": [
+      {
+        "version": 17,
+        "image": "postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73",
+        "container": "enter-p0-db-17",
+        "volume": "enter-p0-db-17-20261207131101",
+        "memory_limit_bytes": 1073741824,
+        "network": "none",
+        "server_version": "PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+        "database_bytes": 8378035,
+        "data_volume_kib": 45128,
+        "row_count": 39,
+        "status": "passed_reduced_spike",
+        "stopped": true
+      },
+      {
+        "version": 18,
+        "image": "postgres@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71",
+        "container": "enter-p0-db-18",
+        "volume": "enter-p0-db-18-20261207131142",
+        "memory_limit_bytes": 1073741824,
+        "network": "none",
+        "server_version": "PostgreSQL 18.7 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+        "database_bytes": 8566463,
+        "data_volume_kib": 62036,
+        "row_count": 39,
+        "status": "passed_reduced_spike",
+        "stopped": true
+      }
+    ],
+    "failed_attempt_preserved": "spikes/p0-database/evidence/failed-attempt-1/",
+    "pooling_scope": "SET LOCAL physical psql session reuse only; actual Npgsql/EF Core/PgBouncer integration pending release verification"
+  },
+  "identity": {
+    "recorded_at": "2026-12-07T13:16:24.325Z",
+    "passed": 16,
+    "failed": 0,
+    "source_hash_matches": true,
+    "artifact": "spikes/p0-identity/evidence/result.json",
+    "limitations": [
+      "OAuth service identity only; browser auth-code+PKCE, user login, MFA and IdP logout not exercised",
+      "Expiry and future iat use injected verifier clock, not elapsed real-token expiration",
+      "Membership/replay/session revocation stores are in memory, single-process; no distributed invalidation evidence",
+      "Pinned historical Keycloak26.4.7 is isolated experiment only, not product support/security approval",
+      "Local HTTP loopback dev mode only; no TLS, production topology or G1/G0 conclusion"
+    ]
+  },
+  "prototype": {
+    "status": "static_review_only",
+    "interactive_formative": "not_run",
+    "human_metrics": null,
+    "reason": "Parent reports unavailable CUA browser/native pipe; requested reviewer feedback not received",
+    "tasks": [
+      "UX-01",
+      "UX-02",
+      "UX-03",
+      "UX-04",
+      "UX-05"
+    ]
+  },
+  "findings": [
+    {
+      "id": "P0-R01",
+      "severity": "Sev3",
+      "file": "spikes/p0-experience/app.js",
+      "lines": [
+        2,
+        20,
+        21
+      ],
+      "status": "resolved_by_owner_verified_in_current_source",
+      "description": "Raw valid number input such as 1e2/100.0 could throw in BigInt conversion; owner now validates valueAsNumber/integer/range and normalizes persisted quantity before BigInt. Syntax check reported by owner; reviewer did not rerun."
+    },
+    {
+      "id": "P0-R02",
+      "severity": "Sev4",
+      "file": "spikes/p0-database/run.py",
+      "line": 193,
+      "status": "documented_log_limitation",
+      "description": "Two backup fingerprints exist only in evidence.json, not checks.jsonl; 140 JSONL SQL rows reconcile exactly; both restore fingerprints match."
+    }
+  ],
+  "blocking_code_findings_in_reviewed_scope": [],
+  "g0_status": "evidence_pending",
+  "wp00_allowed": false,
+  "remaining_g0_work": [
+    "Actual interactive formative observations for five tasks and resolution of blocking findings",
+    "Owner gate assessment against full G0 requirements; reduced spikes and static review do not auto-pass G0"
+  ],
+  "commands_executed": [
+    "git status --short",
+    "rg scoped file/content reads",
+    "Python JSON counts, source SHA256 reconciliation, JSONL/summary equality excluding restore rows, restore before/after fingerprint comparison"
+  ],
+  "not_executed": [
+    "runtime spike rerun",
+    "product tests",
+    "benchmark",
+    "browser/human usability session",
+    "production operations"
+  ]
+}

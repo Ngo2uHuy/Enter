@@ -1,0 +1,27 @@
+{
+  "release": "S1",
+  "status": "prepared_not_run_seq01",
+  "uats": [
+    { "id": "UAT-01", "capabilities": ["SAL-01", "SAL-02", "SAL-05", "SAL-06", "AR-01", "AR-02", "CAS-05"], "summary": "Quote -> SO -> partial ship -> invoice request -> AR invoice -> partial receipt -> bank match" },
+    { "id": "UAT-02a", "capabilities": ["PUR-01", "PUR-03", "PUR-04", "PUR-05", "AP-01", "CAS-02"], "summary": "P2P without budget: PR -> PO -> partial receipt (SOD-09) -> 3-way match/hold -> AP post -> payment" },
+    { "id": "UAT-03", "capabilities": ["SAL-07", "AR-03", "INV-02"], "summary": "Sales return after partial invoice/receipt; credit note & stock reverse capped" },
+    { "id": "UAT-04", "capabilities": ["PUR-06", "AP-04", "INV-02"], "summary": "Purchase return capped by receipt qty; AP note reconciliation" },
+    { "id": "UAT-05", "capabilities": ["INV-01", "INV-03", "INV-04", "INV-05", "INV-13"], "summary": "In-transit transfer (ship != receive), freeze count, adjustment SOD-07/04, PXK VCNB" },
+    { "id": "UAT-06", "capabilities": ["FIN-03", "FIN-04", "FIN-06"], "summary": "Failed journal rollback, idempotent retry, immutable posted reversal" },
+    { "id": "UAT-07", "capabilities": ["FIN-09", "MDM-04", "AR-02", "AP-01"], "summary": "FX invoice, partial settlement, period revaluation (Q3/Q4 no auto-reverse)" },
+    { "id": "UAT-08", "capabilities": ["FIN-02", "FIN-18"], "summary": "Subledger close before GL hard-close; dual-approved step-up reopen (SOD-10)" },
+    { "id": "UAT-09a", "capabilities": ["AST-01", "AST-02", "AST-03", "AST-04", "AST-06", "AST-09"], "summary": "Asset capitalization -> idempotent depreciation -> disposal gain/loss + CCDC 242" },
+    { "id": "UAT-10", "capabilities": ["TAX-03", "TAX-04", "TAX-12"], "summary": "E-invoice timeout reconciliation (Q18), ND254/2026 locked correction method & SOD-11" },
+    { "id": "UAT-11", "capabilities": ["CAS-02", "CAS-05", "CAS-06"], "summary": "Payment 3-step SOD-04, step-up bank file SHA-256 exported_unpaid, recon SOD-06" },
+    { "id": "UAT-17", "capabilities": ["IAM-01", "IAM-03", "IAM-04", "IAM-05", "IAM-06", "GRC-02"], "summary": "Multi-tenant revoke mid-flight, ABAC scope, PII masking, replay reauthorization" },
+    { "id": "UAT-18", "capabilities": ["INT-11", "FIN-07"], "summary": "Single balanced GL opening (Q9/VN-F03) + detail control reconciliation" },
+    { "id": "UAT-19", "capabilities": ["OPS-04", "OPS-05", "INT-04"], "summary": "Hot tenant 15% quota/backpressure without degrading sibling tenant SLO" },
+    { "id": "UAT-20", "capabilities": ["OPS-03", "OPS-06"], "summary": "Multi-AZ sync HA failover, DR HCM RPO<=5m/RTO<=60m, single-tenant PITR restore" }
+  ],
+  "invariants": [
+    "V-ACC-01", "V-ACC-02", "V-ACC-03", "V-ACC-04", "V-ACC-05", "V-ACC-06", "V-ACC-07",
+    "V-SEC-01", "V-SEC-02", "V-STK-01", "V-EVT-01", "V-NUM-01",
+    "V-TAX-01", "V-TAX-02", "V-TAX-03", "V-TAX-04", "V-TAX-05",
+    "V-SCM-01", "V-DR-01", "V-DR-02", "V-PRV-01", "V-CHA-01", "V-ARC-01", "V-ARC-02"
+  ]
+}

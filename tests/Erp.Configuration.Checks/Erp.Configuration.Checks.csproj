@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Suite chạy tại WP-10; trong coding chỉ được compile, không dotnet run. Không có target chạy ngầm. -->
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/backend/Erp.Core/Erp.Core.csproj" /></ItemGroup>
+</Project>

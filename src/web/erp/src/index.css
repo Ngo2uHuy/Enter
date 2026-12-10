@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@erp/design-system/tokens.css";
+@import "@erp/design-system/theme.css";
+@source "../../packages/design-system/src";

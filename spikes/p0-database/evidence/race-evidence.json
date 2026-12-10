@@ -1,0 +1,285 @@
+{
+  "scope": "P0 supplemental races only",
+  "started_at": "2026-12-07T13:13:24.523659+00:00",
+  "status": "passed_reduced_spike",
+  "finished_at": "2026-12-07T13:13:36.642901+00:00",
+  "source_sha256": {
+    "run.py": "c03d04cc98f224a2293720050ed407ae62e30026c9fdbfcc96b747bab771061a",
+    "schema.sql": "008b252e31b49df675a9507c3f42f432e922612094ba587127495086e9f34366",
+    "race_checks.py": "2cb3f3491c4872595d55213bf1d9f87a93216a8d0932a0d4bb2ccdd973f328dd"
+  },
+  "checks": [
+    {
+      "version": "17",
+      "name": "race_seed",
+      "passed": true,
+      "elapsed_ms": 118,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "17",
+      "name": "seal_waits_for_append_parent_lock",
+      "passed": true,
+      "elapsed_ms": 291,
+      "returncode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while locking tuple (0,12) in relation \"journal\"\nSQL statement \"SELECT 1 FROM journal WHERE (tenant,company,id)=(t,c,jid) FOR UPDATE\"\nPL/pgSQL function post_journal(integer,integer,integer) line 7 at PERFORM"
+    },
+    {
+      "version": "17",
+      "name": "seal_sees_committed_unbalanced_append",
+      "passed": true,
+      "elapsed_ms": 94,
+      "returncode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  unbalanced journal\nCONTEXT:  PL/pgSQL function balanced() line 4 at RAISE"
+    },
+    {
+      "version": "17",
+      "name": "append_waits_for_seal_parent_lock",
+      "passed": true,
+      "elapsed_ms": 290,
+      "returncode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while locking tuple (0,13) in relation \"journal\"\nPL/pgSQL function guard_line() line 5 at FOR over SELECT rows"
+    },
+    {
+      "version": "17",
+      "name": "append_rejects_after_concurrent_seal",
+      "passed": true,
+      "elapsed_ms": 96,
+      "returncode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  posted lines immutable\nCONTEXT:  PL/pgSQL function guard_line() line 10 at RAISE"
+    },
+    {
+      "version": "17",
+      "name": "sealed_lines_unchanged_after_race",
+      "passed": true,
+      "elapsed_ms": 93,
+      "returncode": 0,
+      "stdout": "2|0.00000000",
+      "stderr": ""
+    },
+    {
+      "version": "17",
+      "name": "rollback_claim_committed",
+      "passed": true,
+      "elapsed_ms": 102,
+      "returncode": 0,
+      "stdout": "owner",
+      "stderr": ""
+    },
+    {
+      "version": "17",
+      "name": "business_completion_rollback",
+      "passed": true,
+      "elapsed_ms": 102,
+      "returncode": 3,
+      "stdout": "rollback-effect",
+      "stderr": "ERROR:  division by zero"
+    },
+    {
+      "version": "17",
+      "name": "rollback_effect_absent",
+      "passed": true,
+      "elapsed_ms": 100,
+      "returncode": 0,
+      "stdout": "0",
+      "stderr": ""
+    },
+    {
+      "version": "17",
+      "name": "rollback_claim_still_durable",
+      "passed": true,
+      "elapsed_ms": 97,
+      "returncode": 0,
+      "stdout": "in_progress",
+      "stderr": ""
+    },
+    {
+      "version": "17",
+      "name": "rollback_same_owner_retry",
+      "passed": true,
+      "elapsed_ms": 99,
+      "returncode": 0,
+      "stdout": "rollback-effect",
+      "stderr": ""
+    },
+    {
+      "version": "17",
+      "name": "consumer_rollback_seed",
+      "passed": true,
+      "elapsed_ms": 111,
+      "returncode": 0,
+      "stdout": "1",
+      "stderr": ""
+    },
+    {
+      "version": "17",
+      "name": "consumer_transaction_rollback",
+      "passed": true,
+      "elapsed_ms": 122,
+      "returncode": 3,
+      "stdout": "applied",
+      "stderr": "ERROR:  division by zero"
+    },
+    {
+      "version": "17",
+      "name": "consumer_no_checkpoint_or_inbox_after_rollback",
+      "passed": true,
+      "elapsed_ms": 110,
+      "returncode": 0,
+      "stdout": "0|0",
+      "stderr": ""
+    },
+    {
+      "version": "17",
+      "name": "consumer_rollback_retry_apply",
+      "passed": true,
+      "elapsed_ms": 93,
+      "returncode": 0,
+      "stdout": "applied",
+      "stderr": ""
+    },
+    {
+      "version": "18",
+      "name": "race_seed",
+      "passed": true,
+      "elapsed_ms": 111,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "version": "18",
+      "name": "seal_waits_for_append_parent_lock",
+      "passed": true,
+      "elapsed_ms": 292,
+      "returncode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while locking tuple (0,12) in relation \"journal\"\nSQL statement \"SELECT 1 FROM journal WHERE (tenant,company,id)=(t,c,jid) FOR UPDATE\"\nPL/pgSQL function post_journal(integer,integer,integer) line 7 at PERFORM"
+    },
+    {
+      "version": "18",
+      "name": "seal_sees_committed_unbalanced_append",
+      "passed": true,
+      "elapsed_ms": 102,
+      "returncode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  unbalanced journal\nCONTEXT:  PL/pgSQL function balanced() line 4 at RAISE"
+    },
+    {
+      "version": "18",
+      "name": "append_waits_for_seal_parent_lock",
+      "passed": true,
+      "elapsed_ms": 296,
+      "returncode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  canceling statement due to lock timeout\nCONTEXT:  while locking tuple (0,13) in relation \"journal\"\nPL/pgSQL function guard_line() line 5 at FOR over SELECT rows"
+    },
+    {
+      "version": "18",
+      "name": "append_rejects_after_concurrent_seal",
+      "passed": true,
+      "elapsed_ms": 94,
+      "returncode": 3,
+      "stdout": "",
+      "stderr": "ERROR:  posted lines immutable\nCONTEXT:  PL/pgSQL function guard_line() line 10 at RAISE"
+    },
+    {
+      "version": "18",
+      "name": "sealed_lines_unchanged_after_race",
+      "passed": true,
+      "elapsed_ms": 96,
+      "returncode": 0,
+      "stdout": "2|0.00000000",
+      "stderr": ""
+    },
+    {
+      "version": "18",
+      "name": "rollback_claim_committed",
+      "passed": true,
+      "elapsed_ms": 141,
+      "returncode": 0,
+      "stdout": "owner",
+      "stderr": ""
+    },
+    {
+      "version": "18",
+      "name": "business_completion_rollback",
+      "passed": true,
+      "elapsed_ms": 103,
+      "returncode": 3,
+      "stdout": "rollback-effect",
+      "stderr": "ERROR:  division by zero"
+    },
+    {
+      "version": "18",
+      "name": "rollback_effect_absent",
+      "passed": true,
+      "elapsed_ms": 97,
+      "returncode": 0,
+      "stdout": "0",
+      "stderr": ""
+    },
+    {
+      "version": "18",
+      "name": "rollback_claim_still_durable",
+      "passed": true,
+      "elapsed_ms": 93,
+      "returncode": 0,
+      "stdout": "in_progress",
+      "stderr": ""
+    },
+    {
+      "version": "18",
+      "name": "rollback_same_owner_retry",
+      "passed": true,
+      "elapsed_ms": 98,
+      "returncode": 0,
+      "stdout": "rollback-effect",
+      "stderr": ""
+    },
+    {
+      "version": "18",
+      "name": "consumer_rollback_seed",
+      "passed": true,
+      "elapsed_ms": 106,
+      "returncode": 0,
+      "stdout": "1",
+      "stderr": ""
+    },
+    {
+      "version": "18",
+      "name": "consumer_transaction_rollback",
+      "passed": true,
+      "elapsed_ms": 98,
+      "returncode": 3,
+      "stdout": "applied",
+      "stderr": "ERROR:  division by zero"
+    },
+    {
+      "version": "18",
+      "name": "consumer_no_checkpoint_or_inbox_after_rollback",
+      "passed": true,
+      "elapsed_ms": 108,
+      "returncode": 0,
+      "stdout": "0|0",
+      "stderr": ""
+    },
+    {
+      "version": "18",
+      "name": "consumer_rollback_retry_apply",
+      "passed": true,
+      "elapsed_ms": 96,
+      "returncode": 0,
+      "stdout": "applied",
+      "stderr": ""
+    }
+  ],
+  "passed": 30,
+  "failed": 0
+}

@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "authority_quotes": [
+    "toàn bộ mày tự quyết đi",
+    "rà soát và hoàn thiện 1 lần nữa để bắt đầu code nhé"
+  ],
+  "decisions_status": "design_selected; no legal/provider/runtime acceptance inferred",
+  "decision_counts": {
+    "ADR": 16,
+    "Q": 18,
+    "D": 13,
+    "OQ": 11
+  },
+  "legal_attempts": [
+    {
+      "url": "https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/toan-van-thong-tu-582026ttbtc-huong-dan-che-do-ke-toan-cho-doanh-nghiep-sieu-nho-tu-ngay-172026-ra--271100.html",
+      "http_status": 403,
+      "assessment": "Cloudflare page; no legal text obtained; previous source claim remains unverified"
+    },
+    {
+      "id": "duck58",
+      "status": 202,
+      "url": "https://html.duckduckgo.com/html/?q=%2258%2F2026%2FTT-BTC%22",
+      "body_sha256": "7a0fe8b88b79420963232475261f92e29433541df25bdeb81838b36c72e2cbfd",
+      "body_excerpt": "DuckDuckGo\nDuckDuckGo\nUnfortunately, bots use DuckDuckGo too.\nPlease complete the following challenge to confirm this search was made by a human.\nSelect all squares containing a duck:\nSubmit\nImages not loading?\nPlease email the following code to:\nerror-lite+95af@duckduckgo.com\nCode: 95af",
+      "assessment": "No primary TT58 text verified; a redirect/search/blocked page is not legal evidence."
+    },
+    {
+      "id": "lv58",
+      "status": 403,
+      "url": "https://luatvietnam.vn/tim-van-ban.html?Keywords=58%2F2026%2FTT-BTC",
+      "body_sha256": "17906af78fd8cbe73fcec67f163d8e92d994f8ef19e1d2e5961f8c0a62775abe",
+      "body_excerpt": "Attention Required! | Cloudflare\nPlease enable cookies.\nSorry, you have been blocked\nYou are unable to access luatvietnam.vn\nWhy have I been blocked?\nThis website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.\nWhat can I do to reso",
+      "assessment": "No primary TT58 text verified; a redirect/search/blocked page is not legal evidence."
+    },
+    {
+      "id": "vbpl58",
+      "status": 200,
+      "url": "https://vbpl.vn/",
+      "body_sha256": "f471679dd1c266d644aabd002abf61710cea1c815c6fbb375466746de1290c84",
+      "body_excerpt": "Trang chủ | CSDL quốc gia về pháp luật\nĐang tải dữ liệu...\nVui lòng chờ trong giây lát\nPortal VBPL - Đang tải nội dung...\nCƠ SỞ DỮ LIỆU QUỐC GIA\nVỀ PHÁP LUẬT\nĐơn vị chủ quản :\nBộ Tư pháp\nĐiện thoại : 024.6273.9468 |\nFax : 024.6273.9359\nĐịa chỉ :\nSố 60 Trần Phú - Ba Đình - Thành phố Hà Nội",
+      "assessment": "No primary TT58 text verified; a redirect/search/blocked page is not legal evidence."
+    }
+  ],
+  "vendor_sources": [
+    {
+      "id": "cnpg-backup",
+      "url": "https://cloudnative-pg.io/documentation/current/backup/",
+      "final_url": "https://cloudnative-pg.io/documentation/current/backup/",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "text_sha256": "3d2cfaf21cd6b5d4719a5c0f9b7f6583098df5f07591a905eff3e78edf3f48a5",
+      "title": "Redirecting to CloudNativePG Docs...",
+      "review_excerpt": [],
+      "limitations": "Public documentation only; no provider contract, independent failure domains, support SLA, pricing, sandbox credentials or legal approval verified."
+    },
+    {
+      "id": "cnpg-barman",
+      "url": "https://cloudnative-pg.io/plugin-barman-cloud/docs/",
+      "final_url": "https://cloudnative-pg.io/plugin-barman-cloud/docs/",
+      "http_status": 404,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "text_sha256": "ff45b26e2324a80bd9fa3d45f08c2167a5a5d6a9a40f0e5fe0695f838a0540f4",
+      "title": "Page Not Found | Barman Cloud CNPG-I plugin",
+      "review_excerpt": [
+        "Page Not Found | Barman Cloud CNPG-I plugin\nSkip to main content\nBarman Cloud CNPG-I plugin Documentation\n0.16.0\nDev\n0.16.0\n0.15.1\n0.15.0\n0.14.0\n0.13.0\nPage Not Found\nWe could not find what you were looking for.\nPlease contact the owner of the site that linked you to the original URL and let them know their link is broken.\nCommunity\nSlack\nX\nMore\nGitHub\nCloudNativePG\nCopyright © 2026 CloudNative",
+        "Page Not Found | Barman Cloud CNPG-I plugin\nSkip to main content\nBarman Cloud CNPG-I plugin Documentation\n0.16.0\nDev\n0.16.0\n0.15.1\n0.15.0\n0.14.0\n0.13.0\nPage Not Found\nWe could not find what you were looking for.\nPlease contact the owner of the site that linked you to the original URL and let them know their link is broken.\nCommunity\nSlack\nX\nMore\nGitHub\nCloudNativePG\nCopyright © 2026 CloudNativePG a Series of LF Pr"
+      ],
+      "limitations": "Public documentation only; no provider contract, independent failure domains, support SLA, pricing, sandbox credentials or legal approval verified."
+    },
+    {
+      "id": "vnpt-invoice",
+      "url": "https://invoice.vnpt.vn/",
+      "error": "HTTPSConnectionPool(host='invoice.vnpt.vn', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)')))"
+    },
+    {
+      "id": "fptcloud",
+      "url": "https://fptcloud.com/",
+      "final_url": "https://fptcloud.com/",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "timezone": "Asia/Saigon",
+      "text_sha256": "1a3481eaab3ae97cdc1ad7f61a1b6bfd5419608a500c1a6829ca414383ff8b73",
+      "title": "FPT Cloud - Nền tảng Cloud cho sáng tạo đột phá",
+      "review_excerpt": [
+        "Registry\nLưu trữ, quản lý, và bảo mật các Docker Images\nFPT Kubernetes Engine\nNền tảng Kubernetes an toàn, bảo mật, ổn định, hiệu năng cao\nFPT Kubernetes Engine with GPU\nTăng tốc phát triển ứng dụng yêu cầu hiệu năng cao bằng dịch vụ Kubernetes tích hợp với vi xử lý cao cấp GPU\nFPT Data Streaming Engine\nGiám sát và triển khai cơ sở dữ liệu như Kafka,..\nFPT MongoDB Enterprise\nCertified DBaaS (cơ sở dữ liệu theo dạng dịch vụ) đầu tiên của"
+      ],
+      "limitations": "Public documentation only; no provider contract, independent failure domains, support SLA, pricing, sandbox credentials or legal approval verified."
+    },
+    {
+      "id": "cnpg-barman-readme",
+      "url": "https://raw.githubusercontent.com/cloudnative-pg/plugin-barman-cloud/main/README.md",
+      "http_status": 200,
+      "retrieved_date": "2026-12-07",
+      "text_sha256": "edee8a666d4e32b102037de751a74f8b9f432b59cae3a70b955aa008fc7076fa",
+      "review_excerpt": "[![CloudNativePG](./logo/cloudnativepg.png)](https://cloudnative-pg.io/)\n\n# Barman Cloud CNPG-I plugin for CloudNativePG\n\nThe documentation for the Barman Cloud Plugin for CloudNativePG is available at\n[https://cloudnative-pg.io/plugin-barman-cloud](https://cloudnative-pg.github.io/plugin-barman-cloud).\n\n---\n\nThe Barman Cloud CNPG-I plugin is a component of the\n[CloudNativePG project](https://github.com/cloudnative-pg) and adheres to the\nsame community-driven [governance](GOVERNANCE.md) model under the\n[CNCF](https://cncf.io).\n\n<p style=\"text-align:center;\" align=\"center\">\n      <picture align=\"center\">\n         <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.com/cncf/artwork/blob/main/other/cncf/horizontal/white/cncf-white.svg?raw=true\">\n         <source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.com/cncf/artwork/blob/main/other/cncf/horizontal/color/cncf-color.svg?raw=true\">\n         <img align=\"center\" src=\"https://github.com/cncf/artwork/blob/main/other/cncf/horizontal/color/cncf-color.svg?raw=true\" alt=\"CNCF logo\" width=\"50%\"/>\n      </picture>\n</p>\n\n---\n\n<p align=\"center\">\nCloudNativePG was originally built and sponsored by <a href=\"https://www.enterprisedb.com\">EDB</a>.\n</p>\n\n<p style=\"text-align:center;\" align=\"center\">\n      <picture align=\"center\">\n         <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/cloudnative-pg/.github/main/logo/edb_landscape_color_white.svg\">\n         <source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/cloudnative-pg/.github/main/logo/edb_landscape_color_grey.svg\">\n         <img align=\"center\" src=\"https://raw.githubusercontent.com/cloudnative-pg/.github/main/logo/edb_landscape_color_grey.svg\" alt=\"EDB logo\" width=\"25%\"/>\n      </picture>\n</p>\n\n---\n\n<p align=\"center\">\n<a href=\"https://www.postgresql.org/about/policies/trademarks/\">Postgres, PostgreSQL, and the Slonik Logo</a>\nare trademarks or registered trademarks of the PostgreSQL Community Association\nof Canada, and used with their permission.\n</p>\n\n---\n",
+      "limitations": "README describes plugin purpose; pin operator/plugin/Barman/PostgreSQL support and license at WP-00; not a restore test."
+    }
+  ],
+  "extra_failed_attempts": [
+    {
+      "url": "https://cloudnative-pg.io/docs/current/backup",
+      "assessment": "Empty response body observed; not treated as read documentation."
+    }
+  ],
+  "current_artifacts": {
+    "plans/ERP-DECISIONS.md": "f4c1ce3c3473a8198f6733334c104c5aaf33e42a9d87b4009e73c9f34d549d43",
+    "plans/ERP-COUNTRY-PACK-VN.md": "6975485b3b9e0be3ba0ea9ba1a0a5fd9eac91fad67d59e2aa134b418fe364c6b",
+    "plans/release-manifest.json": "395e6769018d3087b8a7fd7f2cce57f6662f786511552003932deec794453c1a",
+    "plans/workload-manifest.json": "6666aaf0a6314da4a69e3cde4c8387abffc94d91603af16c780595bd1a2346eb",
+    "release-state.json": "0b36417da7183d1dfce7cc075e993d29fdd28b8e7a513910f6593655b4994fcf"
+  },
+  "limitations": [
+    "All financial examples synthetic, not legal rates",
+    "No production credentials, vendor contracts or signing certificates created",
+    "No ERP runtime test, P0 spike, usability run or benchmark performed",
+    "Plan/design completion does not pass G0 or a release gate",
+    "TT58 role/report/fixture design exists; numeric statutory and official form binding still requires primary-source/professional verification"
+  ],
+  "artifact_hashes_are_historical_snapshot": true,
+  "snapshot_plan_revision": "1.4",
+  "superseded_design_snapshot_by": "../code-readiness/evidence.json"
+}

@@ -1,0 +1,131 @@
+# WP-08 / OPS-03/06: CloudNativePG PostgreSQL 18 synchronous multi-AZ HA + PgBouncer + Barman Cloud PITR + DR replica.
+# Template kiến trúc theo ADR-005/007 & DECISIONS §3; không chứa secret/credentials thật và chưa áp dụng production.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: erp-cell-01-pg18
+  namespace: erp-data
+  labels:
+    erp.cell: cell-vn-01
+    erp.region: vn-hn
+    erp.capability: OPS-06
+spec:
+  instances: 3
+  imageName: ghcr.io/cloudnative-pg/postgresql:18-minimal-bookworm # Pin @sha256 digest tại gate G7
+  primaryUpdateStrategy: unsupervised
+  storage:
+    size: 500Gi
+    resizeInUseVolumes: true
+  walStorage:
+    size: 150Gi
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: topology.kubernetes.io/zone
+      whenUnsatisfiable: DoNotSchedule
+      labelSelector:
+        matchLabels:
+          cnpg.io/cluster: erp-cell-01-pg18
+  postgresql:
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: required # Không hạ sync để giữ availability giả khi mất standby
+    parameters:
+      synchronous_commit: "remote_apply"
+      fsync: "on"
+      full_page_writes: "on"
+      wal_level: "logical"
+      shared_buffers: "8GB"
+      effective_cache_size: "24GB"
+      work_mem: "16MB"
+      max_connections: "300"
+      idle_in_transaction_session_timeout: "30s"
+      lock_timeout: "5s"
+      statement_timeout: "30s"
+      log_min_duration_statement: "500ms"
+      log_lock_waits: "on"
+      log_statement: "ddl" # Không log toàn bộ SQL payload chứa PII/secret
+  resources:
+    requests:
+      cpu: "8"
+      memory: "32Gi"
+    limits:
+      cpu: "8"
+      memory: "32Gi"
+  backup:
+    retentionPolicy: "35d"
+    barmanObjectStore:
+      destinationPath: "s3://erp-vn-hn-backups-placeholder/cell-vn-01"
+      wal:
+        compression: gzip
+        maxParallel: 4
+      data:
+        compression: gzip
+        jobs: 2
+      s3Credentials:
+        accessKeyId:
+          name: erp-backup-s3-secret-ref
+          key: ACCESS_KEY_ID
+        secretAccessKey:
+          name: erp-backup-s3-secret-ref
+          key: ACCESS_SECRET_KEY
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: erp-cell-01-daily-base
+  namespace: erp-data
+spec:
+  schedule: "0 0 18 * * *" # 01:00 Asia/Ho_Chi_Minh (18:00 UTC)
+  backupOwnerReference: self
+  cluster:
+    name: erp-cell-01-pg18
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Pooler
+metadata:
+  name: erp-cell-01-pooler-rw
+  namespace: erp-data
+spec:
+  cluster:
+    name: erp-cell-01-pg18
+  instances: 2
+  type: rw
+  pgbouncer:
+    poolMode: transaction
+    parameters:
+      max_client_conn: "1000"
+      default_pool_size: "60"
+      reserve_pool_size: "10"
+      max_prepared_statements: "100"
+      server_reset_query: "DISCARD ALL"
+      query_wait_timeout: "10"
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: erp-cell-01-pg18-dr-hcm
+  namespace: erp-data-dr
+  labels:
+    erp.cell: cell-vn-01
+    erp.region: vn-hcm
+    erp.role: dr-standby
+spec:
+  instances: 3
+  imageName: ghcr.io/cloudnative-pg/postgresql:18-minimal-bookworm # Pin @sha256 digest tại gate G7
+  storage:
+    size: 500Gi
+  replica:
+    enabled: true
+    source: primary-vn-hn
+  externalClusters:
+    - name: primary-vn-hn
+      barmanObjectStore:
+        destinationPath: "s3://erp-vn-hcm-dr-backups-placeholder/cell-vn-01"
+        s3Credentials:
+          accessKeyId:
+            name: erp-dr-s3-secret-ref
+            key: ACCESS_KEY_ID
+          secretAccessKey:
+            name: erp-dr-s3-secret-ref
+            key: ACCESS_SECRET_KEY

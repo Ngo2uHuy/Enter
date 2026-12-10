@@ -1,0 +1,5 @@
+# H1-06: cấu hình squawk (lint migration PostgreSQL, không kết nối DB). Chạy: node tools/harness/check-migrations.mjs --squawk
+pg_version = "16.0"
+assume_in_transaction = true
+# Migration versioned chạy đúng một lần trong stream do Infrastructure quản lý; kiểm tra tenant/RLS/partition do check-migrations.mjs đảm nhiệm.
+excluded_rules = ["prefer-robust-stmts"]

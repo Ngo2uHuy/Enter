@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "plan_revision": "1.4.1",
+  "scope": "Document/security-design readiness audit; no ERP product code/test execution",
+  "changes": [
+    {
+      "finding": "Cached idempotency response may contain fields no longer allowed after revoke",
+      "status": "design_corrected_runtime_verification_pending",
+      "references": [
+        "ARCH-TXN-06",
+        "BLUEPRINT §5",
+        "V-SEC-01",
+        "UAT-17"
+      ]
+    },
+    {
+      "finding": "Outbox lookback/watermark or per-message SKIP LOCKED can lose late commits or reorder one stream; cleanup needs fenced recheck",
+      "status": "design_corrected_runtime_verification_pending",
+      "references": [
+        "ARCH §5.1",
+        "ADR-006 amendment at DECISIONS §9",
+        "BLUEPRINT core entities",
+        "V-EVT-01"
+      ]
+    }
+  ],
+  "design_review": {
+    "artifact": "plans/ERP-DECISIONS.md",
+    "section": "9.1",
+    "kind": "static design/threat-model review by delegated agent",
+    "is_independent_pentest_or_usability": false
+  },
+  "environment_inventory": {
+    "observed_on": "2026-12-07",
+    "timezone": "Asia/Saigon",
+    "inventory_only": true,
+    "dotnet_sdks": [
+      "10.0.301",
+      "10.0.401"
+    ],
+    "node_version": "v24.15.0",
+    "docker_cli_present": true,
+    "docker_engine_ready": true,
+    "docker_os_type": "linux",
+    "docker_server_version": "29.9.3",
+    "docker_cpus": 12,
+    "docker_memory_bytes": 16662667264,
+    "action_taken": "Started the existing Docker Desktop application with WindowStyle Hidden; no install, configuration change, image pull or container run.",
+    "recheck_before_spike": true
+  },
+  "scope_and_gate_checks": {
+    "capabilities": 378,
+    "S1_full": 112,
+    "S1_slices": 11,
+    "catalog_rules_match_manifest": true,
+    "scope_workload_permission_country_pack_AGENTS_unchanged_from_task_snapshot": true,
+    "scope_digest_valid": true,
+    "G0": "evidence_pending",
+    "architecture_spikes": "not_run",
+    "formative": "not_run",
+    "product_runtime_tests_allowed": false,
+    "production_authorized": false
+  },
+  "snapshot_hashes": {
+    "plans/ERP-ARCHITECTURE.md": "e91431ec13e7f9be6f94424f97ade059f2485321aed59e4e127f6da58720c7da",
+    "plans/ERP-IMPLEMENTATION-BLUEPRINT.md": "05172c2992646712217a8da2875137da9d032ab1275902ae54d92cf766f6b2b8",
+    "plans/ERP-VERIFICATION.md": "a5759dc3b32fa92bc08ef4e7884f4587f60f66de2bf44eb949d4e34b457b23f4",
+    "plans/ERP-DECISIONS.md": "c6d31ab499e9fa4d047781ac5b7677705fad405a761ca0e8f27799e78344b0b2",
+    "plans/ERP-REQUIREMENTS.md": "f4d79f78adf501def2be88dcd1a6360e92fdfb40063820d43845f6482df18d23",
+    "plans/release-manifest.json": "395e6769018d3087b8a7fd7f2cce57f6662f786511552003932deec794453c1a",
+    "plans/workload-manifest.json": "6666aaf0a6314da4a69e3cde4c8387abffc94d91603af16c780595bd1a2346eb",
+    "release-state.json": "873dcc5379e2c7d30a603a29e4adb91e61085c791874713717cec0359cf76d3e"
+  },
+  "prior_design_snapshot": "../decisions/evidence.json",
+  "limitations": [
+    "SDK/Node/docker inventory is not ERP runtime verification or SCA proof",
+    "No image pull/container run command or application test was issued",
+    "Actual G0 spike/formative results still required before WP-00",
+    "TT58 statutory binding/professional approval and vendor/certificate/sandbox evidence still required at their release gates"
+  ]
+}

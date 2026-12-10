@@ -1,0 +1,46 @@
+{
+  "scope": "Document checks only; no ERP runtime tests or legal/vendor validation",
+  "documents": 13,
+  "local_links": 107,
+  "tables": 142,
+  "modules": 39,
+  "capabilities": 378,
+  "tiers": {
+    "S": 129,
+    "M": 124,
+    "E": 96,
+    "T": 29
+  },
+  "s1_slices": 11,
+  "tier_s_and_slice_permission_coverage": 140,
+  "algorithms": 32,
+  "posting_rows": 85,
+  "uat_cases": 25,
+  "changed_files": [
+    "ERP-ARCHITECTURE.md",
+    "ERP-COUNTRY-PACK-VN.md",
+    "ERP-DECISIONS.md",
+    "ERP-EXPERIENCE.md",
+    "ERP-FUNCTION-CATALOG.md",
+    "ERP-IMPLEMENTATION-BLUEPRINT.md",
+    "ERP-PERMISSION-MATRIX.md",
+    "ERP-POSTING-MATRIX.md",
+    "ERP-REQUIREMENTS.md",
+    "ERP-RESEARCH.md",
+    "ERP-VERIFICATION.md"
+  ],
+  "errors": [],
+  "checked_date": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "is_ERP_runtime_evidence": false,
+  "additional_checks": {
+    "release_manifest_and_tier_membership": "pass; 378 full IDs, S1 112 full plus11 slices",
+    "five_release_L1_L8_profiles_and_dataset_totals": "pass",
+    "decision_register_16_ADR_18_Q_13_D_11_OQ": "pass",
+    "release_state_and_artifact_hash_consistency": "pass",
+    "synthetic_document_example_arithmetic": "pass; no product code executed",
+    "git_diff_check": "exit 0"
+  },
+  "runtime_gates": "not_run; G0 evidence pending",
+  "production_authorized": false
+}

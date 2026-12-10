@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "decision_date": "2026-12-07",
+  "timezone": "Asia/Saigon",
+  "status": "design_targets_not_benchmark",
+  "rows_are_total_platform_business_rows": true,
+  "accounts_are_registered_not_concurrent": true,
+  "all_profiles_run_only_after_release_code_complete": true,
+  "fixtures_must_be_relationally_consistent_and_financially_balanced": true,
+  "budget_is_not_quote_funding_or_purchase_authorization": true,
+  "release_profiles": {
+    "S1": {
+      "status": "design_target_not_measured",
+      "dataset": {
+        "registered_accounts": 10000,
+        "tenants": 100,
+        "companies": 200,
+        "business_rows": 10000000,
+        "row_distribution": {
+          "journal_lines": 3200000,
+          "stock_movements_cost_layers": 2200000,
+          "commercial_document_lines": 2000000,
+          "journal_document_headers": 1200000,
+          "open_items_allocations_tax_facts": 1000000,
+          "masters_membership_prices_rates_history": 400000
+        },
+        "hot_fraction": 0.2,
+        "largest_tenant_request_fraction": 0.15,
+        "seed": 42,
+        "files_audit_events_telemetry_separate_budget": true,
+        "actual_generated": false
+      },
+      "topology": {
+        "minimum_planned_cells": 1,
+        "single_writer_per_tenant": true,
+        "provider_design": "FPT Cloud VN",
+        "production_pg_major": 18,
+        "requires_multi_cell_gateway_control_plane_evidence": false,
+        "is_benchmark_evidence": false
+      },
+      "profiles": {
+        "L1": {
+          "duration_hours": 8,
+          "steady_api_rps": 30,
+          "steady_posting_per_second": 0.05
+        },
+        "L2": {
+          "duration_minutes": 60,
+          "interactive_active_users": 500,
+          "api_rps": 100,
+          "read_fraction": 0.9,
+          "mutation_fraction": 0.1,
+          "unexpected_error_rate_max": 0.001,
+          "rejection_and_retry_counts_must_be_reported": true
+        },
+        "L3": {
+          "duration_minutes": 15,
+          "offered_api_rps": 300,
+          "admission_shedding_allowed_with_report": true,
+          "backlog_recovery_max_minutes": 30
+        },
+        "L4": {
+          "duration_minutes": 10,
+          "posting_per_second": 5,
+          "mean_lines_per_journal": 6,
+          "separate_close_batch_required": true
+        },
+        "L5": {
+          "duration_minutes": 60,
+          "hot_tenant_request_fraction": 0.15,
+          "export_multiplier": 10
+        },
+        "L6": {
+          "duration_minutes": 60,
+          "peak_api_rps": 100,
+          "backup_catchup_and_expand_contract_backfill": true
+        },
+        "L7": {
+          "duration_hours": 48,
+          "steady_api_rps": 30,
+          "no_unbounded_backlog_memory_bloat": true
+        },
+        "L8": {
+          "faults": [
+            "primary_loss",
+            "failure_domain_loss",
+            "region_loss",
+            "PITR",
+            "IdP_KMS_object_provider_outage"
+          ],
+          "ha_rpo_acknowledged_commits": 0,
+          "ha_rto_minutes": 5,
+          "dr_rpo_minutes": 5,
+          "dr_rto_minutes": 60,
+          "no_split_brain_or_duplicate_business_effect": true
+        }
+      },
+      "slo_reference": "ERP-REQUIREMENTS.md §4.1; ERP-EXPERIENCE.md §7",
+      "cloud_planning_cap_vnd_month": 200000000,
+      "runtime_result": null
+    },
+    "S2": {
+      "status": "design_target_not_measured",
+      "dataset": {
+        "registered_accounts": 10000,
+        "tenants": 100,
+        "companies": 200,
+        "business_rows": 10000000,
+        "row_distribution": {
+          "journal_lines": 3200000,
+          "stock_movements_cost_layers": 2200000,
+          "commercial_document_lines": 2000000,
+          "journal_document_headers": 1200000,
+          "open_items_allocations_tax_facts": 1000000,
+          "masters_membership_prices_rates_history": 400000
+        },
+        "hot_fraction": 0.2,
+        "largest_tenant_request_fraction": 0.15,
+        "seed": 42,
+        "files_audit_events_telemetry_separate_budget": true,
+        "actual_generated": false
+      },
+      "topology": {
+        "minimum_planned_cells": 1,
+        "single_writer_per_tenant": true,
+        "provider_design": "FPT Cloud VN",
+        "production_pg_major": 18,
+        "requires_multi_cell_gateway_control_plane_evidence": false,
+        "is_benchmark_evidence": false
+      },
+      "profiles": {
+        "L1": {
+          "duration_hours": 8,
+          "steady_api_rps": 30,
+          "steady_posting_per_second": 0.05
+        },
+        "L2": {
+          "duration_minutes": 60,
+          "interactive_active_users": 500,
+          "api_rps": 100,
+          "read_fraction": 0.9,
+          "mutation_fraction": 0.1,
+          "unexpected_error_rate_max": 0.001,
+          "rejection_and_retry_counts_must_be_reported": true
+        },
+        "L3": {
+          "duration_minutes": 15,
+          "offered_api_rps": 300,
+          "admission_shedding_allowed_with_report": true,
+          "backlog_recovery_max_minutes": 30
+        },
+        "L4": {
+          "duration_minutes": 10,
+          "posting_per_second": 5,
+          "mean_lines_per_journal": 6,
+          "separate_close_batch_required": true
+        },
+        "L5": {
+          "duration_minutes": 60,
+          "hot_tenant_request_fraction": 0.15,
+          "export_multiplier": 10
+        },
+        "L6": {
+          "duration_minutes": 60,
+          "peak_api_rps": 100,
+          "backup_catchup_and_expand_contract_backfill": true
+        },
+        "L7": {
+          "duration_hours": 48,
+          "steady_api_rps": 30,
+          "no_unbounded_backlog_memory_bloat": true
+        },
+        "L8": {
+          "faults": [
+            "primary_loss",
+            "failure_domain_loss",
+            "region_loss",
+            "PITR",
+            "IdP_KMS_object_provider_outage"
+          ],
+          "ha_rpo_acknowledged_commits": 0,
+          "ha_rto_minutes": 5,
+          "dr_rpo_minutes": 5,
+          "dr_rto_minutes": 60,
+          "no_split_brain_or_duplicate_business_effect": true
+        }
+      },
+      "slo_reference": "ERP-REQUIREMENTS.md §4.1; ERP-EXPERIENCE.md §7",
+      "cloud_planning_cap_vnd_month": 200000000,
+      "runtime_result": null
+    },
+    "M": {
+      "status": "design_target_not_measured",
+      "dataset": {
+        "registered_accounts": 100000,
+        "tenants": 1000,
+        "companies": 2000,
+        "business_rows": 100000000,
+        "row_distribution": {
+          "journal_lines": 32000000,
+          "stock_movements_cost_layers": 22000000,
+          "commercial_document_lines": 20000000,
+          "journal_document_headers": 12000000,
+          "open_items_allocations_tax_facts": 10000000,
+          "masters_membership_prices_rates_history": 4000000
+        },
+        "hot_fraction": 0.2,
+        "largest_tenant_request_fraction": 0.15,
+        "seed": 42,
+        "files_audit_events_telemetry_separate_budget": true,
+        "actual_generated": false
+      },
+      "topology": {
+        "minimum_planned_cells": 1,
+        "single_writer_per_tenant": true,
+        "provider_design": "FPT Cloud VN",
+        "production_pg_major": 18,
+        "requires_multi_cell_gateway_control_plane_evidence": false,
+        "is_benchmark_evidence": false
+      },
+      "profiles": {
+        "L1": {
+          "duration_hours": 8,
+          "steady_api_rps": 300,
+          "steady_posting_per_second": 0.25
+        },
+        "L2": {
+          "duration_minutes": 60,
+          "interactive_active_users": 5000,
+          "api_rps": 1000,
+          "read_fraction": 0.9,
+          "mutation_fraction": 0.1,
+          "unexpected_error_rate_max": 0.001,
+          "rejection_and_retry_counts_must_be_reported": true
+        },
+        "L3": {
+          "duration_minutes": 15,
+          "offered_api_rps": 3000,
+          "admission_shedding_allowed_with_report": true,
+          "backlog_recovery_max_minutes": 30
+        },
+        "L4": {
+          "duration_minutes": 10,
+          "posting_per_second": 25,
+          "mean_lines_per_journal": 6,
+          "separate_close_batch_required": true
+        },
+        "L5": {
+          "duration_minutes": 60,
+          "hot_tenant_request_fraction": 0.15,
+          "export_multiplier": 10
+        },
+        "L6": {
+          "duration_minutes": 60,
+          "peak_api_rps": 1000,
+          "backup_catchup_and_expand_contract_backfill": true
+        },
+        "L7": {
+          "duration_hours": 72,
+          "steady_api_rps": 300,
+          "no_unbounded_backlog_memory_bloat": true
+        },
+        "L8": {
+          "faults": [
+            "primary_loss",
+            "failure_domain_loss",
+            "region_loss",
+            "PITR",
+            "IdP_KMS_object_provider_outage"
+          ],
+          "ha_rpo_acknowledged_commits": 0,
+          "ha_rto_minutes": 5,
+          "dr_rpo_minutes": 5,
+          "dr_rto_minutes": 60,
+          "no_split_brain_or_duplicate_business_effect": true
+        }
+      },
+      "slo_reference": "ERP-REQUIREMENTS.md §4.1; ERP-EXPERIENCE.md §7",
+      "cloud_planning_cap_vnd_month": 600000000,
+      "runtime_result": null
+    },
+    "E": {
+      "status": "design_target_not_measured",
+      "dataset": {
+        "registered_accounts": 300000,
+        "tenants": 3000,
+        "companies": 6000,
+        "business_rows": 300000000,
+        "row_distribution": {
+          "journal_lines": 96000000,
+          "stock_movements_cost_layers": 66000000,
+          "commercial_document_lines": 60000000,
+          "journal_document_headers": 36000000,
+          "open_items_allocations_tax_facts": 30000000,
+          "masters_membership_prices_rates_history": 12000000
+        },
+        "hot_fraction": 0.2,
+        "largest_tenant_request_fraction": 0.15,
+        "seed": 42,
+        "files_audit_events_telemetry_separate_budget": true,
+        "actual_generated": false
+      },
+      "topology": {
+        "minimum_planned_cells": 3,
+        "single_writer_per_tenant": true,
+        "provider_design": "FPT Cloud VN",
+        "production_pg_major": 18,
+        "requires_multi_cell_gateway_control_plane_evidence": true,
+        "is_benchmark_evidence": false
+      },
+      "profiles": {
+        "L1": {
+          "duration_hours": 8,
+          "steady_api_rps": 900,
+          "steady_posting_per_second": 1
+        },
+        "L2": {
+          "duration_minutes": 60,
+          "interactive_active_users": 15000,
+          "api_rps": 3000,
+          "read_fraction": 0.9,
+          "mutation_fraction": 0.1,
+          "unexpected_error_rate_max": 0.001,
+          "rejection_and_retry_counts_must_be_reported": true
+        },
+        "L3": {
+          "duration_minutes": 15,
+          "offered_api_rps": 9000,
+          "admission_shedding_allowed_with_report": true,
+          "backlog_recovery_max_minutes": 30
+        },
+        "L4": {
+          "duration_minutes": 10,
+          "posting_per_second": 50,
+          "mean_lines_per_journal": 6,
+          "separate_close_batch_required": true
+        },
+        "L5": {
+          "duration_minutes": 60,
+          "hot_tenant_request_fraction": 0.15,
+          "export_multiplier": 10
+        },
+        "L6": {
+          "duration_minutes": 60,
+          "peak_api_rps": 3000,
+          "backup_catchup_and_expand_contract_backfill": true
+        },
+        "L7": {
+          "duration_hours": 72,
+          "steady_api_rps": 900,
+          "no_unbounded_backlog_memory_bloat": true
+        },
+        "L8": {
+          "faults": [
+            "primary_loss",
+            "failure_domain_loss",
+            "region_loss",
+            "PITR",
+            "IdP_KMS_object_provider_outage",
+            "tenant_move"
+          ],
+          "ha_rpo_acknowledged_commits": 0,
+          "ha_rto_minutes": 5,
+          "dr_rpo_minutes": 5,
+          "dr_rto_minutes": 60,
+          "no_split_brain_or_duplicate_business_effect": true
+        }
+      },
+      "slo_reference": "ERP-REQUIREMENTS.md §4.1; ERP-EXPERIENCE.md §7",
+      "cloud_planning_cap_vnd_month": 1500000000,
+      "runtime_result": null
+    },
+    "T": {
+      "status": "design_target_not_measured",
+      "dataset": {
+        "registered_accounts": 1000000,
+        "tenants": 10000,
+        "companies": 20000,
+        "business_rows": 1000000000,
+        "row_distribution": {
+          "journal_lines": 320000000,
+          "stock_movements_cost_layers": 220000000,
+          "commercial_document_lines": 200000000,
+          "journal_document_headers": 120000000,
+          "open_items_allocations_tax_facts": 100000000,
+          "masters_membership_prices_rates_history": 40000000
+        },
+        "hot_fraction": 0.2,
+        "largest_tenant_request_fraction": 0.15,
+        "seed": 42,
+        "files_audit_events_telemetry_separate_budget": true,
+        "actual_generated": false
+      },
+      "topology": {
+        "minimum_planned_cells": 10,
+        "single_writer_per_tenant": true,
+        "provider_design": "FPT Cloud VN",
+        "production_pg_major": 18,
+        "requires_multi_cell_gateway_control_plane_evidence": true,
+        "is_benchmark_evidence": false
+      },
+      "profiles": {
+        "L1": {
+          "duration_hours": 8,
+          "steady_api_rps": 3000,
+          "steady_posting_per_second": 3
+        },
+        "L2": {
+          "duration_minutes": 60,
+          "interactive_active_users": 50000,
+          "api_rps": 10000,
+          "read_fraction": 0.9,
+          "mutation_fraction": 0.1,
+          "unexpected_error_rate_max": 0.001,
+          "rejection_and_retry_counts_must_be_reported": true
+        },
+        "L3": {
+          "duration_minutes": 15,
+          "offered_api_rps": 30000,
+          "admission_shedding_allowed_with_report": true,
+          "backlog_recovery_max_minutes": 30
+        },
+        "L4": {
+          "duration_minutes": 10,
+          "posting_per_second": 100,
+          "mean_lines_per_journal": 6,
+          "separate_close_batch_required": true
+        },
+        "L5": {
+          "duration_minutes": 60,
+          "hot_tenant_request_fraction": 0.15,
+          "export_multiplier": 10
+        },
+        "L6": {
+          "duration_minutes": 60,
+          "peak_api_rps": 10000,
+          "backup_catchup_and_expand_contract_backfill": true
+        },
+        "L7": {
+          "duration_hours": 72,
+          "steady_api_rps": 3000,
+          "no_unbounded_backlog_memory_bloat": true
+        },
+        "L8": {
+          "faults": [
+            "primary_loss",
+            "failure_domain_loss",
+            "region_loss",
+            "PITR",
+            "IdP_KMS_object_provider_outage",
+            "tenant_move"
+          ],
+          "ha_rpo_acknowledged_commits": 0,
+          "ha_rto_minutes": 5,
+          "dr_rpo_minutes": 5,
+          "dr_rto_minutes": 60,
+          "no_split_brain_or_duplicate_business_effect": true
+        }
+      },
+      "slo_reference": "ERP-REQUIREMENTS.md §4.1; ERP-EXPERIENCE.md §7",
+      "cloud_planning_cap_vnd_month": 4000000000,
+      "runtime_result": null
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "note": "Pattern khớp trên 'segment' đã tách (bỏ env/wrapper, bỏ dấu nháy, nối token bằng 1 dấu cách), neo ^ vào tên lệnh. Nới luật phải có ADR (xem README).",
+  "rules": [
+    { "id": "H1-02-GIT-PUSH", "type": "regex", "pattern": "^git(\\s+-[cC]\\s+\\S+|\\s+--?\\S+)*\\s+push\\b", "flags": "i", "reason": "git push bị cấm (AGENTS 9); chỉ người dùng được push." },
+    { "id": "H1-02-GIT-FORCE", "type": "regex", "pattern": "^git\\b.*\\s(--force(-with-lease|-if-includes)?|-f)(\\s|=|$)", "flags": "i", "reason": "git --force/-f bị cấm (AGENTS 9)." },
+    { "id": "H1-02-GIT-RESET-HARD", "type": "regex", "pattern": "^git\\b.*\\breset\\b.*--hard", "flags": "i", "reason": "git reset --hard bị cấm (CLAUDE 2.1)." },
+    { "id": "H1-02-GIT-CLEAN", "type": "regex", "pattern": "^git\\b.*\\bclean\\b.*\\s-[a-z]*[fd]", "flags": "i", "reason": "git clean -f/-d xóa file không khôi phục được." },
+    { "id": "H1-02-DEPLOY-K8S", "type": "regex", "pattern": "^(kubectl|oc)\\b.*\\b(apply|delete|replace|patch|create|edit|scale|rollout|exec|cp|drain|cordon|taint|label|annotate|run|expose)\\b", "flags": "i", "reason": "Deploy/thay đổi cluster bị cấm (AGENTS 9)." },
+    { "id": "H1-02-DEPLOY-HELM", "type": "regex", "pattern": "^helm\\b.*\\b(install|upgrade|uninstall|rollback|delete)\\b", "flags": "i", "reason": "Deploy helm bị cấm (AGENTS 9)." },
+    { "id": "H1-02-DEPLOY-TF", "type": "regex", "pattern": "^(terraform|tofu|terragrunt|pulumi)\\b.*\\b(apply|destroy|up|import)\\b", "flags": "i", "reason": "Thay đổi hạ tầng bị cấm (AGENTS 9)." },
+    { "id": "H1-02-DOCKER-PUSH", "type": "regex", "pattern": "^docker\\b.*\\b(push|login)\\b", "flags": "i", "reason": "docker push/login gửi dữ liệu/credentials ra ngoài (AGENTS 9)." },
+    { "id": "H1-02-PUBLISH", "type": "regex", "pattern": "^(npm|pnpm|yarn)\\b.*\\bpublish\\b|^dotnet\\b.*\\bnuget\\s+push\\b|^gh\\b.*\\b(release\\s+create|pr\\s+merge|workflow\\s+run)\\b", "flags": "i", "reason": "Publish/merge/chạy workflow là gửi ra ngoài, cần người dùng (AGENTS 9)." },
+    { "id": "H1-02-DB-REMOTE", "type": "db-host", "reason": "Migration/psql chỉ được trỏ localhost/127.0.0.1; host khác hoặc không xác minh được đích bị chặn (CLAUDE 2.1)." },
+    { "id": "H1-02-HTTP-WRITE", "type": "http-write", "reason": "curl/Invoke-WebRequest POST/PUT/PATCH/DELETE tới host ngoài localhost bị chặn (AGENTS 9)." },
+    { "id": "H1-02-PIPE-EXEC", "type": "pipe-exec", "reason": "Tải rồi thực thi trực tiếp (curl|sh, iwr|iex) bị chặn." }
+  ]
+}

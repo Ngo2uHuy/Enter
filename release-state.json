@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "release": "S1",
+"phase": "S1-coding",
+"status": "wp09_remediation_in_progress",
+  "decision_authority": "User delegated remaining choices; ERP-DECISIONS.md",
+  "scope_manifest": "plans/release-manifest.json",
+  "scope_manifest_sha256": "395e6769018d3087b8a7fd7f2cce57f6662f786511552003932deec794453c1a",
+  "workload_manifest": "plans/workload-manifest.json",
+"code_complete": false,
+"code_complete_claim_retracted": "SEQ-03 mandatory UX/API contract gaps found after route-only audit: UX-01 lacks multi-line/UOM/delivery/dimensions and distinct Save/Submit; UX-02..05 lack required selection/preview, evidence/impact, filters/drilldown/export. Route wiring and stub scan do not establish capability completion.",
+"runtime_tests_allowed": false,
+  "harness_enforced": true,
+  "harness": {
+    "version": "H1-v2",
+    "controls": [
+      "H1-01",
+      "H1-02",
+      "H1-03",
+      "H1-04",
+      "H1-05",
+      "H1-06",
+      "H1-07",
+      "H1-08",
+      "H1-09"
+    ],
+    "pending_controls": [],
+    "verified_static_cases": 65,
+    "evidence": "node tools/harness/selftest-guard.mjs",
+    "analyzer_static_cases": 4,
+    "analyzer_evidence": "tools/harness/out/analyzers/results.json",
+    "openapi_generation_guard": "verified_blocked_before_verification",
+    "static_summary": "docs/implementation/S1-WP00.md",
+    "ci_security_scan_evidence": "pending_actual_workflow"
+  },
+  "gates": {
+    "G0": "split_amendment: tech_accepted_for_wp00, ux_formative_pending",
+    "G1": "not_run",
+    "G2": "not_run",
+    "G6": "not_run",
+    "G7": "not_run"
+  },
+  "required_before_WP00": [
+    "G0 technical design/threat-model review recorded",
+    "Reduced architecture-spike evidence accepted for foundation per ERP-DECISIONS section 9.3"
+  ],
+  "production_authorized": false,
+  "legal_conformance_approved": false,
+  "provider_contract_or_credentials_present": false,
+  "user_choices_pending": [],
+"next_work": "Complete WP-09 remediation of mandatory UX-01..05 and supporting API/schema contracts against ERP-DECISIONS section 7 and SEQ-03, plus diverse synthetic fixtures being prepared separately; then repeat static completeness review for all 123 S1 IDs. Only after whole S1 code_complete=true may WP-10 run focused runtime suites, PostgreSQL migrations/RLS/posting checks and release verification. The route-only audit snapshot (120 wired, 0 blocked, 539 src files) is not capability acceptance. Human formative/summative evidence remains pending_before_production; statutory/legal, provider sandbox/credentials, multi-AZ/DR and release gates also remain pending.",
+  "external_release_evidence_required": [
+    "statutory source/bindings and professional legal/accounting approval before activation/release",
+    "provider contract/actual failure domains/credentials/certificates and sandbox conformance",
+    "post-code-complete runtime correctness/security/UX/load/HA/DR verification",
+    "real pilot/UAT and operational sign-off before production"
+  ],
+  "plan_revision": "1.4.1",
+  "g0_evidence": {
+    "technical_design_and_threat_model": {
+      "status": "recorded_static_review",
+      "artifact": "plans/ERP-DECISIONS.md",
+      "section": "9.1",
+      "reviewer": "agent under user delegation",
+      "is_runtime_or_independent_pentest_evidence": false
+    },
+    "architecture_spikes": {
+      "status": "reduced_spikes_recorded_with_limits",
+      "review_artifact": "spikes/p0-review/evidence.json",
+      "database": {
+        "status": "passed_reduced_spike",
+        "main_passed": 142,
+        "supplemental_passed": 30,
+        "artifacts": [
+          "spikes/p0-database/evidence/evidence.json",
+          "spikes/p0-database/evidence/race-evidence.json"
+        ],
+        "pooling_limit": "psql SET LOCAL reuse only; no Npgsql/EF Core/PgBouncer integration evidence"
+      },
+      "identity": {
+        "status": "passed_reduced_spike",
+        "passed": 16,
+        "artifact": "spikes/p0-identity/evidence/result.json",
+        "limit": "client_credentials and in-memory ERP authority; no browser login/MFA/distributed invalidation"
+      },
+      "is_release_gate_evidence": false
+    },
+    "prototype_formative": {
+      "status": "not_run",
+      "prototype": "spikes/p0-experience/index.html",
+      "static_review_artifact": "spikes/p0-experience/STATIC-REVIEW.md",
+      "interactive_evidence_artifact": null,
+"blocker": "Actual human formative evidence absent; implementation/WP-10 authorization follows ERP-DECISIONS section 9.4, while real human formative/summative evidence remains pending_before_production. Agent walkthrough is supplemental only.",
+      "human_metrics": null
+    }
+  },
+  "environment_readiness": {
+    "observed_on": "2026-12-07",
+    "timezone": "Asia/Saigon",
+    "inventory_only": true,
+    "dotnet_sdks": [
+      "10.0.301",
+      "10.0.401"
+    ],
+    "node_version": "v24.15.0",
+    "docker_cli_present": true,
+    "docker_engine_ready": true,
+    "docker_os_type": "linux",
+    "docker_server_version": "29.9.3",
+    "docker_cpus": 12,
+    "docker_memory_bytes": 16662667264,
+    "action_taken": "Started the existing Docker Desktop application with WindowStyle Hidden; no install, configuration change, image pull or container run.",
+    "recheck_before_spike": true
+  },
+  "coding_entrypoint": "WP-00 open per DECISIONS §9.3",
+  "g0_amendment": {
+    "date": "2026-12-07",
+    "authority": "user decision in session",
+    "record": "plans/ERP-DECISIONS.md §9.3",
+    "wp00_allowed": true,
+"ux_screens_blocked": [],
+"ux_unblock_condition": "Implementation and WP-10 authorized by ERP-DECISIONS section 9.4; human formative/summative evidence pending_before_production"
+  },
+"g0_ux2_amendment": {
+"date": "2026-12-08",
+"authority": "direct user instruction in session",
+"record": "plans/ERP-DECISIONS.md §9.4",
+"ux_screens_implementation_allowed": true,
+"wp10_after_s1_code_complete_allowed": true,
+"human_formative_and_summative": "pending_before_production"
+},
+"required_before_UX01_to_UX05": [],
+  "work_packages": {
+    "WP-00": {
+      "status": "implemented_static_checked",
+      "evidence": "docs/implementation/S1-WP00.md",
+      "is_release_gate_acceptance": false
+    },
+    "WP-01": {
+      "status": "implemented_tests_pending",
+      "remaining": "Runtime verification at WP-10 (SQL/RLS/triggers/Keycloak/UI/a11y), email delivery adapter and downstream module consumption. Current static checks are not capability acceptance.",
+      "configuration": {
+        "status": "implemented_tests_pending",
+        "scope": "CFG-01/02/03/07/08/11/13: typed registry, tenant/company inheritance, maker/checker revisions, immutable policy snapshots & in-flight migration (blocking posted), Vault secret reference metadata/rotation/revocation/break-glass reveal (<=15m + step-up) and full CFG UI",
+        "artifact": "docs/implementation/S1-WP01-CONFIG.md",
+        "governance_artifact": "docs/implementation/S1-WP01-CONFIG-GOVERNANCE.md",
+        "migration_applied": false,
+        "runtime_tests_run": false,
+        "static_checks": "solution/check-project build and format pass; web build/lint pass; 73 explicit permission keys; 15 migrations/60 tables/0 errors",
+        "remaining": "six-level inheritance (M/E), domain keys added in WP-02..04, owner impact counts and runtime verification at WP-10"
+      },
+      "identity_administration": {
+        "status": "implemented_tests_pending",
+        "scope": "IAM-03 tenant-admin role/grant lifecycle and UI, IAM-02 member lookup/lock/end with atomic grant revocation, one-time expiring invitations, OIDC verified-email acceptance and clean membership recovery with UI; IAM-06 foundation",
+        "artifact": "docs/implementation/S1-WP01-IAM.md",
+        "membership_artifact": "docs/implementation/S1-WP01-MEMBERS.md",
+        "invitation_artifact": "docs/implementation/S1-WP01-INVITATIONS.md",
+        "migrations_applied": false,
+        "runtime_tests_run": false,
+        "permission_registry_key_count": 73,
+        "actual_users_roles_grants_created": false,
+        "static_checks": "Integrated WP-01 complete slice (CFG-11/13): Release solution and deferred-suite compile 0w/e, both format verifies exit 0. Web typecheck/lint/build exit 0; migrations 15/tables 60/errors 0, Squawk skipped; permission seed 73 and workflow guard exit 0. Runtime assertions/SQL apply/browser not run.",
+        "remaining": "email delivery adapter for invitation outbox, downstream ABAC/masking integration in WP-02..04 modules, unknown-outcome reconciliation across forced browser exit and multi-node invalidation verification"
+      },
+      "governance": {
+        "status": "implemented_tests_pending",
+        "scope": "IAM-04 company-scoped ABAC data scopes (branch/warehouse/own) integrated with warehouse listing, IAM-05 mandatory sensitive field masking policy & deterministic masking service, IAM-06 baseline SOD-01..16 catalog with immutable CC hard-block guardrails, GRC-02 time-bound CB-only exceptions (max 90d, independent step-up approval) and 4 lazy-loaded UI pages",
+        "artifact": "docs/implementation/S1-WP01-GOVERNANCE.md",
+        "migrations_applied": false,
+        "runtime_tests_run": false,
+        "remaining": "downstream query/export integration and SQL/RLS/trigger runtime verification at WP-10"
+      },
+      "foundation": {
+        "status": "implemented_tests_pending",
+        "scope": "FND-01 idempotent platform tenant provisioning/suspend, FND-02 entity groups & legal entities with post-posting currency/regime lock and maker/checker changes, FND-03 org unit hierarchy with recursive cycle guard and effective dates, FND-04 company-scoped warehouses/locations, FND-05 company membership listing, FND-06 platform-managed entitlements and 6 lazy-loaded FND web pages",
+        "artifact": "docs/implementation/S1-WP01-FOUNDATION.md",
+        "migrations_applied": false,
+        "runtime_tests_run": false,
+        "remaining": "owner bootstrap invitation email dispatch and SQL/RLS/trigger runtime verification at WP-10"
+      },
+      "session_administration": {
+        "status": "implemented_tests_pending",
+        "scope": "IAM-01 server-backed BFF registry, immutable lifetime/idle expiry, tenant session bindings, tenant auth-policy configuration with SOD-12 maker/checker, MFA/step-up verifier, OIDC Back-Channel Logout 1.0 validator/anti-replay and session/auth-policy UI; explicit global current-browser logout",
+        "artifact": "docs/implementation/S1-WP01-SESSIONS.md",
+        "auth_policy_artifact": "docs/implementation/S1-WP01-AUTH-POLICY.md",
+        "migrations_applied": false,
+        "runtime_tests_run": false,
+        "actual_sessions_created": false,
+        "existing_cookies_require_relogin": true,
+        "remaining": "Keycloak live JWKS/step-up/backchannel runtime validation, global remote-device management, retention cleanup and inflight-revocation concurrency semantics"
+      }
+    },
+    "WP-02": {
+      "status": "implemented_tests_pending",
+      "remaining": "Runtime verification at WP-10 (SQL/RLS/triggers/Keycloak/UI/a11y) and TT58/statutory legal bindings before release. Current static checks are not capability acceptance.",
+      "master_data": {
+        "status": "implemented_tests_pending",
+        "scope": "MDM-01 shared party + company overrides + masked/dual-approved bank accounts, MDM-02 items/discontinued lifecycle, MDM-03 UOM & RoundingPolicy decimal conversions, MDM-04 effective-dated immutable approved FX rates, MDM-05 payment terms/due-date math & VN admin-unit effective registry, MDM-06 CoA in-use lock & regime role bindings (TT58 fail-closed LEGAL_BINDING_NOT_APPROVED), MDM-08 S1 party-merge slice and 7 lazy-loaded MDM web pages",
+        "artifact": "docs/implementation/S1-WP02-MDM.md",
+        "permission_registry_key_count": 98,
+        "migrations_applied": false,
+        "runtime_tests_run": false,
+        "remaining": "SQL/RLS/trigger verification and TT58 statutory legal bindings before release"
+      },
+      "workflow_document_fiscal_tax": {
+        "status": "implemented_tests_pending",
+"scope": "WFL-01/02/04 (N0=0 guardrail, N1/N2 VND thresholds, <=30d scoped delegations with delegator SoD, step-up MFA > N1, version/checksum conflict; /approvals/inbox UX-04 route now wired under §9.4, contract review pending), DOC-01..04/06 (MIME/25MB/quarantine & posted-attachment delete guard, immutable templates/snapshots & copy watermark reprint, company-scoped comments/tasks, ACL-filtered search hiding restricted hits, Vault/HSM-only certs & step-up signing with callback dedup), FIN-01/02 (ledgers/dimensions, non-overlapping fiscal periods, subledger close before GL hard-close, dual-approved step-up reopen), TAX-01 (effective-dated approved tax codes, fail-closed lookup, ALG-29 VAT rounding), and 10 lazy-loaded web pages",
+        "artifact": "docs/implementation/S1-WP02-WORKFLOW-DOC-FISCAL.md",
+        "permission_registry_key_count": 134,
+        "migrations_applied": false,
+        "runtime_tests_run": false,
+        "remaining": "SQL/RLS/trigger/step-up/UI verification at WP-10 and statutory tax/e-sign vendor conformance before release"
+      }
+    },
+    "WP-03": {
+      "status": "implemented_tests_pending",
+      "remaining": "Runtime verification at WP-10 (SQL/RLS/triggers/posting/e-invoice/depreciation/UI/a11y), TT58 statutory bindings and provider sandbox conformance before release.",
+      "finance_and_cutover": {
+        "status": "implemented_tests_pending",
+"scope": "FIN-04 posting mapping rules, FIN-05 recurring templates/idempotent runs, FIN-08 cashflow policy (direct/indirect), FIN-09 FX revaluation (via 413 or direct 515/635, Q3/Q4/Q8), FIN-17 VN statutory reports (TT99/TT133; TT58 fail-closed LEGAL_BINDING_NOT_APPROVED), FIN-18 period/year-end closing 911->421 with step-up, FIN-19 dependent branch 136/336 reconciliation, FIN-20 report-only VND translation (PM-122), FIN-21 provisions (AR/inventory/investment), INT-11 SME opening cutover (single balanced GL opening Q9/VN-F03, detail control reconciliation without re-posting GL, independent approve/lock/step-up unlock SOD-10) and 13 lazy-loaded web pages (/finance/trial-balance UX-05 route now wired under §9.4, contract review pending)",
+        "artifact": "docs/implementation/S1-WP03A-FIN-CUTOVER.md",
+        "permission_registry_key_count": 178,
+        "migrations_applied": false,
+        "runtime_tests_run": false,
+        "remaining": "SQL/RLS/trigger/posting/UI verification at WP-10 and TT58 statutory legal bindings before release"
+      },
+      "ar_ap_cash": {
+        "status": "implemented_tests_pending",
+"scope": "AR-01..04 (customer invoices/open items, receipts & partial allocation/unapplied cash, credit/debit notes capped by original invoice, as-of aging ALG-14), AP-01..05/09/10 (duplicate-guarded supplier invoices, hold/release blocking post & payment, prepayments & apply, supplier notes, employee advances 141 blocking overdue & self-approval, inbound invoice compliance AP-10 with VN >=5M same-day cash threshold & active MST check), CAS-01..06/11 (masked cash/bank accounts, 3-step create->approve->release SOD-04, transfers, dedup bank statement import, reconciliation SOD-06, step-up SHA-256 bank payment batch export exported_unpaid, bank loans & 360/365 interest accrual), and 18 lazy-loaded web pages (/payables/invoices/:invoiceId/matching UX-03 route now wired under §9.4, contract review pending)",
+        "artifact": "docs/implementation/S1-WP03B-AR-AP-CAS.md",
+        "permission_registry_key_count": 274,
+        "migrations_applied": false,
+        "runtime_tests_run": false,
+        "remaining": "SQL/RLS/trigger/posting/bank-file/UI verification at WP-10"
+      },
+      "tax_and_assets": {
+        "status": "implemented_tests_pending",
+        "scope": "TAX-02..06/09..12 (VAT facts/register, VN e-invoice series/lifecycle Q18 provider-owned numbering & step-up signing, ND254/2026 error-correction method lock & SOD-11, tax returns exported != filed, withholding/reverse-charge/import, CIT working papers & non-deductible reason codes, FCT gross/net Q15, sequential masked PIT certificates ALG-31), AST-01..04/06/09 (fixed asset register, independent capitalization, depreciation policies ALG-30, idempotent period depreciation, disposal NBV & gain/loss, prepaid/CCDC 242 exact-remainder allocation F6), and 15 lazy-loaded web pages",
+        "artifact": "docs/implementation/S1-WP03C-TAX-AST.md",
+        "permission_registry_key_count": 346,
+        "migrations_applied": false,
+        "runtime_tests_run": false,
+        "remaining": "SQL/RLS/trigger/e-invoice-provider/statutory-binding/UI verification at WP-10"
+      }
+    },
+    "WP-04": {
+      "status": "implemented_tests_pending",
+"scope": "INV-01..06/13 (masked stock values, monthly partitioned immutable stock_movement with cross-partition source dedup, in-transit transfers ship != receive Q7, adjustments SOD-07/04, freeze/variance physical counts, moving-avg/FIFO/recost-forward costing), PUR-01/03..06 (requisition/PO SoD, tolerance goods receipts, 2/3-way match/hold without GL posting, purchase returns), SAL-01..07 (price list, SO approval, credit hold, delivery, invoice requests, returns); UX-01/02/03 routes now wired under §9.4, contract review pending",
+      "artifact": "docs/implementation/S1-WP04-INV-PUR-SAL.md",
+      "permission_registry_key_count": 441,
+      "migrations_applied": false,
+      "runtime_tests_run": false,
+"remaining": "Review UX-01/02/03 against §7 mandatory flows; then WP-10 runtime verification. Human formative/summative evidence remains pending_before_production"
+    },
+    "WP-06_08_S1": {
+      "status": "implemented_tests_pending",
+      "scope": "GRC-09 (SHA-256 consent proofs, DSR preserving statutory finance records & independent approval, 72h breach timeline, DPA), INT-01 (source SHA-256 dry-run blocking error commit) & INT-04 UI, OPS-01..06/08 (observability alerts, two-person PITR backup/restore, tenant quota policy, background jobs UI, HA/DR failover drill with fencing token & SoD, security scan/SBOM time-bound exceptions), UXD-01..05/08..12 (DocumentFrame, ResponsiveTaskBar, PII-free bounded UI telemetry, permission-filtered Workspace & Onboarding pages + persisted user preferences), and 12 lazy-loaded web pages",
+      "artifact": "docs/implementation/S1-WP06-08-OPS-GRC-INT-UXD.md",
+      "permission_registry_key_count": 485,
+      "migrations_applied": false,
+      "runtime_tests_run": false,
+"remaining": "UX-01..05 route wiring completed under §9.4; contract review pending, then WP-10 runtime verification. Human formative/summative evidence remains pending_before_production"
+    },
+    "WP-08": {
+      "status": "implemented_static_checked",
+      "scope": "S1 cell IaC (deploy/iac/cell-s1.tf), CloudNativePG PG18 sync multi-AZ + PgBouncer + Barman PITR + HCM DR manifests (deploy/k8s/cnpg-postgres18-ha.yaml), API/Worker/PDB/NetworkPolicy (deploy/k8s/erp-workloads.yaml), ADR-001..016 index (docs/adr/README.md), 4 operational runbooks (HA/DR failover, single-tenant PITR restore, tenant move & 10y archive, observability & 200M VND cost model), and Vite vendor chunk splitting eliminating >500kB warning",
+      "artifact": "docs/implementation/S1-WP09-COMPLETENESS-AUDIT.md",
+      "is_benchmark_or_production_evidence": false
+    },
+    "WP-09": {
+"status": "remediation_required",
+"purchase_lines_remediation": {
+  "date": "2026-12-10",
+  "status": "implemented_tests_pending",
+  "ids": ["PUR-03", "PUR-04", "PUR-05", "MDM-03", "INV-02", "FIN-04", "AP-01"],
+  "artifact": "docs/implementation/S1-WP09-PURCHASE-LINES.md",
+  "scope": "PO 1..100 stable source lines in explicit base UOM, per-line delivery/precision/currency snapshots and amendment/reapproval UI/API; receipt options/preview/post advance the selected source line only; PO completes after all lines. Matching follows the receipt line, validates actual scoped AP invoice supplier/currency/net amount, preserves currency cents and original retry intent. Legacy records are not backfilled from current masters.",
+  "migration": "V0034__purchase_order_lines.sql",
+  "migration_applied": false,
+  "runtime_tests_run": false,
+  "fixtures_loaded": false,
+  "permission_delta": "No grants added. PUR-05 match now also requires ap.invoice.view for the authoritative AP source; existing PUR permissions, SOD-09 and warehouse ABAC retained.",
+  "static_checks": {
+    "backend_release_build": "exit 0; 6 projects; 0 warnings/errors",
+    "deferred_suite_compile": "exit 0; 0 warnings/errors; assertions not executed",
+    "format_verify": "solution and deferred suite both exit 0",
+    "web_typecheck_lint_build": "all exit 0; entry gzip 84.23 kB, PO editor 2.76 kB, receipt 2.85 kB, matching 2.62 kB; no chunk warning",
+    "migration_static": "exit 0; 34 migrations/162 tables/0 errors; Squawk skipped",
+    "fixture_static": "exit 0; 3 files/55 INSERT statements/55 of 162 tables targeted/107 not targeted/0 errors; SQL/FK/triggers/RLS not executed",
+    "permission_seed": "exit 0; 485 registered keys; no wildcard/role grants",
+    "traceability": "exit 0; 123 of 123 S1 IDs; 604 files scanned; not capability acceptance"
+  },
+  "remaining": "Receipt still posts one source line per document; atomic multi-line receipt is not implemented. Complete AP invoice multi-line allocation and downstream match/hold to AP posting/payment, source approval invalidation/version binding, service acceptance and other mandatory UX-01/03/04/05 contracts, then whole-S1 SEQ-03 review before WP-10. Human/legal/provider/SQL/runtime/browser/production evidence remains pending."
+},
+"receipt_uom_remediation": {
+  "date": "2026-12-10",
+  "status": "implemented_tests_pending",
+  "ids": ["PUR-04", "MDM-03", "INV-02", "FIN-04"],
+  "artifact": "docs/implementation/S1-WP09-RECEIPT-UOM.md",
+  "scope": "UX-02 receivable PO search, actual UOM, read-only server partial/tolerance preview, exact BigInteger quantity conversion, immutable received/base UOM snapshot and PO/UOM policy concurrency checks; UI freezes original posting intent on unknown outcome and protects dirty navigation.",
+  "migration": "V0033__receipt_uom_snapshot.sql",
+  "migration_applied": false,
+  "runtime_tests_run": false,
+  "fixtures_loaded": false,
+  "static_checks": {
+    "backend_release_build": "exit 0; 6 projects; 0 warnings/errors",
+    "deferred_suite_compile": "exit 0; 0 warnings/errors; assertions not executed",
+    "web_build": "exit 0; 2596 modules; entry gzip 83.28 kB; receipt page gzip 2.59 kB; no chunk warning",
+    "migration_static": "exit 0; 33 migrations/161 tables/0 errors; Squawk skipped",
+    "fixture_static": "exit 0; 3 files/54 INSERT statements/54 of 161 tables targeted/107 not targeted/0 errors; SQL/FK/triggers/RLS not executed",
+    "traceability": "exit 0; 123 of 123 S1 IDs; 601 files scanned; not capability acceptance",
+    "format_verify": "solution and deferred suite both exit 0; inherited whitespace only fixed in SalesOrderService.cs, SalesStore.Lines.cs and SalesPolicyChecks.cs",
+    "web_typecheck_lint": "both exit 0; all workspaces typechecked; ESLint pass"
+  },
+  "remaining": "Historical UOM slice snapshot: later purchase_lines_remediation adds PO source lines and selecting one line per receipt. Atomic receipt of multiple source lines remains missing. Continue mandatory UX-01/03/04/05 and whole-S1 SEQ-03 review before WP-10. Legacy receipts retain null historical UOM snapshots, never inferred backfill. Browser forced-exit reconciliation, actual human usability, SQL/runtime and release evidence remain pending."
+},
+"scope": "123/123 S1 IDs traced in prior H1-08 run; current WP-09 audit: 120 routes wired, 0 G0-ux blocked, 0 TODO/FIXME/NotImplementedException stubs across 539 src files, 30 migrations/157 tables/485 explicit permissions recorded previously, and WP-10 suites prepared. Route/stub/artifact audit is not proof of §7 UX contract or capability acceptance",
+      "artifact": "docs/implementation/S1-WP09-COMPLETENESS-AUDIT.md",
+      "audit_script": "node tools/harness/audit-s1-completeness.mjs"
+    }
+  },
+  "ui_direction": {
+    "authority": "Direct user instruction 2026-12-07",
+    "record": "plans/ERP-EXPERIENCE.md section 2",
+    "implementation_record": "docs/ui/S1-SHELL.md",
+    "visual_usability_evidence": "pending_required_gate"
+  },
+  "last_static_progress": {
+"date": "2026-12-09",
+    "artifact": "docs/implementation/S1-WP09-COMPLETENESS-AUDIT.md",
+    "traceability_references": 123,
+    "traceability_target_ids": 123,
+    "traceability_is_capability_acceptance": false,
+    "product_runtime_tests_executed": false,
+"wp09_route_audit": "120 wired, 0 blocked, 539 src files, 0 problems; UX contract review pending",
+    "web_entry_gzip_kb": 79.47,
+    "web_build_warning": null
+  }
+}

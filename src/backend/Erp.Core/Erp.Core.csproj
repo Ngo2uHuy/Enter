@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain + Application (vertical slices) + platform abstractions. Không tham chiếu ASP.NET/EF/Npgsql (ERP0005). -->
+  <PropertyGroup>
+    <RootNamespace>Erp.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Erp.BuildingBlocks\Erp.BuildingBlocks.csproj" />
+  </ItemGroup>
+</Project>

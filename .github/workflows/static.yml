@@ -1,0 +1,145 @@
+# H1-09 / SEQ-01(iii): CI chỉ chạy kiểm tra tĩnh. Không có bước chạy test runtime; tools/harness/check-workflows.mjs ép điều này.
+name: static
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Workflow guard (không có bước test runtime)
+        run: node tools/harness/check-workflows.mjs
+      - name: Traceability (H1-08)
+        run: node tools/harness/traceability.mjs --release S1
+      - name: Migration static check (H1-06)
+        run: node tools/harness/check-migrations.mjs
+      - name: Permission registry source/SQL conformance
+        run: node tools/harness/check-permission-seed.mjs
+      - name: Squawk (H1-06, nếu có migration)
+        run: |
+          if find src/backend -path '*Migrations/*.sql' 2>/dev/null | grep -q .; then
+            npx --yes squawk-cli --config .squawk.toml $(find src/backend -path '*Migrations/*.sql')
+          fi
+      - name: PR body (H1-07)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node tools/harness/check-pr-body.mjs
+
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore + build (không chạy test)
+        run: |
+          SLN=$(find src/backend -maxdepth 2 \( -name '*.sln' -o -name '*.slnx' \) | head -1)
+          if [ -z "$SLN" ]; then echo "Chưa có solution trong src/backend, bỏ qua"; exit 0; fi
+          dotnet restore "$SLN"
+          dotnet build "$SLN" -c Release --no-restore -warnaserror
+      - name: Analyzer static compilation (H1-03/04/05)
+        run: node tools/harness/check-analyzers.mjs
+      - name: Compile deferred configuration checks (SEQ-01, no execution)
+        run: dotnet build tests/Erp.Configuration.Checks/Erp.Configuration.Checks.csproj -c Release -warnaserror
+      - name: dotnet format (verify)
+        run: |
+          SLN=$(find src/backend -maxdepth 2 \( -name '*.sln' -o -name '*.slnx' \) | head -1)
+          [ -z "$SLN" ] || dotnet format "$SLN" --verify-no-changes --no-restore
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Kiểm tra src/web tồn tại
+        id: has
+        working-directory: .
+        run: |
+          [ -f src/web/package.json ] && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "ok=false" >> "$GITHUB_OUTPUT"
+      - if: steps.has.outputs.ok == 'true'
+        run: npm ci
+      - if: steps.has.outputs.ok == 'true'
+        run: npm run typecheck --if-present
+      - if: steps.has.outputs.ok == 'true'
+        run: npm run lint --if-present
+      - if: steps.has.outputs.ok == 'true'
+        run: npm run build --if-present
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  sca-sbom-license:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: dotnet vulnerable packages
+        run: |
+          SLN=$(find src/backend -maxdepth 2 \( -name '*.sln' -o -name '*.slnx' \) | head -1)
+          [ -z "$SLN" ] && exit 0
+          dotnet restore "$SLN"
+          dotnet list "$SLN" package --vulnerable --include-transitive | tee vuln.txt
+          if grep -q "has the following vulnerable packages" vuln.txt; then echo "Có package dễ bị tấn công"; exit 1; fi
+      - name: npm audit (production)
+        run: |
+          [ -f src/web/package.json ] || exit 0
+          cd src/web && npm ci --ignore-scripts && npm audit --omit=dev --audit-level=high
+      - name: SBOM CycloneDX
+        run: |
+          mkdir -p sbom
+          SLN=$(find src/backend -maxdepth 2 \( -name '*.sln' -o -name '*.slnx' \) | head -1)
+          if [ -n "$SLN" ]; then
+            dotnet tool install --global CycloneDX
+            dotnet-CycloneDX "$SLN" -o sbom -f bom-dotnet.json -F Json
+          fi
+          if [ -f src/web/package.json ]; then
+            (cd src/web && npx --yes @cyclonedx/cyclonedx-npm --omit dev --output-file ../../sbom/bom-web.json)
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom
+          if-no-files-found: ignore
+      - name: License check
+        run: |
+          SLN=$(find src/backend -maxdepth 2 \( -name '*.sln' -o -name '*.slnx' \) | head -1)
+          if [ -n "$SLN" ]; then
+            dotnet tool install --global nuget-license
+            nuget-license -i "$SLN" -a tools/harness/allowed-licenses.json -t
+          fi
+          if [ -f src/web/package.json ]; then
+            (cd src/web && npx --yes license-checker-rseidelsohn --production --onlyAllow "$(node -e "console.log(require('../../tools/harness/allowed-licenses.json').join(';'))")")
+          fi

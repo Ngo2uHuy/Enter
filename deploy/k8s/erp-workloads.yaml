@@ -1,0 +1,133 @@
+# WP-08 / OPS-01/02/04/05/06/08: API, Worker, Keycloak HA, PDB và NetworkPolicy cho S1 cell.
+# Template chưa chứa credentials thật và chưa deploy (AGENTS #9).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: erp-api
+  namespace: erp-app
+  labels:
+    app: erp-api
+    erp.cell: cell-vn-01
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: erp-api
+  template:
+    metadata:
+      labels:
+        app: erp-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: registry.example.internal/erp-api@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: erp-api-runtime-secret-ref
+          resources:
+            requests:
+              cpu: "4"
+              memory: "8Gi"
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8080
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8080
+            periodSeconds: 10
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: erp-worker
+  namespace: erp-app
+  labels:
+    app: erp-worker
+    erp.cell: cell-vn-01
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: erp-worker
+  template:
+    metadata:
+      labels:
+        app: erp-worker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: registry.example.internal/erp-worker@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          envFrom:
+            - secretRef:
+                name: erp-worker-runtime-secret-ref
+          resources:
+            requests:
+              cpu: "4"
+              memory: "8Gi"
+            limits:
+              cpu: "4"
+              memory: "8Gi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: erp-api-pdb
+  namespace: erp-app
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: erp-api
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: erp-data-private-only
+  namespace: erp-data
+spec:
+  podSelector:
+    matchLabels:
+      cnpg.io/cluster: erp-cell-01-pg18
+  policyTypes: ["Ingress", "Egress"]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: erp-app
+      ports:
+        - protocol: TCP
+          port: 5432
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: erp-data
+      ports:
+        - protocol: TCP
+          port: 5432
