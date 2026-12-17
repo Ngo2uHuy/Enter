@@ -9,6 +9,10 @@ namespace Erp.Infrastructure.Modules.Purchasing;
 
 public sealed partial class PurchasingStore
 {
+    public Task<bool> IsActiveReceiptWarehouseAsync(Guid warehouseId, CancellationToken ct)
+        => db.QuerySingleOrDefaultAsync("SELECT EXISTS (SELECT 1 FROM platform.warehouse WHERE tenant_id = @tenant AND company_id = @company AND id = @warehouse AND state = 'active')",
+            r => r.GetBoolean(0), ct, C(new SqlParam("warehouse", warehouseId)));
+
     private const string DocSelect = "SELECT id, receipt_no, po_id, warehouse_id, receipt_date, currency_code, total_amount, ledger_id, functional_currency, functional_scale, functional_amount, policy_version, status, created_by, posted_by, row_version, journal_id FROM purchasing.goods_receipt_document WHERE tenant_id = @tenant AND company_id = @company ";
 
     public async Task<IReadOnlyList<ReceiptDocumentDto>> ListReceiptDocumentsAsync(int limit, IReadOnlySet<Guid>? warehouseIds, CancellationToken ct)
@@ -53,5 +57,6 @@ public sealed partial class PurchasingStore
     private static ReceiptDocumentDto ReadDocument(DbDataReader r)
         => new(r.GetGuid(0), r.GetString(1), r.GetGuid(2), r.GetGuid(3), r.GetFieldValue<DateOnly>(4), r.GetString(5),
             DecimalText.Format(r.GetDecimal(6)), r.GetGuid(7), r.GetString(8), r.GetInt32(9), DecimalText.Format(r.GetDecimal(10)),
-            r.GetString(11), r.GetString(12), r.GetGuid(13), r.GetNullableGuid(14), r.GetInt64(15), []) { JournalId = r.GetNullableGuid(16) };
+            r.GetString(11), r.GetString(12), r.GetGuid(13), r.GetNullableGuid(14), r.GetInt64(15), [])
+        { JournalId = r.GetNullableGuid(16) };
 }

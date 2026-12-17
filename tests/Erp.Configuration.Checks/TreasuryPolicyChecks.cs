@@ -31,9 +31,9 @@ internal static class TreasuryPolicyChecks
         var recon = new TreasuryReconService(tx, st, perm, acc, ids, aud, idem);
         var batch = new TreasuryBatchAndLoanService(tx, st, perm, new StubStepUp(), acc, ids, aud, idem);
 
-        st.ApHeld = true;
+        st.ApInvoices[Id(70)] = new(Id(50), Id(6), "VND", "posted", Id(80), true, 1_000_000m, true);
         await RejectAsync(() => pay.CreatePaymentAsync(Id(50), Id(60), "payment", new(2026, 12, 8), Id(6), Id(70), "VND", "1000000", "Supplier A", "Pay inv", default), "ap.invoice.held");
-        st.ApHeld = false;
+        st.ApInvoices.Clear();
         var p = await pay.CreatePaymentAsync(Id(50), Id(60), "payment", new(2026, 12, 8), Id(6), null, "VND", "1000000", "Supplier A", "Pay", default);
         await RejectAsync(() => pay.ApprovePaymentAsync(p.Id, 1, default), "iam.sod.same_actor");
         acc.Set(ExecutionScope.ForCompany(new(Id(1)), new(Id(2)), new(Id(4)), "cas-check"));
@@ -46,5 +46,6 @@ internal static class TreasuryPolicyChecks
         var rel = await pay.ReleasePaymentAsync(p.Id, app.Version, default);
         var stmt = await recon.ImportStatementLineAsync(Id(60), new(2026, 12, 8), "FT123", "Pay", "-1000000", "VND", default);
         await RejectAsync(() => recon.MatchStatementLineAsync(stmt.Id, 1, rel.Id, default), "iam.sod.same_actor");
+        await TreasuryApPaymentChecks.RunAsync().ConfigureAwait(false);
     }
 }

@@ -26,20 +26,23 @@ public sealed partial class PurchasingStore
         if (n != 1) throw new ErpException(PlatformErrors.VersionMismatch());
     }
 
-    private const string GrSel = "SELECT id, receipt_no, po_id, warehouse_id, item_id, quantity, returned_qty, unit_cost, receipt_date, status, created_by, posted_by, row_version, uom_id, base_uom_id, received_quantity, conversion_factor, quantity_scale, base_quantity_scale, uom_policy_version, po_line_id, receipt_document_id, document_line_no, functional_amount, inventory_account_id, grni_account_id, account_policy_version FROM purchasing.goods_receipt WHERE tenant_id = @tenant AND company_id = @company ";
-    public async Task<IReadOnlyList<GoodsReceiptDto>> ListReceiptsAsync(int limit, CancellationToken ct, IReadOnlySet<Guid>? warehouseIds = null)
-        => await db.QueryAsync(GrSel + "AND (@warehouses::uuid[] IS NULL OR warehouse_id = ANY(@warehouses)) ORDER BY created_at DESC, id LIMIT @lim", ReadGr, ct,
-            C(new SqlParam("lim", limit), new SqlParam("warehouses", warehouseIds?.ToArray(), NpgsqlDbType.Array | NpgsqlDbType.Uuid))).ConfigureAwait(false);
+    private const string GrSel = "SELECT id, receipt_no, po_id, warehouse_id, item_id, quantity, returned_qty, unit_cost, receipt_date, status, created_by, posted_by, row_version, uom_id, base_uom_id, received_quantity, conversion_factor, quantity_scale, base_quantity_scale, uom_policy_version, po_line_id, receipt_document_id, document_line_no, functional_amount, inventory_account_id, grni_account_id, account_policy_version, item_code, item_name, uom_code, base_uom_code FROM purchasing.goods_receipt WHERE tenant_id = @tenant AND company_id = @company ";
+    public async Task<IReadOnlyList<GoodsReceiptDto>> ListReceiptsAsync(int limit, CancellationToken ct, IReadOnlySet<Guid>? warehouseIds = null, bool standalone = false)
+        => await db.QueryAsync(GrSel + "AND (@warehouses::uuid[] IS NULL OR warehouse_id = ANY(@warehouses)) AND (NOT @standalone OR receipt_document_id IS NULL) ORDER BY created_at DESC, id LIMIT @lim", ReadGr, ct,
+            C(new SqlParam("lim", limit), new SqlParam("warehouses", warehouseIds?.ToArray(), NpgsqlDbType.Array | NpgsqlDbType.Uuid), new SqlParam("standalone", standalone))).ConfigureAwait(false);
     public Task<GoodsReceiptDto?> GetReceiptAsync(Guid id, CancellationToken ct)
         => db.QuerySingleOrDefaultAsync(GrSel + "AND id = @id", ReadGr, ct, C(new SqlParam("id", id)));
+    public Task<GoodsReceiptDto?> LockReceiptAsync(Guid id, CancellationToken ct)
+        => db.QuerySingleOrDefaultAsync(GrSel + "AND id = @id FOR UPDATE", ReadGr, ct, C(new SqlParam("id", id)));
     public Task InsertReceiptAsync(GoodsReceiptDto r, decimal qty, decimal uc, CancellationToken ct)
         => db.ExecuteAsync("""
             INSERT INTO purchasing.goods_receipt (tenant_id, company_id, id, receipt_no, po_id, warehouse_id, item_id,
                 quantity, unit_cost, receipt_date, status, created_by, posted_by, uom_id, base_uom_id, received_quantity,
                 conversion_factor, quantity_scale, base_quantity_scale, uom_policy_version, po_line_id,
-                receipt_document_id, document_line_no, functional_amount, inventory_account_id, grni_account_id, account_policy_version)
+                receipt_document_id, document_line_no, functional_amount, inventory_account_id, grni_account_id, account_policy_version,
+                item_code, item_name, uom_code, base_uom_code)
             VALUES (@tenant, @company, @id, @no, @po, @wh, @it, @q, @uc, @dt, @s, @cb, @pb, @uom, @base, @actual, @factor, @qs, @bs, @policy, @line,
-                @document, @document_line, @functional, @inventory_account, @grni_account, @account_policy)
+                @document, @document_line, @functional, @inventory_account, @grni_account, @account_policy, @item_code, @item_name, @uom_code, @base_code)
             """, ct, C(new SqlParam("id", r.Id), new SqlParam("no", r.ReceiptNo), new SqlParam("po", r.PoId),
                 new SqlParam("wh", r.WarehouseId), new SqlParam("it", r.ItemId), new SqlParam("q", qty), new SqlParam("uc", uc),
                 new SqlParam("dt", r.ReceiptDate, NpgsqlDbType.Date), new SqlParam("s", r.Status), new SqlParam("cb", r.CreatedBy),
@@ -51,7 +54,8 @@ public sealed partial class PurchasingStore
                 new SqlParam("document", r.ReceiptDocumentId, NpgsqlDbType.Uuid), new SqlParam("document_line", r.DocumentLineNo, NpgsqlDbType.Integer),
                 new SqlParam("functional", r.FunctionalAmount is null ? null : PurReceiptDecimal(r.FunctionalAmount), NpgsqlDbType.Numeric),
                 new SqlParam("inventory_account", r.InventoryAccountId, NpgsqlDbType.Uuid), new SqlParam("grni_account", r.GrniAccountId, NpgsqlDbType.Uuid),
-                new SqlParam("account_policy", r.AccountPolicyVersion, NpgsqlDbType.Text)));
+                new SqlParam("account_policy", r.AccountPolicyVersion, NpgsqlDbType.Text), new SqlParam("item_code", r.ItemCode, NpgsqlDbType.Text),
+                new SqlParam("item_name", r.ItemName, NpgsqlDbType.Text), new SqlParam("uom_code", r.UomCode, NpgsqlDbType.Text), new SqlParam("base_code", r.BaseUomCode, NpgsqlDbType.Text)));
     public async Task UpdateReceiptAsync(GoodsReceiptDto r, decimal returnedQty, CancellationToken ct)
     {
         var n = await db.ExecuteAsync("UPDATE purchasing.goods_receipt SET returned_qty = @rq, status = @s, row_version = row_version + 1 WHERE tenant_id = @tenant AND company_id = @company AND id = @id AND row_version = @ver",
@@ -69,9 +73,17 @@ public sealed partial class PurchasingStore
         QuantityScale = r.IsDBNull(17) ? null : r.GetInt32(17),
         BaseQuantityScale = r.IsDBNull(18) ? null : r.GetInt32(18),
         UomPolicyVersion = r.IsDBNull(19) ? null : r.GetString(19),
-        PoLineId = r.GetNullableGuid(20), ReceiptDocumentId = r.GetNullableGuid(21),
-        DocumentLineNo = r.IsDBNull(22) ? null : r.GetInt32(22), FunctionalAmount = r.IsDBNull(23) ? null : DecimalText.Format(r.GetDecimal(23)),
-        InventoryAccountId = r.GetNullableGuid(24), GrniAccountId = r.GetNullableGuid(25), AccountPolicyVersion = r.IsDBNull(26) ? null : r.GetString(26)
+        PoLineId = r.GetNullableGuid(20),
+        ReceiptDocumentId = r.GetNullableGuid(21),
+        DocumentLineNo = r.IsDBNull(22) ? null : r.GetInt32(22),
+        FunctionalAmount = r.IsDBNull(23) ? null : DecimalText.Format(r.GetDecimal(23)),
+        InventoryAccountId = r.GetNullableGuid(24),
+        GrniAccountId = r.GetNullableGuid(25),
+        AccountPolicyVersion = r.IsDBNull(26) ? null : r.GetString(26),
+        ItemCode = r.IsDBNull(27) ? null : r.GetString(27),
+        ItemName = r.IsDBNull(28) ? null : r.GetString(28),
+        UomCode = r.IsDBNull(29) ? null : r.GetString(29),
+        BaseUomCode = r.IsDBNull(30) ? null : r.GetString(30)
     };
     private static decimal PurReceiptDecimal(string value) => DecimalText.TryParse(value, 8, 20, out var parsed)
         ? parsed : throw new Erp.BuildingBlocks.Errors.ErpException(Erp.BuildingBlocks.Errors.PlatformErrors.InvalidField("quantity", "pur.input.invalid", "Invalid receipt snapshot."));

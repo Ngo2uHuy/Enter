@@ -4,7 +4,16 @@ namespace Erp.Core.Modules.Payables.Contracts;
 
 public sealed record SupplierInvoiceDto(Guid Id, Guid LedgerId, Guid PartyId, string SupplierInvoiceNo, DateOnly InvoiceDate,
     DateOnly DueDate, string CurrencyCode, string ExchangeRate, string SubtotalAmount, string TaxAmount, string TotalAmount,
-    string OpenAmount, string MatchStatus, bool IsHeld, string? HoldReason, string State, Guid? JournalId, Guid CreatedBy, Guid? ApprovedBy, long Version);
+    string OpenAmount, string MatchStatus, bool IsHeld, string? HoldReason, string State, Guid? JournalId, Guid CreatedBy, Guid? ApprovedBy, long Version)
+{
+    public IReadOnlyList<SupplierInvoiceLineDto> Lines { get; init; } = [];
+    public bool MatchReady { get; init; }
+}
+
+public sealed record SupplierInvoiceLineInput(string Description, string Quantity, string NetAmount, string TaxAmount,
+    Guid? PoId = null, Guid? PoLineId = null, Guid? ReceiptId = null);
+public sealed record SupplierInvoiceLineDto(Guid Id, int LineNo, string Description, string Quantity, string NetAmount,
+    string TaxAmount, Guid? PoId, Guid? PoLineId, Guid? ReceiptId);
 
 public sealed record SupplierPrepaymentDto(Guid Id, Guid LedgerId, Guid PartyId, DateOnly PrepaymentDate, string CurrencyCode,
     string Amount, string RemainingAmount, string State, Guid? JournalId, Guid CreatedBy, Guid? ApprovedBy, long Version);

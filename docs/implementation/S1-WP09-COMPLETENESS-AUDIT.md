@@ -49,7 +49,7 @@ Các dòng build/check sau là snapshot ngày 08/12/2026, trước thay đổi U
 | ID | Khoảng trống cần xử lý trong WP-09 |
 |---|---|
 | UX-01 / SAL-02 | `NewSalesOrderPage.tsx`: form một item, thiếu nhiều line/UOM/delivery date/dimensions, tổng cộng và Save/Submit riêng; chưa hiện credit/stock/price warning và giữ draft khi đổi company. |
-| UX-02 / PUR-04 | Đã có [actual UOM/preview](S1-WP09-RECEIPT-UOM.md), [PO nhiều dòng và chọn dòng nguồn](S1-WP09-PURCHASE-LINES.md). Receipt vẫn một dòng nguồn mỗi chứng từ; còn thiếu chọn/post nhiều dòng nguyên tử, service acceptance và nghiệm thu runtime. |
+| UX-02 / PUR-04 | Đã có [actual UOM/preview](S1-WP09-RECEIPT-UOM.md), [PO source lines](S1-WP09-PURCHASE-LINES.md), [receipt nhiều dòng nguyên tử/replay/warehouse ABAC](S1-WP09-ATOMIC-RECEIPTS.md). Còn service acceptance và nghiệm thu SQL/runtime/browser; chưa coi UX-02/PUR-04 được accepted. |
 | UX-03 / PUR-05 | Đã chọn PO line/receipt, kiểm nguồn AP theo scope/supplier/currency/net amount tại server và giữ retry intent. Còn phân bổ AP invoice nhiều dòng, downstream match/hold→post/payment và variance reason/evidence đầy đủ cho reviewer; chưa nghiệm thu runtime. |
 | UX-04 / WFL-01 | `ApprovalInboxPage.tsx`: thiếu deadline, beneficiary/impact, snapshot chi tiết và luồng step-up khi policy yêu cầu. |
 | UX-05 / FIN-07 | `TrialBalancePage.tsx`: thiếu period/as-of filter, scoped async export; drill-down chỉ tới danh sách journals thay vì account → journal → source/attachments theo cutoff/ACL. |

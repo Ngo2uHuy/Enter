@@ -12,6 +12,20 @@ namespace Erp.Core.Modules.Purchasing.Application;
 
 public sealed partial class GoodsReceiptService
 {
+    public Task<ReceiptDocumentOptions> DocumentOptionsAsync(Guid poId, CancellationToken ct0) => tx.ReadAsync(async ct =>
+    {
+        PurUtil.RequireCompany(scopes);
+        await perms.RequireAsync(PurchasingPermissions.ReceiptPost, ct).ConfigureAwait(false);
+        await perms.RequireAsync(PurchasingPermissions.OrderView, ct).ConfigureAwait(false);
+        var po = await store.GetOrderAsync(poId, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("purchase order"));
+        RequireReceivable(po);
+        var lineIds = po.Lines.Count == 0 ? new Guid?[] { null } : po.Lines.Select(l => (Guid?)l.Id).ToArray();
+        var available = await store.GetReceiptOptionsBatchAsync(poId, lineIds, false, ct, true).ConfigureAwait(false);
+        var current = available.FirstOrDefault()?.Order ?? po;
+        RequireReceivable(current);
+        return new ReceiptDocumentOptions(current, available.Select(o => new ReceiptDocumentSourceOptions(o.Line?.Id, o.ItemCode, o.ItemName, o.MinorUnit, o.Uoms)).ToArray());
+    }, ct0);
+
     public Task<IReadOnlyList<ReceiptDocumentDto>> ListDocumentsAsync(int limit, CancellationToken ct0)
         => tx.ReadAsync(async ct =>
         {
@@ -39,6 +53,7 @@ public sealed partial class GoodsReceiptService
             await perms.RequireAsync(PurchasingPermissions.ReceiptPost, ct).ConfigureAwait(false);
             await perms.RequireAsync(PurchasingPermissions.OrderView, ct).ConfigureAwait(false);
             await abac.RequireWarehouseAccessAsync(warehouseId, ct).ConfigureAwait(false);
+            await RequireActiveReceiptWarehouseAsync(warehouseId, ct).ConfigureAwait(false);
             var options = await DocumentOptionsAsync(poId, inputs, false, ct).ConfigureAwait(false);
             var previews = PreviewDocumentLines(options, inputs, date, poVersion);
             return new ReceiptDocumentPreview(poId, poVersion, warehouseId, date, options[0].Order.CurrencyCode,
@@ -63,6 +78,7 @@ public sealed partial class GoodsReceiptService
                 await abac.RequireWarehouseAccessAsync(previous.WarehouseId, ct).ConfigureAwait(false);
                 return previous;
             }
+            await RequireActiveReceiptWarehouseAsync(warehouseId, ct).ConfigureAwait(false);
             var options = await DocumentOptionsAsync(poId, inputs, false, ct).ConfigureAwait(false);
             var po = options[0].Order;
             var previews = PreviewDocumentLines(options, inputs, date, poVersion);
@@ -86,12 +102,24 @@ public sealed partial class GoodsReceiptService
             var rows = options.Select((o, i) => new GoodsReceiptDto(ids.NewId(), i == 0 ? number : $"{number}/{i + 1}", poId, warehouseId,
                 o.Line?.ItemId ?? po.ItemId, previews[i].BaseQuantity, "0", o.Line?.UnitPrice ?? po.UnitPrice, date, "posted", actor, actor, 1)
             {
-                UomId = previews[i].Uom.UomId, BaseUomId = previews[i].Uom.BaseUomId, ReceivedQuantity = previews[i].ReceivedQuantity,
-                ConversionFactor = previews[i].Uom.ConversionFactor, QuantityScale = previews[i].Uom.QuantityScale,
-                BaseQuantityScale = previews[i].Uom.BaseQuantityScale, UomPolicyVersion = previews[i].Uom.PolicyVersion,
-                PoLineId = previews[i].PoLineId, ReceiptDocumentId = documentId, DocumentLineNo = i + 1,
-                FunctionalAmount = DecimalText.Format(plans[i].FunctionalAmount), InventoryAccountId = plans[i].InventoryAccountId,
-                GrniAccountId = plans[i].GrniAccountId, AccountPolicyVersion = plans[i].PolicyVersion
+                UomId = previews[i].Uom.UomId,
+                BaseUomId = previews[i].Uom.BaseUomId,
+                ReceivedQuantity = previews[i].ReceivedQuantity,
+                ConversionFactor = previews[i].Uom.ConversionFactor,
+                QuantityScale = previews[i].Uom.QuantityScale,
+                BaseQuantityScale = previews[i].Uom.BaseQuantityScale,
+                UomPolicyVersion = previews[i].Uom.PolicyVersion,
+                PoLineId = previews[i].PoLineId,
+                ReceiptDocumentId = documentId,
+                DocumentLineNo = i + 1,
+                FunctionalAmount = DecimalText.Format(plans[i].FunctionalAmount),
+                InventoryAccountId = plans[i].InventoryAccountId,
+                GrniAccountId = plans[i].GrniAccountId,
+                AccountPolicyVersion = plans[i].PolicyVersion,
+                ItemCode = o.Line?.ItemCode ?? o.ItemCode,
+                ItemName = o.Line?.ItemName ?? o.ItemName,
+                UomCode = previews[i].Uom.UomCode,
+                BaseUomCode = previews[i].Uom.BaseUomCode
             }).ToArray();
             var document = new ReceiptDocumentDto(documentId, number, poId, warehouseId, date, po.CurrencyCode,
                 SumStored(plans.Select(p => DecimalText.Format(p.TransactionAmount))), plans[0].LedgerId, plans[0].FunctionalCurrency,
@@ -121,12 +149,22 @@ public sealed partial class GoodsReceiptService
                 var movement = await inventory.ReceiveAsync(new(row.Id, warehouseId, row.ItemId, date, PurUtil.Dec(row.Quantity),
                     plan.FunctionalUnitCost, plan.FunctionalAmount, plan.FunctionalCurrency, plan.FunctionalScale), ct).ConfigureAwait(false);
                 await outbox.AppendAsync(new IntegrationEvent("purchasing.goods_receipt.posted", 1, scopes.Current.RequiredCompany.Value,
-                    "purchasing.goods_receipt", row.Id, 1, JsonSerializer.SerializeToElement(new { receiptId = row.Id, receiptDocumentId = documentId,
-                        purchaseOrderId = poId, purchaseOrderLineId = row.PoLineId, stockMovementId = movement.Id })), ct).ConfigureAwait(false);
+                    "purchasing.goods_receipt", row.Id, 1, JsonSerializer.SerializeToElement(new
+                    {
+                        receiptId = row.Id,
+                        receiptDocumentId = documentId,
+                        purchaseOrderId = poId,
+                        purchaseOrderLineId = row.PoLineId,
+                        stockMovementId = movement.Id
+                    })), ct).ConfigureAwait(false);
             }
             await outbox.AppendAsync(new IntegrationEvent("purchasing.goods_receipt_document.posted", 1, scopes.Current.RequiredCompany.Value,
-                "purchasing.goods_receipt_document", documentId, 1, JsonSerializer.SerializeToElement(new { receiptDocumentId = documentId, purchaseOrderId = poId,
-                    receiptLineIds = rows.Select(r => r.Id).ToArray() })), ct).ConfigureAwait(false);
+                "purchasing.goods_receipt_document", documentId, 1, JsonSerializer.SerializeToElement(new
+                {
+                    receiptDocumentId = documentId,
+                    purchaseOrderId = poId,
+                    receiptLineIds = rows.Select(r => r.Id).ToArray()
+                })), ct).ConfigureAwait(false);
             var journalLines = plans.SelectMany((p, i) => new PostingLine[]
             {
                 new(p.InventoryAccountId, [], p.FunctionalAmount, 0m, rows[i].ReceiptNo, p.TransactionCurrency, p.TransactionAmount, 0m, p.ExchangeRate, p.QuoteBasis, p.RateType, p.RateDate),
@@ -146,6 +184,11 @@ public sealed partial class GoodsReceiptService
         var result = await store.GetReceiptOptionsBatchAsync(poId, inputs.Select(l => l.PoLineId).ToArray(), lockPolicy, ct).ConfigureAwait(false);
         if (result.Count != inputs.Count) throw new ErpException(PlatformErrors.NotFound("purchase order receipt lines"));
         return result;
+    }
+    private async Task RequireActiveReceiptWarehouseAsync(Guid warehouseId, CancellationToken ct)
+    {
+        if (!await store.IsActiveReceiptWarehouseAsync(warehouseId, ct).ConfigureAwait(false))
+            throw new ErpException(PlatformErrors.NotFound("receipt warehouse"));
     }
     private ReceiptPreviewDto[] PreviewDocumentLines(IReadOnlyList<ReceiptOptionsDto> options, IReadOnlyList<ReceiptDocumentLineInput> inputs, DateOnly date, long version)
         => options.Select((o, i) => Preview(o, inputs[i].UomId, inputs[i].Quantity, date, version, inputs[i].ExpectedUomPolicy)).ToArray();

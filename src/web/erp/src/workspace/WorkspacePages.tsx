@@ -9,7 +9,7 @@ import { routeRegistry } from '../routes/registry';
 import { getWorkspacePref, saveWorkspacePref } from '../operations/api';
 
 export function WorkspacePage() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const scope = useCompanyScope();
   const client = useQueryClient();
   const base = companyBasePath(scope.tenantId, scope.companyId);
@@ -22,7 +22,6 @@ export function WorkspacePage() {
   });
   if (!scope.can('uxd.workspace.view')) return <PermissionDeniedState />;
   const allowed = routeRegistry.filter((r) => r.nav && !r.blockedBy && scope.can(r.permission)).slice(0, 12);
-  const lang = i18n.language === 'en' ? 'en' : 'vi';
   const navBase = `/t/${encodeURIComponent(scope.tenantId)}/c/${encodeURIComponent(scope.companyId)}`;
   return (
     <DocumentFrame title={t('ops.workspaceTitle')} status={q.data?.density ?? 'comfortable'} subtitle={t('ops.workspaceDesc')}
@@ -31,7 +30,7 @@ export function WorkspacePage() {
         {allowed.map((r) => (
           <Link key={r.path} to={`${navBase}/${r.path}`} className="rounded-surface border border-line bg-surface p-4 hover:border-fg-muted">
             <div className="text-xs font-mono text-fg-muted">{r.capability}</div>
-            <div className="mt-1 font-medium">{r.title[lang]}</div>
+            <div className="mt-1 font-medium">{t(`routes.${r.capability}:${r.path}`)}</div>
           </Link>
         ))}
       </div>

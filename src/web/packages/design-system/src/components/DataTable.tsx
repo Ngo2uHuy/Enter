@@ -76,6 +76,7 @@ export function DataTable<T>({
   const colCount = table.getVisibleLeafColumns().length;
 
   const onRowKey = (e: KeyboardEvent<HTMLTableRowElement>, index: number, row: T) => {
+    if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       const next = Math.min(Math.max(index + (e.key === 'ArrowDown' ? 1 : -1), 0), tableRows.length - 1);

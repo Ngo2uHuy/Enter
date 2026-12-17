@@ -16,7 +16,7 @@ public sealed record PreviewReceiptDocumentRequest(Guid PoId, Guid WarehouseId, 
     IReadOnlyList<Erp.Core.Modules.Purchasing.Contracts.ReceiptDocumentLineInput> Lines);
 public sealed record PostReceiptDocumentRequest(string ReceiptNo, Guid PoId, Guid WarehouseId, DateOnly ReceiptDate, long ExpectedPoVersion,
     IReadOnlyList<Erp.Core.Modules.Purchasing.Contracts.ReceiptDocumentLineInput> Lines);
-public sealed record MatchInvoiceRequest(Guid PoId, Guid? ReceiptId, Guid SupplierInvoiceId, string MatchMode, string InvoiceQty, string InvoiceAmount, Guid? PoLineId = null);
+public sealed record MatchInvoiceRequest(Guid PoId, Guid? ReceiptId, Guid SupplierInvoiceId, string MatchMode, string InvoiceQty, string InvoiceAmount, Guid? PoLineId = null, Guid? InvoiceLineId = null);
 public sealed record ApproveMatchExceptionRequest(string Reason);
 public sealed record CreatePurReturnRequest(string ReturnNo, Guid ReceiptId, string Quantity, string Reason);
 

@@ -9,6 +9,11 @@ internal sealed class ApStoreStub : IApStore
     public bool HasOverdue { get; set; }
     public Task<IReadOnlyList<SupplierInvoiceDto>> ListInvoicesAsync(Guid? p, int l, CancellationToken ct) => Task.FromResult<IReadOnlyList<SupplierInvoiceDto>>(_i.Values.ToList());
     public Task<SupplierInvoiceDto?> GetInvoiceAsync(Guid id, CancellationToken ct) => Task.FromResult(_i.GetValueOrDefault(id));
+    public Task LockInvoiceSourcesAsync(Guid id, CancellationToken ct) => Task.CompletedTask;
+    public Task ClearInvoiceMatchesAsync(Guid id, CancellationToken ct) => Task.CompletedTask;
+    public Task<SupplierInvoiceDto?> LockInvoiceAsync(Guid id, CancellationToken ct) => GetInvoiceAsync(id, ct);
+    public Task<bool> IsInvoiceMatchReadyAsync(Guid id, CancellationToken ct) => Task.FromResult(_i.GetValueOrDefault(id)?.MatchReady ?? false);
+    public Task InsertInvoiceLinesAsync(Guid id, IReadOnlyList<SupplierInvoiceLineDto> lines, CancellationToken ct) { _i[id] = _i[id] with { Lines = lines }; return Task.CompletedTask; }
     public Task InsertInvoiceAsync(SupplierInvoiceDto i, decimal s, decimal t, decimal tot, decimal r, CancellationToken ct) { _i[i.Id] = i; return Task.CompletedTask; }
     public Task UpdateInvoiceAsync(SupplierInvoiceDto i, decimal o, CancellationToken ct) { _i[i.Id] = i with { Version = i.Version + 1 }; return Task.CompletedTask; }
     public Task<IReadOnlyList<SupplierPrepaymentDto>> ListPrepaymentsAsync(Guid? p, int l, CancellationToken ct) => Task.FromResult<IReadOnlyList<SupplierPrepaymentDto>>([]);

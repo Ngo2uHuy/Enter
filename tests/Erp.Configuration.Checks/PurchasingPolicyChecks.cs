@@ -18,7 +18,7 @@ namespace Erp.Core.Modules.Purchasing.Contracts;
 [Capability("PUR-04")]
 [Capability("PUR-05")]
 [Capability("PUR-06")]
-internal static class PurchasingPolicyChecks
+internal static partial class PurchasingPolicyChecks
 {
     public static async Task RunAsync()
     {
@@ -31,7 +31,7 @@ internal static class PurchasingPolicyChecks
         var poSvc = new PurchaseOrderService(tx, st, perm, acc, ids, aud, idem);
         var receiptEffects = new ReceiptEffects();
         var grSvc = new GoodsReceiptService(tx, st, perm, acc, ids, aud, idem,
-            receiptEffects, receiptEffects, receiptEffects, receiptEffects);
+            receiptEffects, receiptEffects, receiptEffects, receiptEffects, new ReceiptWarehouseAccess());
         var matSvc = new PurchaseInvoiceMatchService(tx, st, perm, acc, ids, aud, idem);
         var retSvc = new PurchaseReturnService(tx, st, perm, acc, ids, aud, idem);
 
@@ -126,6 +126,7 @@ internal static class PurchasingPolicyChecks
         acc.Set(ExecutionScope.ForCompany(new(Id(1)), new(Id(2)), new(Id(5)), "pur-check"));
         Assert((await retSvc.ApproveAndPostAsync(ret.Id, ret.Version, default)).Status == "posted", "Purchase return posted independently.");
         await CheckSourceLinesAsync();
+        await CheckReceiptDocumentsAsync();
     }
 
     private static async Task CheckSourceLinesAsync()
@@ -138,7 +139,7 @@ internal static class PurchasingPolicyChecks
         var idem = new IdempotencyCompletion(new IdempotencyContext(), new StubNoIdem());
         var orders = new PurchaseOrderService(tx, store, perms, scopes, ids, audit, idem);
         var effects = new ReceiptEffects();
-        var receipts = new GoodsReceiptService(tx, store, perms, scopes, ids, audit, idem, effects, effects, effects, effects);
+        var receipts = new GoodsReceiptService(tx, store, perms, scopes, ids, audit, idem, effects, effects, effects, effects, new ReceiptWarehouseAccess());
         var matching = new PurchaseInvoiceMatchService(tx, store, perms, scopes, ids, audit, idem);
         var date = new DateOnly(2026, 12, 1);
         var po = await orders.CreateAsync("PO-LINES", Id(50), Guid.Empty, "", "", "0", "VND", date, default,
@@ -215,11 +216,19 @@ internal static class PurchasingPolicyChecks
         public InventoryReceiptRequest? Stock { get; private set; }
         public PostingRequest? Journal { get; private set; }
         public List<IntegrationEvent> Events { get; } = [];
+        private int _eventStart;
         public Task<ReceiptAccountingPlan> PrepareAsync(Guid item, DateOnly date, string currency, decimal quantity, decimal unitPrice, CancellationToken ct)
         {
+            _eventStart = Events.Count;
             if (BlockMapping) throw new ErpException(new ErpError("ACCOUNT_MAPPING_MISSING", ErrorKind.Conflict, "Deferred missing policy case."));
             return Task.FromResult(new ReceiptAccountingPlan(Id(91), currency, 0, quantity * unitPrice, quantity * unitPrice,
                 unitPrice, currency, 1m, "per_unit_of_from", null, null, Id(92), Id(93), "synthetic/PM-021"));
+        }
+        public async Task<IReadOnlyList<ReceiptAccountingPlan>> PrepareBatchAsync(IReadOnlyList<ReceiptAccountingInput> inputs, DateOnly date, string currency, CancellationToken ct)
+        {
+            var plans = new List<ReceiptAccountingPlan>();
+            foreach (var input in inputs) plans.Add(await PrepareAsync(input.ItemId, date, currency, input.Quantity, input.UnitPrice, ct));
+            return plans;
         }
         public Task<StockMovementDto> ReceiveAsync(InventoryReceiptRequest request, CancellationToken ct)
         {
@@ -230,7 +239,7 @@ internal static class PurchasingPolicyChecks
         public Task<PeriodLock> LockPeriodAsync(Guid ledger, DateOnly date, CancellationToken ct) => Task.FromResult(new PeriodLock(ledger, Id(95), date, date, "open"));
         public Task<PostingResult> PostAsync(PostingRequest request, CancellationToken ct)
         {
-            Assert(Stock is not null && Events.Count == 1, "Stock and source outbox precede final journal numbering.");
+            Assert(Stock is not null && Stock.ReceiptId == request.Source.SourceId && Events.Count == _eventStart + 1, "Stock and source outbox precede final journal numbering.");
             Journal = request;
             return Task.FromResult(new PostingResult(Id(96), "GRNI-001", false));
         }

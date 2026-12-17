@@ -16,7 +16,11 @@ public sealed record PurchaseOrderLineDto(Guid Id, int LineNo, Guid ItemId, stri
     string UnitPrice, string TotalAmount, DateOnly DeliveryDate, bool Referenced = false, int MinorUnit = 0);
 public sealed record PurchaseOrderLinePolicy(Guid BaseUomId, string BaseUomCode, int QuantityScale,
     string ItemCode, string ItemName, int MinorUnit);
-public sealed record SupplierInvoiceMatchSource(Guid SupplierPartyId, string CurrencyCode, string SubtotalAmount, string State);
+public sealed record SupplierInvoiceMatchSource(Guid SupplierPartyId, string CurrencyCode, string SubtotalAmount, string State)
+{
+    public Guid CreatedBy { get; init; }
+    public IReadOnlyList<Erp.Core.Modules.Payables.Contracts.SupplierInvoiceLineDto> Lines { get; init; } = [];
+}
 public sealed record GoodsReceiptDto(Guid Id, string ReceiptNo, Guid PoId, Guid WarehouseId, Guid ItemId, string Quantity, string ReturnedQty, string UnitCost, DateOnly ReceiptDate, string Status, Guid CreatedBy, Guid? PostedBy, long Version)
 {
     // Quantity/unit cost stay in base UOM for inventory, matching and returns. Null means legacy, not an inferred snapshot.
@@ -34,6 +38,10 @@ public sealed record GoodsReceiptDto(Guid Id, string ReceiptNo, Guid PoId, Guid 
     public Guid? InventoryAccountId { get; init; }
     public Guid? GrniAccountId { get; init; }
     public string? AccountPolicyVersion { get; init; }
+    public string? ItemCode { get; init; }
+    public string? ItemName { get; init; }
+    public string? UomCode { get; init; }
+    public string? BaseUomCode { get; init; }
 }
 public sealed record ReceiptUomOption(Guid UomId, string UomCode, Guid BaseUomId, string BaseUomCode,
     string ConversionFactor, int QuantityScale, int BaseQuantityScale, string PolicyVersion);
@@ -51,6 +59,10 @@ public sealed record ReceiptPreviewDto(Guid PoId, long PoVersion, ReceiptUomOpti
 public sealed record InvoiceMatchDto(Guid Id, Guid PoId, Guid? ReceiptId, Guid SupplierInvoiceId, string MatchMode, string PoAmount, string ReceiptQty, string InvoiceQty, string InvoiceAmount, string QtyVariance, string PriceVariance, string Status, string? ExceptionReason, Guid MatchedBy, Guid? ApprovedBy, long Version)
 {
     public Guid? PoLineId { get; init; }
+    public Guid? InvoiceLineId { get; init; }
+    public long? PoRevision { get; init; }
+    public long? ReceiptVersion { get; init; }
+    public bool IsCurrent { get; init; }
 }
 public sealed record PurchaseReturnDto(Guid Id, string ReturnNo, Guid ReceiptId, Guid WarehouseId, Guid ItemId, string Quantity, string Reason, string Status, Guid CreatedBy, Guid? ApprovedBy, Guid? PostedBy, long Version);
 
@@ -98,7 +110,7 @@ public static class PurchasingMath
         var priceVar = invAmount - expectedAmt;
         var maxQtyDiff = baseQty <= 0m ? 0m : ReceiptQuantityMath.Maximum(baseQty, tolerancePct) - baseQty;
         var maxPriceDiff = expectedAmt <= 0m ? 0m : ComputeAmount(expectedAmt, tolerancePct, minorUnit);
-        var passed = Math.Abs(qtyVar) <= maxQtyDiff && Math.Abs(priceVar) <= maxPriceDiff && invQty <= baseQty + maxQtyDiff;
+        var passed = invQty > 0m && Math.Abs(priceVar) <= maxPriceDiff && invQty <= baseQty + maxQtyDiff;
         return (qtyVar, priceVar, passed);
     }
 }

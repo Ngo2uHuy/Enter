@@ -1,4 +1,5 @@
 import { z } from 'zod';
+export * from './locales';
 
 // Tăng khi đổi hình dạng schema; consumer so sánh trước khi áp dụng package cấu hình (CFG-12/CFG-14).
 export const CONFIG_CONTRACT_VERSION = 1;

@@ -6,6 +6,11 @@ public interface IApStore
 {
     Task<IReadOnlyList<SupplierInvoiceDto>> ListInvoicesAsync(Guid? partyId, int limit, CancellationToken ct);
     Task<SupplierInvoiceDto?> GetInvoiceAsync(Guid id, CancellationToken ct);
+    Task LockInvoiceSourcesAsync(Guid id, CancellationToken ct);
+    Task<SupplierInvoiceDto?> LockInvoiceAsync(Guid id, CancellationToken ct);
+    Task InsertInvoiceLinesAsync(Guid invoiceId, IReadOnlyList<SupplierInvoiceLineDto> lines, CancellationToken ct);
+    Task<bool> IsInvoiceMatchReadyAsync(Guid id, CancellationToken ct);
+    Task ClearInvoiceMatchesAsync(Guid id, CancellationToken ct);
     Task InsertInvoiceAsync(SupplierInvoiceDto inv, decimal sub, decimal tax, decimal tot, decimal rate, CancellationToken ct);
     Task UpdateInvoiceAsync(SupplierInvoiceDto inv, decimal openAmount, CancellationToken ct);
     Task<IReadOnlyList<SupplierPrepaymentDto>> ListPrepaymentsAsync(Guid? partyId, int limit, CancellationToken ct);

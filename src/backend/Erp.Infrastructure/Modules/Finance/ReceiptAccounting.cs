@@ -24,8 +24,9 @@ public sealed class ReceiptAccounting(ErpDbContext db, IExecutionScopeAccessor s
             JOIN platform.currency fc ON fc.code = l.functional_currency
             JOIN platform.currency tc ON tc.code = @currency
             WHERE l.tenant_id = @tenant AND l.company_id = @company AND l.state = 'active' AND l.ledger_type = 'primary'
-                AND c.state = 'active' AND l.functional_currency = c.functional_currency AND l.accounting_standard = c.accounting_regime
-            ORDER BY l.id LIMIT 2
+                AND c.state = 'active' AND fc.active AND tc.active AND l.functional_scale = fc.minor_unit
+                AND l.functional_currency = c.functional_currency AND l.accounting_standard = c.accounting_regime
+            ORDER BY l.id LIMIT 2 FOR SHARE OF l, c, fc, tc
             """, r => new Ledger(r.GetGuid(0), r.GetString(1), checked((int)r.GetInt64(2)), checked((int)r.GetInt64(3)), r.GetString(4)),
             ct, C(new SqlParam("currency", currency))).ConfigureAwait(false);
         if (ledgers.Count != 1) throw Conflict("pur.receipt.ledger_unresolved", "Exactly one active primary ledger matching company regime/currency is required.");
@@ -91,6 +92,8 @@ public sealed class ReceiptAccounting(ErpDbContext db, IExecutionScopeAccessor s
                 ? RoundingPolicy.Divide(amount, rate, "exchangeRate") : RoundingPolicy.Multiply(amount, rate, "exchangeRate"), ledger.Scale);
             if (functional <= 0m) throw Conflict("pur.receipt.zero_value", "A positive receipt value is required for PM-021.");
             var cost = RoundingPolicy.Default.Round(RoundingPolicy.Divide(functional, line.Quantity, "quantity"), 8);
+            if (!DecimalText.TryParse(DecimalText.Format(functional), 8, 20, out _) || !DecimalText.TryParse(DecimalText.Format(cost), 8, 20, out _))
+                throw new ErpException(PlatformErrors.NumericOverflow("receiptValue"));
             return new ReceiptAccountingPlan(ledger.Id, ledger.Currency, ledger.Scale, amount, functional, cost, currency, rate, basis,
                 rateType, rateDate, mapping.InventoryAccount, mapping.GrniAccount,
                 $"{ledger.Regime}/PM-021/{mapping.Id:D}:{mapping.Version}/roles/{mapping.InventoryBinding:D}:{mapping.InventoryVersion}/{mapping.GrniBinding:D}:{mapping.GrniVersion}");

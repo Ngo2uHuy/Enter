@@ -250,6 +250,8 @@ Thứ tự là dependency order, không là lệnh chạy test giữa chừng. H
 
 WP-00..10 lặp lại cho từng release (S1/S2/M/E/T); mỗi release chỉ gồm WP thuộc phase của nó. Không biến WP-03 thành một sản phẩm pilot production trước WP-10 của release đang giao. Nếu user đổi scope, ghi quyết định vào task/plan; không tự diễn giải rút scope chỉ để sớm báo xong.
 
+**Bổ sung 15/12/2026 — đa ngôn ngữ:** remediation S1 gồm registry/config allowlist `vi/ja/zh-TW/ko/en`, đủ resource và toàn bộ UI/route title/formatter/IME contract theo [EXPERIENCE §6.2](ERP-EXPERIENCE.md). WP-01 cập nhật nền locale và cấu hình; các WP chức năng cập nhật chuỗi của scope mình; WP-09 kiểm completeness cả 5 ngôn ngữ trước code complete; WP-10 kiểm X-06/X-15 trên cả 5 sau code complete toàn S1. Release sau kế thừa cùng contract. Hiện chỉ bổ sung plan; không coi resource vi/en sẵn có là đã hoàn tất yêu cầu mới hoặc mở runtime gate.
+
 ### 8.1 Agent harness và test harness
 
 Mục đích: biến các luật MUST của AGENTS.md/plan thành kiểm soát tự động, không chỉ dựa vào việc agent đọc tài liệu. Harness là code của repo, có owner, version và review như code sản phẩm; nới một luật harness MUST có ADR/ghi quyết định người dùng, không tự tắt để vượt build.

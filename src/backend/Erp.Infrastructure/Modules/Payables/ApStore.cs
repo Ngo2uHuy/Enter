@@ -17,10 +17,14 @@ public sealed partial class ApStore(ErpDbContext db, IExecutionScopeAccessor sco
 
     public async Task<IReadOnlyList<SupplierInvoiceDto>> ListInvoicesAsync(Guid? partyId, int limit, CancellationToken ct)
         => await db.QueryAsync(InvSel + "AND (@pid::uuid IS NULL OR party_id = @pid) ORDER BY invoice_date DESC LIMIT @lim", ReadInv, ct, C(SqlParam.Uuid("pid", partyId), new SqlParam("lim", limit))).ConfigureAwait(false);
-    public Task<SupplierInvoiceDto?> GetInvoiceAsync(Guid id, CancellationToken ct)
-        => db.QuerySingleOrDefaultAsync(InvSel + "AND id = @id", ReadInv, ct, C(new SqlParam("id", id)));
+    public async Task<SupplierInvoiceDto?> GetInvoiceAsync(Guid id, CancellationToken ct)
+    {
+        var invoice = await db.QuerySingleOrDefaultAsync(InvSel + "AND id = @id", ReadInv, ct, C(new SqlParam("id", id))).ConfigureAwait(false);
+        if (invoice is null) return null;
+        return invoice with { Lines = await ListInvoiceLinesAsync(id, ct).ConfigureAwait(false), MatchReady = await IsInvoiceMatchReadyAsync(id, ct).ConfigureAwait(false) };
+    }
     public Task InsertInvoiceAsync(SupplierInvoiceDto i, decimal sub, decimal tax, decimal tot, decimal rate, CancellationToken ct)
-        => db.ExecuteAsync("INSERT INTO payables.supplier_invoice (tenant_id, company_id, id, ledger_id, party_id, supplier_invoice_no, invoice_date, due_date, currency_code, exchange_rate, subtotal_amount, tax_amount, total_amount, open_amount, match_status, is_held, hold_reason, state, created_by) VALUES (@tenant, @company, @id, @lid, @pid, @no, @dt, @dd, @cur, @rt, @sub, @tax, @tot, @tot, @ms, @h, @hr, 'draft', @by)",
+        => db.ExecuteAsync("INSERT INTO payables.supplier_invoice (tenant_id, company_id, id, ledger_id, party_id, supplier_invoice_no, invoice_date, due_date, currency_code, exchange_rate, subtotal_amount, tax_amount, total_amount, open_amount, match_status, is_held, hold_reason, state, created_by, lines_sealed) VALUES (@tenant, @company, @id, @lid, @pid, @no, @dt, @dd, @cur, @rt, @sub, @tax, @tot, @tot, @ms, @h, @hr, 'draft', @by, false)",
             ct, C(new SqlParam("id", i.Id), new SqlParam("lid", i.LedgerId), new SqlParam("pid", i.PartyId), new SqlParam("no", i.SupplierInvoiceNo), new SqlParam("dt", i.InvoiceDate, NpgsqlDbType.Date), new SqlParam("dd", i.DueDate, NpgsqlDbType.Date), new SqlParam("cur", i.CurrencyCode), new SqlParam("rt", rate), new SqlParam("sub", sub), new SqlParam("tax", tax), new SqlParam("tot", tot), new SqlParam("ms", i.MatchStatus), new SqlParam("h", i.IsHeld), SqlParam.Text("hr", i.HoldReason), new SqlParam("by", i.CreatedBy)));
     public async Task UpdateInvoiceAsync(SupplierInvoiceDto i, decimal openAmount, CancellationToken ct)
     {

@@ -6,12 +6,19 @@ namespace Erp.Core.Modules.Purchasing.Contracts;
 
 internal sealed class PurchasingStoreStub : IPurchasingStore
 {
+    public Task<GoodsReceiptDto?> LockReceiptAsync(Guid id, CancellationToken ct) => GetReceiptAsync(id, ct);
+    public Task<decimal> GetOtherAllocatedQuantityAsync(Guid invoiceId, Guid? invoiceLineId, Guid poId, Guid? poLineId, Guid? receiptId, CancellationToken ct)
+        => Task.FromResult(Mats.Values.Where(m => m.IsCurrent && m.PoId == poId && m.PoLineId == poLineId && (!receiptId.HasValue || m.ReceiptId == receiptId) && !(m.SupplierInvoiceId == invoiceId && m.InvoiceLineId == invoiceLineId)).Sum(m => decimal.Parse(m.InvoiceQty, System.Globalization.CultureInfo.InvariantCulture)));
     public Dictionary<Guid, PurchaseRequisitionDto> Reqs { get; } = [];
     public Dictionary<Guid, PurchaseOrderDto> Pos { get; } = [];
     public Dictionary<Guid, GoodsReceiptDto> Grs { get; } = [];
     public Dictionary<Guid, InvoiceMatchDto> Mats { get; } = [];
     public Dictionary<Guid, PurchaseReturnDto> Rets { get; } = [];
     public Dictionary<Guid, SupplierInvoiceMatchSource> Invoices { get; } = [];
+    public Dictionary<Guid, ReceiptDocumentDto> ReceiptDocuments { get; } = [];
+    public HashSet<Guid> InactiveWarehouses { get; } = [];
+    public Task<bool> IsActiveReceiptWarehouseAsync(Guid warehouseId, CancellationToken ct)
+        => Task.FromResult(warehouseId == PolicyCheckHelpers.Id(10) && !InactiveWarehouses.Contains(warehouseId));
     public bool ChangeUomOnLock { get; set; }
     public IReadOnlyList<ReceiptUomOption> ReceiptUoms { get; set; } =
     [
@@ -49,12 +56,32 @@ internal sealed class PurchasingStoreStub : IPurchasingStore
     public Task InsertOrderAsync(PurchaseOrderDto o, decimal q, decimal p, decimal t, decimal tol, CancellationToken ct) { Pos[o.Id] = o; return Task.CompletedTask; }
     public Task UpdateOrderAsync(PurchaseOrderDto o, decimal q, decimal rq, decimal p, decimal t, CancellationToken ct) { Pos[o.Id] = o with { Version = o.Version + 1 }; return Task.CompletedTask; }
 
-    public Task<IReadOnlyList<GoodsReceiptDto>> ListReceiptsAsync(int l, CancellationToken ct) => Task.FromResult<IReadOnlyList<GoodsReceiptDto>>(Grs.Values.ToList());
+    public Task<IReadOnlyList<GoodsReceiptDto>> ListReceiptsAsync(int l, CancellationToken ct, IReadOnlySet<Guid>? warehouseIds = null, bool standalone = false)
+        => Task.FromResult<IReadOnlyList<GoodsReceiptDto>>(Grs.Values.Where(r => (warehouseIds is null || warehouseIds.Contains(r.WarehouseId)) && (!standalone || r.ReceiptDocumentId is null)).Take(l).ToArray());
+    public async Task<IReadOnlyList<ReceiptOptionsDto>> GetReceiptOptionsBatchAsync(Guid poId, IReadOnlyList<Guid?> lineIds, bool lockPolicy, CancellationToken ct, bool skipUnavailable = false)
+    {
+        var result = new List<ReceiptOptionsDto>();
+        foreach (var id in lineIds) if (await GetReceiptOptionsAsync(poId, lockPolicy, ct, id) is { } option) result.Add(option);
+        return result;
+    }
     public Task<GoodsReceiptDto?> GetReceiptAsync(Guid id, CancellationToken ct) => Task.FromResult(Grs.GetValueOrDefault(id));
     public Task InsertReceiptAsync(GoodsReceiptDto r, decimal q, decimal u, CancellationToken ct) { Grs[r.Id] = r; return Task.CompletedTask; }
     public Task UpdateReceiptAsync(GoodsReceiptDto r, decimal rq, CancellationToken ct) { Grs[r.Id] = r with { Version = r.Version + 1 }; return Task.CompletedTask; }
 
     public Task<IReadOnlyList<InvoiceMatchDto>> ListMatchesAsync(int l, CancellationToken ct) => Task.FromResult<IReadOnlyList<InvoiceMatchDto>>(Mats.Values.ToList());
+    public async Task<IReadOnlyList<ReceiptDocumentDto>> ListReceiptDocumentsAsync(int limit, IReadOnlySet<Guid>? warehouses, CancellationToken ct)
+    {
+        var result = new List<ReceiptDocumentDto>();
+        foreach (var d in ReceiptDocuments.Values.Where(d => warehouses is null || warehouses.Contains(d.WarehouseId)).Take(limit))
+            result.Add((await GetReceiptDocumentAsync(d.Id, ct))!);
+        return result;
+    }
+    public Task<ReceiptDocumentDto?> GetReceiptDocumentAsync(Guid id, CancellationToken ct)
+        => Task.FromResult(ReceiptDocuments.TryGetValue(id, out var doc) ? doc with { Lines = Grs.Values.Where(r => r.ReceiptDocumentId == id).OrderBy(r => r.DocumentLineNo).ToArray() } : null);
+    public Task InsertReceiptDocumentAsync(ReceiptDocumentDto document, CancellationToken ct)
+    { ReceiptDocuments.Add(document.Id, document with { Lines = [] }); return Task.CompletedTask; }
+    public Task SealReceiptDocumentAsync(Guid id, Guid journalId, Guid actor, CancellationToken ct)
+    { ReceiptDocuments[id] = ReceiptDocuments[id] with { Status = "posted", PostedBy = actor, JournalId = journalId }; return Task.CompletedTask; }
     public Task<InvoiceMatchDto?> GetMatchAsync(Guid id, CancellationToken ct) => Task.FromResult(Mats.GetValueOrDefault(id));
     public Task InsertMatchAsync(InvoiceMatchDto m, decimal pa, decimal rq, decimal iq, decimal ia, decimal qv, decimal pv, CancellationToken ct) { Mats[m.Id] = m; return Task.CompletedTask; }
     public Task UpdateMatchAsync(InvoiceMatchDto m, CancellationToken ct) { Mats[m.Id] = m with { Version = m.Version + 1 }; return Task.CompletedTask; }

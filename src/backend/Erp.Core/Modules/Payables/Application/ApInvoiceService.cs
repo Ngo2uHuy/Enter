@@ -24,20 +24,29 @@ public sealed class ApInvoiceService(ITransactionRunner transactions, IApStore s
     public Task<IReadOnlyList<SupplierInvoiceDto>> ListInvoicesAsync(Guid? partyId, int limit, CancellationToken ct)
         => ReadAsync(ApPermissions.InvoiceView, c => store.ListInvoicesAsync(partyId, Math.Clamp(limit, 1, 100), c), ct);
 
-    public Task<SupplierInvoiceDto> CreateInvoiceAsync(Guid ledgerId, Guid partyId, string supplierInvNo, DateOnly invDate, DateOnly dueDate, string currency, string rateText, string subText, string taxText, string matchStatus, CancellationToken cancellationToken)
+    public Task<SupplierInvoiceDto> GetInvoiceAsync(Guid id, CancellationToken ct)
+        => ReadAsync(ApPermissions.InvoiceView, async c => await store.GetInvoiceAsync(id, c).ConfigureAwait(false)
+            ?? throw new ErpException(PlatformErrors.NotFound("ap invoice")), ct);
+
+    public Task<SupplierInvoiceDto> CreateInvoiceAsync(Guid ledgerId, Guid partyId, string supplierInvNo, DateOnly invDate, DateOnly dueDate, string currency, string rateText, string subText, string taxText, string matchStatus, CancellationToken cancellationToken, IReadOnlyList<SupplierInvoiceLineInput>? inputs = null)
     {
         if (ledgerId == Guid.Empty || partyId == Guid.Empty || dueDate < invDate) throw Invalid("dueDate", "Invalid.");
         var no = Text(supplierInvNo, "supplierInvoiceNo", 64);
         if (matchStatus is not ("matched" or "exception_hold" or "exception_approved")) throw Invalid("matchStatus", "Invalid.");
         if (!DecimalText.TryParse(rateText, 12, 20, out var rate) || rate <= 0m || !DecimalText.TryParse(subText, 8, 20, out var sub) || sub < 0m || !DecimalText.TryParse(taxText, 8, 20, out var tax) || tax < 0m) throw Invalid("amount", "Invalid.");
         var tot = sub + tax;
+        var invoiceLines = ValidateLines(inputs, sub, tax);
+        if (!DecimalText.TryParse(DecimalText.Format(tot), 8, 20, out _)) throw Invalid("amount", "Invoice total exceeds storage range.");
         return transactions.ExecuteAsync(async ct =>
         {
             RequireCompany();
             await permissions.RequireAsync(ApPermissions.InvoiceCreate, ct).ConfigureAwait(false);
-            var held = matchStatus == "exception_hold";
-            var dto = new SupplierInvoiceDto(ids.NewId(), ledgerId, partyId, no, invDate, dueDate, currency.Trim().ToUpperInvariant(), DecimalText.Format(rate), DecimalText.Format(sub), DecimalText.Format(tax), DecimalText.Format(tot), DecimalText.Format(tot), matchStatus, held, held ? "3-way match exception" : null, "draft", null, scopes.Current.RequiredUser.Value, null, 1);
+            if (idempotency.Replay is { } replay)
+                return await store.GetInvoiceAsync(ReplayId(replay.ResourceId), ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            // Legacy clients may still send matchStatus; it never grants matching or override authority.
+            var dto = new SupplierInvoiceDto(ids.NewId(), ledgerId, partyId, no, invDate, dueDate, currency.Trim().ToUpperInvariant(), DecimalText.Format(rate), DecimalText.Format(sub), DecimalText.Format(tax), DecimalText.Format(tot), DecimalText.Format(tot), "exception_hold", false, null, "draft", null, scopes.Current.RequiredUser.Value, null, 1) { Lines = invoiceLines };
             await store.InsertInvoiceAsync(dto, sub, tax, tot, rate, ct).ConfigureAwait(false);
+            await store.InsertInvoiceLinesAsync(dto.Id, invoiceLines, ct).ConfigureAwait(false);
             await audit.WriteAsync(new AuditEntry("ap.invoice.created", "ap.invoice", dto.Id, "AP-01", no), ct).ConfigureAwait(false);
             await idempotency.CompleteAsync(new(201, "ap.invoice", dto.Id, 1, null, null, null, null), ct).ConfigureAwait(false);
             return dto;
@@ -45,29 +54,47 @@ public sealed class ApInvoiceService(ITransactionRunner transactions, IApStore s
     }
 
     public Task<SupplierInvoiceDto> PostInvoiceAsync(Guid id, long expectedVersion, IReadOnlyList<PostingLine>? lines, CancellationToken cancellationToken)
-        => transactions.ExecuteAsync(async ct =>
+        => transactions.ExecuteAsync<SupplierInvoiceDto>(async ct =>
         {
             RequireCompany();
             await permissions.RequireAsync(ApPermissions.InvoicePost, ct).ConfigureAwait(false);
+            if (idempotency.Replay is { } replay)
+                return await store.GetInvoiceAsync(ReplayId(replay.ResourceId), ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
             var cur = await store.GetInvoiceAsync(id, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
             if (cur.Version != expectedVersion) throw new ErpException(PlatformErrors.VersionMismatch());
-            if (cur.IsHeld || cur.MatchStatus == "exception_hold")
-                throw new ErpException(new ErpError("ap.invoice.held", ErrorKind.Conflict, "Invoice on match/dispute hold cannot be posted (AP-01/AP-02)."));
-            Guid? jid = null;
-            if (lines is { Count: >= 2 })
-            {
-                await posting.LockPeriodAsync(cur.LedgerId, cur.InvoiceDate, ct).ConfigureAwait(false);
-                var res = await posting.PostAsync(new PostingRequest(cur.LedgerId, cur.InvoiceDate, new PostingSourceKey("ap.invoice", cur.Id, cur.Version, "post"), $"AP Invoice {cur.SupplierInvoiceNo}", "ap-v1", lines), ct).ConfigureAwait(false);
-                jid = res.JournalId;
-            }
-            var open = DecimalText.TryParse(cur.OpenAmount, 8, 20, out var o) ? o : 0m;
-            var next = cur with { State = "posted", JournalId = jid };
-            await store.UpdateInvoiceAsync(next, open, ct).ConfigureAwait(false);
-            var saved = await store.GetInvoiceAsync(id, ct).ConfigureAwait(false) ?? next with { Version = cur.Version + 1 };
-            await audit.WriteAsync(new AuditEntry("ap.invoice.posted", "ap.invoice", id, "AP-01", cur.SupplierInvoiceNo), ct).ConfigureAwait(false);
+            await posting.LockPeriodAsync(cur.LedgerId, cur.InvoiceDate, ct).ConfigureAwait(false);
+            await store.LockInvoiceSourcesAsync(id, ct).ConfigureAwait(false);
+            cur = await store.LockInvoiceAsync(id, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            if (cur.Version != expectedVersion) throw new ErpException(PlatformErrors.VersionMismatch());
+            if (cur.IsHeld || !cur.MatchReady)
+                throw new ErpException(new ErpError("ap.invoice.held", ErrorKind.Conflict, "Current source match and dispute release are required."));
+            // PM-022 must resolve original GRNI value, price/FX differences, input tax and AP control.
+            // Caller-provided posting lines and null journals cannot bypass the authoritative policy.
+            throw new ErpException(new ErpError("ap.invoice.posting_policy_unavailable", ErrorKind.Conflict,
+                "PM-022 invoice accounting policy is not implemented; invoice remains unposted."));
+        }, cancellationToken);
+
+    public Task<SupplierInvoiceDto> CancelInvoiceAsync(Guid id, long expectedVersion, string reason, CancellationToken cancellationToken)
+    {
+        var detail = Text(reason, "reason", 500);
+        return transactions.ExecuteAsync(async ct =>
+        {
+            RequireCompany();
+            await permissions.RequireAsync(ApPermissions.InvoiceCancel, ct).ConfigureAwait(false);
+            if (idempotency.Replay is { } replay)
+                return await store.GetInvoiceAsync(ReplayId(replay.ResourceId), ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            await store.LockInvoiceSourcesAsync(id, ct).ConfigureAwait(false);
+            var invoice = await store.LockInvoiceAsync(id, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            if (invoice.Version != expectedVersion) throw new ErpException(PlatformErrors.VersionMismatch());
+            if (invoice.State is not ("draft" or "submitted" or "approved")) throw Invalid("state", "Only an unposted invoice can be cancelled.");
+            await store.ClearInvoiceMatchesAsync(id, ct).ConfigureAwait(false);
+            await store.UpdateInvoiceAsync(invoice with { State = "cancelled", MatchStatus = "exception_hold" }, 0m, ct).ConfigureAwait(false);
+            var saved = await store.GetInvoiceAsync(id, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            await audit.WriteAsync(new AuditEntry("ap.invoice.cancelled", "ap.invoice", id, "AP-01", detail), ct).ConfigureAwait(false);
             await idempotency.CompleteAsync(new(200, "ap.invoice", id, saved.Version, null, null, null, null), ct).ConfigureAwait(false);
             return saved;
         }, cancellationToken);
+    }
 
     public Task<SupplierInvoiceDto> SetHoldAsync(Guid id, long expectedVersion, bool hold, string reason, CancellationToken cancellationToken)
     {
@@ -77,11 +104,15 @@ public sealed class ApInvoiceService(ITransactionRunner transactions, IApStore s
             RequireCompany();
             await permissions.RequireAsync(hold ? ApPermissions.HoldApply : ApPermissions.HoldRelease, ct).ConfigureAwait(false);
             var actor = scopes.Current.RequiredUser.Value;
-            var cur = await store.GetInvoiceAsync(id, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            if (idempotency.Replay is { } replay)
+                return await store.GetInvoiceAsync(ReplayId(replay.ResourceId), ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            await store.LockInvoiceSourcesAsync(id, ct).ConfigureAwait(false);
+            var cur = await store.LockInvoiceAsync(id, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
             if (cur.Version != expectedVersion) throw new ErpException(PlatformErrors.VersionMismatch());
             if (!hold && cur.CreatedBy == actor) throw new ErpException(new ErpError("iam.sod.same_actor", ErrorKind.Forbidden, "Invoice creator cannot release hold (AP-02)."));
             var open = DecimalText.TryParse(cur.OpenAmount, 8, 20, out var o) ? o : 0m;
-            var next = cur with { IsHeld = hold, HoldReason = hold ? r : null, MatchStatus = hold ? "exception_hold" : "exception_approved" };
+            if (!hold && !cur.MatchReady) throw new ErpException(new ErpError("ap.invoice.match_required", ErrorKind.Conflict, "Release cannot override missing, held or stale source matches."));
+            var next = cur with { IsHeld = hold, HoldReason = hold ? r : null };
             await store.UpdateInvoiceAsync(next, open, ct).ConfigureAwait(false);
             var saved = await store.GetInvoiceAsync(id, ct).ConfigureAwait(false) ?? next with { Version = cur.Version + 1 };
             await audit.WriteAsync(new AuditEntry(hold ? "ap.hold.applied" : "ap.hold.released", "ap.invoice", id, "AP-02", r), ct).ConfigureAwait(false);
@@ -118,7 +149,11 @@ public sealed class ApInvoiceService(ITransactionRunner transactions, IApStore s
             await permissions.RequireAsync(ApPermissions.PrepaymentApply, ct).ConfigureAwait(false);
             var prep = await store.GetPrepaymentAsync(prepaymentId, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("prepayment"));
             if (prep.Version != prepVersion) throw new ErpException(PlatformErrors.VersionMismatch());
-            var inv = await store.GetInvoiceAsync(invoiceId, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            await store.LockInvoiceSourcesAsync(invoiceId, ct).ConfigureAwait(false);
+            var inv = await store.LockInvoiceAsync(invoiceId, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            if (prep.State != "posted" || prep.JournalId is null || inv.State != "posted" || inv.JournalId is null || inv.IsHeld || !inv.MatchReady
+                || prep.PartyId != inv.PartyId || prep.LedgerId != inv.LedgerId || prep.CurrencyCode != inv.CurrencyCode)
+                throw new ErpException(new ErpError("ap.prepayment.invalid_target", ErrorKind.Conflict, "Posted matching supplier/ledger/currency and current unheld invoice are required."));
             var rem = DecimalText.TryParse(prep.RemainingAmount, 8, 20, out var r) ? r : 0m;
             var open = DecimalText.TryParse(inv.OpenAmount, 8, 20, out var o) ? o : 0m;
             if (amt > rem || amt > open) throw new ErpException(new ErpError("ap.prepayment.exceeds_balance", ErrorKind.Conflict, "Apply exceeds remaining prepayment or invoice open amount (AP-03)."));
@@ -134,6 +169,26 @@ public sealed class ApInvoiceService(ITransactionRunner transactions, IApStore s
     public Task<IReadOnlyList<SupplierNoteDto>> ListNotesAsync(Guid? invoiceId, int limit, CancellationToken ct)
         => ReadAsync(ApPermissions.NoteView, c => store.ListNotesAsync(invoiceId, Math.Clamp(limit, 1, 100), c), ct);
 
+    private IReadOnlyList<SupplierInvoiceLineDto> ValidateLines(IReadOnlyList<SupplierInvoiceLineInput>? inputs, decimal subtotal, decimal tax)
+    {
+        if (inputs is null) return []; // Legacy header-only invoice requires a fresh legacy match.
+        if (inputs.Count is < 1 or > 100) throw Invalid("lines", "1..100 invoice lines required.");
+        var lines = new List<SupplierInvoiceLineDto>();
+        var netSum = 0m; var taxSum = 0m;
+        foreach (var line in inputs)
+        {
+            if (line is null || !DecimalText.TryParse(line.Quantity, 8, 20, out var quantity) || quantity <= 0m
+                || !DecimalText.TryParse(line.NetAmount, 8, 20, out var net) || net < 0m
+                || !DecimalText.TryParse(line.TaxAmount, 8, 20, out var vat) || vat < 0m
+                || line.PoId is null || line.PoId == Guid.Empty || line.PoLineId == Guid.Empty || line.ReceiptId == Guid.Empty
+                || (line.PoId is null && (line.PoLineId is not null || line.ReceiptId is not null))) throw Invalid("lines", "Invalid invoice line or source.");
+            lines.Add(new(ids.NewId(), lines.Count + 1, Text(line.Description, "description", 300), DecimalText.Format(quantity), DecimalText.Format(net), DecimalText.Format(vat), line.PoId, line.PoLineId, line.ReceiptId));
+            netSum += net; taxSum += vat;
+        }
+        if (netSum != subtotal || taxSum != tax) throw Invalid("lines", "Line net and tax totals must equal the invoice header.");
+        return lines;
+    }
+    private static Guid ReplayId(Guid? id) => id ?? throw new InvalidOperationException("Invoice replay resource is missing.");
     private void RequireCompany() { if (scopes.Current.Kind != ScopeKind.Company || scopes.Current.Company is null) throw new ErpException(PlatformErrors.Forbidden("ap.company_scope")); _ = scopes.Current.RequiredTenant; }
     private Task<T> ReadAsync<T>(PermissionKey p, Func<CancellationToken, Task<T>> w, CancellationToken ct) => transactions.ReadAsync(async c => { RequireCompany(); await permissions.RequireAsync(p, c).ConfigureAwait(false); return await w(c).ConfigureAwait(false); }, ct);
     private static string Text(string? v, string f, int max) => string.IsNullOrWhiteSpace(v) || v.Trim().Length > max ? throw Invalid(f, $"1..{max}.") : v.Trim();

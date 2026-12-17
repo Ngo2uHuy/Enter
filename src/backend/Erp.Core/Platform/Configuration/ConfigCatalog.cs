@@ -46,6 +46,7 @@ public sealed class ConfigDefinition<T>(ConfigKey<T> key, string description, st
 
             RejectDuplicateProperties(value);
             var parsed = value.Deserialize<T>(StrictJson);
+            if (parsed is not null) parsed = TypedKey.Normalize(parsed);
             if (parsed is null || !TypedKey.Validator(parsed))
             {
                 throw new JsonException();
@@ -103,7 +104,8 @@ public sealed class ConfigCatalog
     };
     public static readonly ConfigKey<string> Locale = new("ui.locale", 1, "vi", Scopes, false)
     {
-        Validator = value => value is "vi" or "en",
+        Normalize = UiLocales.Normalize,
+        Validator = UiLocales.IsSupported,
     };
     public static readonly ConfigKey<ApprovalThresholds> Thresholds = new("workflow.approval.thresholds", 1,
         new ApprovalThresholds("0", "50000000", "500000000"), new HashSet<ConfigScopeType> { ConfigScopeType.Company }, true)

@@ -7,6 +7,24 @@
   "scope_manifest": "plans/release-manifest.json",
   "scope_manifest_sha256": "395e6769018d3087b8a7fd7f2cce57f6662f786511552003932deec794453c1a",
   "workload_manifest": "plans/workload-manifest.json",
+  "multilingual_plan": {
+    "date": "2026-12-15",
+    "status": "planned_not_implemented",
+    "authority": "Direct user instruction: add Vietnamese, Japanese, Traditional Chinese (Taiwan), Korean and English to the plan",
+    "requirement": "REQ-BIZ-09",
+    "capabilities": ["UXD-01", "UXD-02", "UXD-03", "UXD-05", "UXD-09", "UXD-10", "CFG-01", "CFG-02", "CFG-03", "CFG-07", "CFG-08"],
+    "languages": ["vi", "ja", "zh-TW", "ko", "en"],
+    "default_language": "vi",
+    "scope": "Private ERP from S1, inherited by later release capabilities; ui.locale remains tenant/company scoped with existing CFG permissions",
+    "accounting_impact": "No posting or changes to currency, timezone, country pack, tax rules or posted documents",
+    "decision": "plans/ERP-DECISIONS.md section 9.6",
+    "contract": "plans/ERP-EXPERIENCE.md section 6.2",
+    "verification": "X-06/X-15; document consistency checks only for this amendment; product runtime and translation review pending WP-10",
+    "observed_resources": ["vi", "en"],
+    "remaining": "Implement ja/zh-TW/ko resources, shared locale/config allowlist and all scoped UI/route/formatting contracts before S1 code complete; prepare static coverage checks and deferred runtime/IME/a11y/translation review",
+    "runtime_tests_run": false,
+    "translation_review_completed": false
+  },
 "code_complete": false,
 "code_complete_claim_retracted": "SEQ-03 mandatory UX/API contract gaps found after route-only audit: UX-01 lacks multi-line/UOM/delivery/dimensions and distinct Save/Submit; UX-02..05 lack required selection/preview, evidence/impact, filters/drilldown/export. Route wiring and stub scan do not establish capability completion.",
 "runtime_tests_allowed": false,
@@ -269,6 +287,31 @@
     },
     "WP-09": {
 "status": "remediation_required",
+"atomic_receipt_remediation": {
+  "date": "2026-12-10",
+  "status": "implemented_tests_pending",
+  "ids": ["PUR-04", "INV-02", "FIN-04", "IAM-04"],
+  "artifact": "docs/implementation/S1-WP09-ATOMIC-RECEIPTS.md",
+  "scope": "One receipt document selects 1..100 distinct PO sources, validates a shared warehouse/date/version and per-line UOM/quantity/tolerance, writes all stock effects before one balanced GRNI journal, then seals header and completes idempotency in the same transaction. Current projection replay for document and standalone paths; warehouse ABAC at write/replay/list/get and active-company warehouse validation for new work. Batch policy/accounting reads; immutable item/UOM/account snapshots; new multi-line selection/preview/post and document listing UI.",
+  "migration": "V0035__atomic_receipt_documents.sql",
+  "migration_applied": false,
+  "runtime_tests_run": false,
+  "fixtures_loaded": false,
+  "deferred_sql_script": "tests/integration/verify-receipt-document.sql",
+  "review_correction": "Prior notes claiming InventoryReceiptAdapter already enforced warehouse ABAC were inaccurate: it checked company/active resource only. GoodsReceiptService now explicitly calls the evaluator. Replay guards now avoid re-executing prior posting or revalidating a consumed PO; warehouse/action permissions are rechecked.",
+  "static_checks": {
+    "backend_release_build": "exit 0; 6 projects; 0 warnings/errors",
+    "deferred_suite_compile": "exit 0; 0 warnings/errors; service rollback/replay/ABAC cases compiled, assertions not executed",
+    "format_verify": "solution and deferred suite both exit 0",
+    "web_typecheck_lint_build": "all exit 0; entry gzip 84.71 kB, receipt page 3.58 kB, purchasing list 1.81 kB; no chunk warning",
+    "migration_static": "exit 0; 35 migrations/163 table definitions/0 errors; Squawk skipped",
+    "fixture_static": "exit 0; 3 files/55 INSERT statements/55 of 163 tables targeted/108 not targeted/0 errors; SQL/FK/triggers/RLS not executed; no fabricated posted header seed",
+    "permission_seed": "exit 0; 485 registered keys; no new grants",
+    "workflow_guard": "exit 0; no runtime-test workflow step",
+    "traceability": "exit 0; 123 of 123 S1 IDs; 611 files scanned; not capability acceptance"
+  },
+  "remaining": "Continue AP invoice multi-line allocation, source approval/version invalidation and match/hold to AP posting/payment; service acceptance and mandatory UX-01/03/04/05 contracts, then whole-S1 SEQ-03 review before WP-10. SQL guard probes, real rollback/replay/concurrency/RLS, browser/a11y, human/legal/provider/HA/DR evidence remain pending. Forced browser-exit reconciliation remains open. S1 code_complete/runtime_tests_allowed/production remain false."
+},
 "purchase_lines_remediation": {
   "date": "2026-12-10",
   "status": "implemented_tests_pending",
@@ -279,7 +322,7 @@
   "migration_applied": false,
   "runtime_tests_run": false,
   "fixtures_loaded": false,
-  "permission_delta": "No grants added. PUR-05 match now also requires ap.invoice.view for the authoritative AP source; existing PUR permissions, SOD-09 and warehouse ABAC retained.",
+  "permission_delta": "No grants added. PUR-05 match also requires ap.invoice.view for the authoritative AP source; PUR permissions and SOD-09 retained. Earlier claim of existing warehouse ABAC was corrected and boundary enforcement added in atomic_receipt_remediation.",
   "static_checks": {
     "backend_release_build": "exit 0; 6 projects; 0 warnings/errors",
     "deferred_suite_compile": "exit 0; 0 warnings/errors; assertions not executed",
@@ -290,7 +333,7 @@
     "permission_seed": "exit 0; 485 registered keys; no wildcard/role grants",
     "traceability": "exit 0; 123 of 123 S1 IDs; 604 files scanned; not capability acceptance"
   },
-  "remaining": "Receipt still posts one source line per document; atomic multi-line receipt is not implemented. Complete AP invoice multi-line allocation and downstream match/hold to AP posting/payment, source approval invalidation/version binding, service acceptance and other mandatory UX-01/03/04/05 contracts, then whole-S1 SEQ-03 review before WP-10. Human/legal/provider/SQL/runtime/browser/production evidence remains pending."
+  "remaining": "Historical PO-line slice: subsequent atomic_receipt_remediation implements multi-line receipt documents. Complete AP invoice multi-line allocation, match/hold to AP posting/payment, source approval invalidation/version binding, service acceptance and mandatory UX-01/03/04/05 contracts, then whole-S1 SEQ-03 review before WP-10. Human/legal/provider/SQL/runtime/browser/production evidence remains pending."
 },
 "receipt_uom_remediation": {
   "date": "2026-12-10",

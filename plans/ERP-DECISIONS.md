@@ -174,3 +174,11 @@ Rà soát hiện tại phát hiện audit route/stub đã được dùng quá m�
 
 Data mẫu dùng fixture synthetic riêng trong `tests/fixtures/`, nhiều tenant/company và trạng thái hợp lệ; không lấy PII/credentials hoặc database doanh nghiệp làm seed. Chuẩn bị và kiểm tra tĩnh ngay trong coding; chỉ nạp/chạy kiểm chứng trên database local tách biệt khi toàn release đủ điều kiện verification. Không điền legal approval, provider result hoặc posted projections giả để lấp đầy bảng. Coverage phải nêu bảng có data và bảng còn trống bằng kết quả thực, không suy 53 INSERT/route count thành nghiệm thu.
 
+### 9.6 Đa ngôn ngữ bắt buộc — chỉ thị 15/12/2026
+
+Người dùng yêu cầu bổ sung vào plan đủ **Tiếng Việt, tiếng Nhật, tiếng Trung phồn thể Đài Loan, tiếng Hàn, tiếng Anh**. Chốt mã resource/config `vi`, `ja`, `zh-TW`, `ko`, `en`; mặc định `vi`. Contract chi tiết tại [EXPERIENCE §6.2](ERP-EXPERIENCE.md), yêu cầu REQ-BIZ-09 và acceptance X-06/X-15. Áp dụng UI private từ S1, kế thừa chức năng mới theo S2 → M → E → T; giữ 378 capability, membership manifest và SEQ. Dùng stack i18next/react-i18next hiện có.
+
+Phạm vi tenant/company và quyền: `ui.locale` giữ inheritance/scope tenant/company cùng quyền CFG hiện có (`cfg.value.edit`, `cfg.change.*`); dữ liệu/context/cache không trộn giữa company. Tác động kế toán: không sinh posting, không đổi currency/timezone/country pack/thuế hoặc hồi tố chứng từ; các pack VN TT99/TT133/TT58 và legal gates giữ nguyên. Ngôn ngữ Đài Loan dùng `zh-TW` riêng, không thay bằng bản giản thể; public multilingual URLs vẫn theo WEB-07.
+
+Trạng thái và bằng chứng: mới bổ sung kế hoạch; kiểm tra code tĩnh thấy chỉ có resource vi/en và allowlist vi/en. Chưa implement/verify ja/zh-TW/ko; không có xác nhận chất lượng bản dịch hoặc runtime/browser/IME evidence. WP-09 phải tính yêu cầu này trước code complete; static key/placeholder/allowlist checks trong coding, X-06/X-15 chạy tại WP-10 sau code complete toàn release. Không mở gate hoặc cấp quyền production qua amendment này.
+

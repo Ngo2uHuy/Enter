@@ -2,6 +2,7 @@ import { Menu, Rows3, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
+import { languageSchema } from '@erp/configuration-contracts';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet } from 'react-router-dom';
 import { Button, Dialog, useTheme } from '@erp/design-system';
@@ -20,7 +21,7 @@ export function AppShell({ tenantId, companyId }: { tenantId: string; companyId:
   const scope = useCompanyScope();
   const display = useQuery({
     queryKey: scope.key('display-settings'),
-    queryFn: async ({ signal }) => z.object({ density: z.enum(['comfortable', 'compact']), locale: z.enum(['vi', 'en']) }).parse(
+    queryFn: async ({ signal }) => z.object({ density: z.enum(['comfortable', 'compact']), locale: languageSchema }).parse(
       (await apiFetch<unknown>(`${scope.basePath}/me/display-settings`, { signal })).data),
     staleTime: 15_000,
     refetchInterval: 60_000,
@@ -29,7 +30,7 @@ export function AppShell({ tenantId, companyId }: { tenantId: string; companyId:
     if (display.data?.density) setDensity(display.data.density);
   }, [display.data?.density, setDensity]);
   useEffect(() => {
-    if (display.data?.locale) void i18n.changeLanguage(display.data.locale);
+    void i18n.changeLanguage(display.data?.locale ?? 'vi');
   }, [display.data?.locale, i18n]);
   const base = `/t/${encodeURIComponent(tenantId)}/c/${encodeURIComponent(companyId)}`;
 

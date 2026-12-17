@@ -20,7 +20,7 @@ public sealed partial class PurchasingStore
     public async Task<ReceiptOptionsDto?> GetReceiptOptionsAsync(Guid poId, bool lockPolicy, CancellationToken ct, Guid? poLineId = null)
         => (await GetReceiptOptionsBatchAsync(poId, new[] { poLineId }, lockPolicy, ct).ConfigureAwait(false)).FirstOrDefault();
 
-    public async Task<IReadOnlyList<ReceiptOptionsDto>> GetReceiptOptionsBatchAsync(Guid poId, IReadOnlyList<Guid?> lineIds, bool lockPolicy, CancellationToken ct)
+    public async Task<IReadOnlyList<ReceiptOptionsDto>> GetReceiptOptionsBatchAsync(Guid poId, IReadOnlyList<Guid?> lineIds, bool lockPolicy, CancellationToken ct, bool skipUnavailable = false)
     {
         var po = await GetOrderAsync(poId, ct).ConfigureAwait(false);
         if (po is null) return [];
@@ -60,7 +60,11 @@ public sealed partial class PurchasingStore
         foreach (var source in sources)
         {
             var options = grouped[source?.ItemId ?? po.ItemId].ToArray();
-            if (options.Length == 0) throw new ErpException(PlatformErrors.NotFound("receivable item/UOM"));
+            if (options.Length == 0)
+            {
+                if (skipUnavailable) continue;
+                throw new ErpException(PlatformErrors.NotFound("receivable item/UOM"));
+            }
             if (options.Length > 100) throw InvalidUom("At most 100 receipt UOMs per item.");
             result.Add(new(po, options[0].Code, options[0].Name, options[0].MinorUnit, options.Select(r => r.Uom).ToArray()) { Line = source });
         }

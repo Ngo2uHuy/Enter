@@ -284,6 +284,13 @@ export const en: DeepString<typeof vi> = {
     transferDocsTitle: 'Electronic internal transfer notes (INV-13)', transferDocsDesc: 'Linked to stock transfers with continuous numbering and idempotent retry.',
   },
   purchasing: {
+    receiptDocumentDesc: 'Select up to 100 lines from one PO, preview, then post the entire receipt in one transaction.',
+    receiptSelectedLines: 'selected lines', receiptChooseRemaining: 'Select remaining lines in this PO', receiptClearSelection: 'Clear selection',
+    receiptLineUnavailable: 'No active item/UOM policy is available for this stock receipt flow. This line cannot be selected yet.',
+    receiptStaleSelection: 'A selected line is no longer in the PO. Clear selection and review the current version.',
+    receiptPreviewRequired: 'Preview all selected lines before posting.', receiptDocumentTotal: 'Estimated GRNI total (excluding VAT)',
+    receiptPostDocument: 'Post entire receipt', receiptDocumentPosted: 'Entire receipt posted',
+    receiptDocumentLines: 'View receipt lines', receiptReturned: 'Returned',
     poEditorTitle: 'Create purchase order', poEditorDesc: 'Up to 100 lines with stable IDs. Every PO amendment requires approval again.',
     poLines: 'lines', poSourceLine: 'Source PO line', poChooseLine: 'Select PO line', poLegacy: 'Legacy',
     poNumber: 'PO number', poSupplier: 'Supplier', poChooseSupplier: 'Select supplier', poDate: 'Order date',

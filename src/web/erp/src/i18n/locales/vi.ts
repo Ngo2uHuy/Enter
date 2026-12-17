@@ -281,6 +281,13 @@ export const vi = {
     transferDocsTitle: 'Phiếu xuất kho kiêm VCNB điện tử (INV-13)', transferDocsDesc: 'Liên kết phiếu chuyển kho, số liên tục theo ký hiệu, thử lại an toàn không cấp số trùng.',
   },
   purchasing: {
+    receiptDocumentDesc: 'Chọn tối đa 100 dòng trong một PO, xem trước rồi ghi sổ toàn bộ phiếu trong một giao dịch.',
+    receiptSelectedLines: 'dòng được chọn', receiptChooseRemaining: 'Chọn dòng còn nhận trong PO này', receiptClearSelection: 'Bỏ chọn tất cả',
+    receiptLineUnavailable: 'Chưa có item/UOM policy đang hoạt động cho luồng nhận kho. Dòng này chưa thể chọn.',
+    receiptStaleSelection: 'Dòng đã chọn không còn trong PO. Bỏ chọn và xem lại phiên bản hiện tại.',
+    receiptPreviewRequired: 'Xem trước toàn bộ dòng đã chọn trước khi ghi sổ.', receiptDocumentTotal: 'Tổng GRNI dự kiến (chưa VAT)',
+    receiptPostDocument: 'Ghi sổ toàn bộ phiếu nhận', receiptDocumentPosted: 'Đã ghi sổ toàn bộ phiếu nhận',
+    receiptDocumentLines: 'Xem các dòng nhận hàng', receiptReturned: 'Đã trả',
     poEditorTitle: 'Lập đơn mua hàng', poEditorDesc: 'Tối đa 100 dòng có ID riêng. Thay đổi PO phải được duyệt lại.',
     poLines: 'dòng hàng', poSourceLine: 'Dòng PO nguồn', poChooseLine: 'Chọn dòng PO', poLegacy: 'Legacy',
     poNumber: 'Số PO', poSupplier: 'Nhà cung cấp', poChooseSupplier: 'Chọn nhà cung cấp', poDate: 'Ngày đơn mua',

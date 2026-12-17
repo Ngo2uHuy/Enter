@@ -52,6 +52,10 @@ ALTER TABLE purchasing.goods_receipt
     ADD COLUMN inventory_account_id uuid,
     ADD COLUMN grni_account_id uuid,
     ADD COLUMN account_policy_version text,
+    ADD COLUMN item_code text,
+    ADD COLUMN item_name text,
+    ADD COLUMN uom_code text,
+    ADD COLUMN base_uom_code text,
     ADD CONSTRAINT pur_gr_document_fk FOREIGN KEY (tenant_id, company_id, receipt_document_id)
         REFERENCES purchasing.goods_receipt_document (tenant_id, company_id, id),
     ADD CONSTRAINT pur_gr_doc_line_uq UNIQUE (tenant_id, company_id, receipt_document_id, document_line_no),
@@ -63,8 +67,12 @@ ALTER TABLE purchasing.goods_receipt
             AND inventory_account_id IS NULL AND grni_account_id IS NULL AND account_policy_version IS NULL)
         OR (receipt_document_id IS NOT NULL AND document_line_no IS NOT NULL AND functional_amount IS NOT NULL
             AND inventory_account_id IS NOT NULL AND grni_account_id IS NOT NULL AND account_policy_version IS NOT NULL
+            AND item_code IS NOT NULL AND item_name IS NOT NULL AND uom_code IS NOT NULL AND base_uom_code IS NOT NULL
             AND document_line_no BETWEEN 1 AND 100 AND functional_amount > 0 AND inventory_account_id <> grni_account_id
-            AND status IN ('posted', 'reversed') AND length(account_policy_version) > 0));
+            AND status IN ('posted', 'reversed') AND length(account_policy_version) > 0)),
+    ADD CONSTRAINT pur_gr_display_snapshot_ck CHECK (
+        (item_code IS NULL AND item_name IS NULL AND uom_code IS NULL AND base_uom_code IS NULL)
+        OR (item_code IS NOT NULL AND item_name IS NOT NULL AND uom_code IS NOT NULL AND base_uom_code IS NOT NULL));
 CREATE INDEX pur_gr_document_ix ON purchasing.goods_receipt (tenant_id, company_id, receipt_document_id, document_line_no);
 
 CREATE FUNCTION purchasing.guard_receipt_document_header() RETURNS trigger LANGUAGE plpgsql AS $$
@@ -87,6 +95,12 @@ CREATE FUNCTION purchasing.guard_receipt_document_line() RETURNS trigger LANGUAG
 DECLARE
     d purchasing.goods_receipt_document%ROWTYPE;
 BEGIN
+    IF TG_OP = 'UPDATE' THEN
+        IF ROW(NEW.receipt_document_id, NEW.document_line_no) IS DISTINCT FROM ROW(OLD.receipt_document_id, OLD.document_line_no) THEN
+            RAISE EXCEPTION 'pur.receipt_document.line_immutable' USING ERRCODE = 'ERB01';
+        END IF;
+        RETURN NEW;
+    END IF;
     IF NEW.receipt_document_id IS NULL THEN RETURN NEW; END IF;
     SELECT * INTO d FROM purchasing.goods_receipt_document
         WHERE tenant_id = NEW.tenant_id AND company_id = NEW.company_id AND id = NEW.receipt_document_id FOR UPDATE;
@@ -100,7 +114,7 @@ BEGIN
     RETURN NEW;
 END;
 $$;
-CREATE TRIGGER pur_gr_document_line_guard BEFORE INSERT ON purchasing.goods_receipt
+CREATE TRIGGER pur_gr_document_line_guard BEFORE INSERT OR UPDATE ON purchasing.goods_receipt
     FOR EACH ROW EXECUTE FUNCTION purchasing.guard_receipt_document_line();
 
 CREATE FUNCTION purchasing.check_receipt_document_posting() RETURNS trigger LANGUAGE plpgsql AS $$

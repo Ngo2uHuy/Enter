@@ -7,7 +7,7 @@ Ngày 10/12/2026, Asia/Saigon. Trạng thái: `implemented_tests_pending`; S1 v�
 - ID: PUR-04 / UX-02, MDM-03; liên kết INV-02 và FIN-04, PM-021. REQ-BIZ-01/04/05/07/08, REQ-EXP-01, SEQ-01/03/04.
 - Baseline: BP-02/03 (nguồn L02/B01/B06/C01 đã đối chiếu trong ERP-BUSINESS-PRACTICES), ERP-DECISIONS §7/9.4/9.5. Mức bằng chứng thay đổi này: source/static, chưa `verified_runtime`.
 - Tenant/company bắt buộc do execution scope server xác minh. Query PO dùng cả `tenant_id` và `company_id`; item/UOM dùng tenant của PO; FK receipt–PO–warehouse giữ scope hiện tại.
-- Quyền lookup/preview: `pur.receipt.post` + `pur.order.view`; post: `pur.receipt.post`, SOD-09 và warehouse ABAC hiện có ở Inventory. UI lấy kho với `fnd.warehouse.view`. Không thêm grant hay nới quyền.
+- Quyền lookup/preview: `pur.receipt.post` + `pur.order.view`; post: `pur.receipt.post`, SOD-09. Nhận định ABAC đã có trong Inventory adapter ở record cũ chưa chính xác; [atomic receipt](S1-WP09-ATOMIC-RECEIPTS.md) bổ sung evaluator tại boundary. UI lấy kho với `fnd.warehouse.view`. Không thêm grant hay nới quyền.
 
 ## Hợp đồng và hành vi
 

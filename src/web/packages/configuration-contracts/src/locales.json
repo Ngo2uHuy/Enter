@@ -1,0 +1,7 @@
+{
+  "vi": { "label": "Tiếng Việt", "format": "vi-VN", "aliases": ["vi-VN"] },
+  "ja": { "label": "日本語", "format": "ja-JP", "aliases": ["ja-JP"] },
+  "zh-TW": { "label": "繁體中文（台灣）", "format": "zh-TW", "aliases": [] },
+  "ko": { "label": "한국어", "format": "ko-KR", "aliases": ["ko-KR"] },
+  "en": { "label": "English", "format": "en-US", "aliases": ["en-US"] }
+}

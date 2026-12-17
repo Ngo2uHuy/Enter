@@ -15,6 +15,7 @@ public enum ConfigScopeType
 public sealed record ConfigKey<T>(string Key, int SchemaVersion, T DefaultValue, IReadOnlySet<ConfigScopeType> AllowedScopes, bool Sensitive)
 {
     public Func<T, bool> Validator { get; init; } = static _ => true;
+    public Func<T, T> Normalize { get; init; } = static value => value;
 }
 
 public sealed record ConfigRevisionInfo(string Key, ConfigScopeType ScopeType, Guid ScopeRef, long Revision, string Status, string Checksum);

@@ -7,7 +7,7 @@ import { useCompanyScope } from '../session/CompanyScope';
 import { useIdempotencyKey } from '../api/idempotency';
 import { isApiError } from '../api/problem';
 import { IamMutationError } from '../identity/IdentityShared';
-import { approvePurchaseOrder, approveRequisition, listGoodsReceipts, listPurchaseOrders, listRequisitions, type PurchaseOrderDto, type PurchaseRequisitionDto } from './api';
+import { approvePurchaseOrder, approveRequisition, listGoodsReceipts, listReceiptDocuments, listPurchaseOrders, listRequisitions, type PurchaseOrderDto, type PurchaseRequisitionDto } from './api';
 
 export function RequisitionsPage() {
   const { t } = useTranslation();
@@ -55,13 +55,20 @@ export function GoodsReceiptsPage() {
   const { t } = useTranslation();
   const scope = useCompanyScope();
   const base = companyBasePath(scope.tenantId, scope.companyId);
-  const q = useQuery({ queryKey: scope.key('pur', 'receipts'), queryFn: ({ signal }) => listGoodsReceipts(base, signal), enabled: scope.can('pur.receipt.view') });
+  const q = useQuery({ queryKey: scope.key('pur', 'receipts', 'standalone'), queryFn: ({ signal }) => listGoodsReceipts(base, signal, true), enabled: scope.can('pur.receipt.view') });
+  const documents = useQuery({ queryKey: scope.key('pur', 'receipt-documents'), queryFn: ({ signal }) => listReceiptDocuments(base, signal), enabled: scope.can('pur.receipt.view') });
   if (!scope.can('pur.receipt.view')) return <PermissionDeniedState />;
   return <section className="mx-auto mt-3 max-w-6xl space-y-5">
     <div><h1 className="text-2xl font-semibold tracking-tight">{t('purchasing.receiptsTitle')}</h1><p className="mt-1 text-sm text-fg-muted">{t('purchasing.receiptsDesc')}</p></div>
+    {documents.isPending ? <LoadingState /> : documents.isError ? <ErrorState problem={isApiError(documents.error) ? documents.error.toProblem() : null} onRetry={() => void documents.refetch()} />
+      : documents.data.items.length ? <div className="divide-y divide-line rounded-surface border border-line bg-surface">{documents.data.items.map((d) => <article key={d.id} className="space-y-2 p-4">
+        <h2 className="font-medium">{d.receiptNo} ({d.status}) · {d.lines.length} {t('purchasing.poLines')}</h2>
+        <p className="text-sm">{d.receiptDate} · {d.totalAmount} {d.currencyCode}</p>
+        <details><summary className="cursor-pointer text-sm">{t('purchasing.receiptDocumentLines')}</summary>{d.lines.map((line) => <p key={line.id} className="mt-1 text-xs text-fg-muted">#{line.documentLineNo} · {line.itemCode} — {line.itemName} · {line.receivedQuantity} {line.uomCode} × {line.conversionFactor} = {line.quantity} {line.baseUomCode} · {line.returnedQty} {line.baseUomCode} ({t('purchasing.receiptReturned')})</p>)}</details>
+      </article>)}</div> : null}
     {q.isPending ? <LoadingState /> : q.isError ? <ErrorState problem={isApiError(q.error) ? q.error.toProblem() : null} onRetry={() => void q.refetch()} />
       : q.data.items.length ? <div className="divide-y divide-line rounded-surface border border-line bg-surface">{q.data.items.map((x) => <article key={x.id} className="p-4">
         <h2 className="font-medium">{x.receiptNo} ({x.status})</h2><p className="text-xs text-fg-muted">{x.receiptDate} · Qty {x.quantity} (Ret {x.returnedQty}) · UnitCost {x.unitCost}</p>
-      </article>)}</div> : <EmptyState title={t('purchasing.empty')} />}
+      </article>)}</div> : !documents.data?.items.length && !documents.isPending && !documents.isError ? <EmptyState title={t('purchasing.empty')} /> : null}
   </section>;
 }

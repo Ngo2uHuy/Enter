@@ -109,6 +109,24 @@ Locale mặc định vi-VN: dấu thập phân “,”, phân cách nghìn “.�
 
 Externalize toàn bộ string (không hardcode trong component/server message); ICU MessageFormat cho plural/select; workflow dịch (extract → dịch/duyệt → kiểm tra thiếu key trong CI); fallback theo chuỗi locale rồi en/vi mặc định, key thiếu được log, không hiển thị key thô cho người dùng; chuỗi pháp lý/biểu mẫu do owner duyệt.
 
+**Bổ sung theo yêu cầu người dùng 15/12/2026 — REQ-BIZ-09, S1 và các release kế tiếp:**
+
+| Ngôn ngữ | Mã resource/config `ui.locale` | Locale định dạng | Nhãn lựa chọn |
+|---|---|---|---|
+| Tiếng Việt (mặc định) | `vi` | `vi-VN` | Tiếng Việt |
+| Tiếng Nhật | `ja` | `ja-JP` | 日本語 |
+| Tiếng Trung phồn thể — Đài Loan | `zh-TW` | `zh-TW` | 繁體中文（台灣） |
+| Tiếng Hàn | `ko` | `ko-KR` | 한국어 |
+| Tiếng Anh | `en` | `en-US` | English |
+
+- **Phạm vi dịch:** toàn bộ chuỗi giao diện của capability trong release: app shell, menu/module, route title, breadcrumb, workspace, form/grid, nút, tooltip/help, dialog, validation/error theo mã lỗi ổn định, trạng thái nghiệp vụ, loading/empty/conflict/recovery và nhãn accessibility. Không chỉ dịch menu; không hiển thị enum kỹ thuật thay nhãn đã dịch. Nội dung nghiệp vụ do người dùng nhập giữ nguyên, không tự động dịch tên đối tác/chứng từ. Nhãn export và template có hỗ trợ bản dịch phải chỉ rõ locale/version; biểu mẫu pháp lý tuân §6.3 và owner duyệt, không tự dịch thay bản pháp lý VN.
+- **Resource và fallback:** dùng i18next/react-i18next hiện có, một registry locale dùng chung cho UI/config validation; không thêm dependency để thay stack. Đủ cùng key và placeholder/plural/select cho cả 5 ngôn ngữ; thêm/sửa key phải cập nhật cả 5. Locale không phải `vi` fallback `en → vi`; `vi` fallback `en`. `zh-TW` dùng bản phồn thể Đài Loan riêng, không fallback sang `zh-CN`/bản giản thể. Fallback chỉ bảo vệ lỗi thiếu resource lúc chạy, không được dùng để báo hoàn tất bản dịch còn thiếu. Không log dữ liệu nhập/PII trong báo cáo thiếu key.
+- **Lựa chọn và cấu hình:** `ui.locale` tiếp tục có default `vi`, allowlist đúng 5 mã ở bảng; API/server validation, schema client và danh sách lựa chọn phải đồng bộ. Alias hiển thị/đầu vào trình duyệt `vi-VN`, `ja-JP`, `ko-KR`, `en-US` được chuẩn hóa về mã config tương ứng trước validation; mã ngoài allowlist không được lưu. Cấu hình bền vững giữ tenant/company scope, inheritance, quyền `cfg.value.edit` và quy trình `cfg.change.*` hiện có; không thêm quyền hoặc preference scope ngầm. Chuyển company lấy locale cấu hình của company đích, không dùng nhầm cache của company trước. `html.lang`, tiêu đề trang và nhãn accessibility phản ánh locale đang dùng.
+- **Định dạng và nhập liệu:** dùng locale định dạng trong bảng cho lớp `Intl` dùng chung; các component số/ngày/tiền và DecimalInput phải nhận cùng locale, không còn nhánh chỉ phân biệt vi/en. Đổi ngôn ngữ giữ nguyên decimal string, ngày ISO, currency, timezone/IANA và dữ liệu draft; không đổi currency thành JPY/TWD/KRW theo ngôn ngữ. Khi đang sửa số, chuyển locale phải giữ giá trị hợp lệ hoặc yêu cầu hoàn tất nhập trước; không parse lại text cũ bằng dấu phân cách mới. Font Unicode có fallback Việt/Nhật/phồn thể/Hàn; shortcut/grid không chặn IME composition (Telex/VNI, Japanese, Traditional Chinese, Korean).
+- **Thứ tự và bằng chứng:** hoàn thiện bộ 5 locale trong remediation S1 trước khai báo code complete; S2/M/E/T kế thừa cho đúng capability của release. Static CI kiểm tra key/placeholder coverage và locale allowlist trong coding; runtime/browser/IME/a11y/formatting chỉ chạy ở WP-10 sau code complete toàn release theo SEQ-01. Mapping: REQ-BIZ-09 → UXD-01/02/03/05/09/10, CFG-01/02/03/07/08 → X-06/X-15. Không thêm country pack Nhật/Đài Loan/Hàn hoặc đổi posting matrix bằng yêu cầu ngôn ngữ này.
+
+Trạng thái quan sát 15/12/2026: code hiện có resource `vi`/`en`, route title và config validation còn giới hạn hai ngôn ngữ; `ja`/`zh-TW`/`ko` **planned, chưa implement/verify**. Cập nhật plan không là bằng chứng S1 code complete hoặc gate pass; việc duyệt chất lượng bản dịch vẫn cần evidence ở verification.
+
 ### 6.3 In ấn chứng từ Việt Nam
 
 Phiếu thu/chi, phiếu nhập/xuất kho, bản thể hiện hóa đơn điện tử, sổ sách (tham chiếu DOC-02, FIN-17): khổ A4/A5, font Unicode nhúng trong PDF, ô chữ ký đúng mẫu theo loại chứng từ, số tiền bằng chữ, render PDF phía server từ template có version (lưu template version trên chứng từ đã phát hành; đổi template không đổi bản đã phát hành). Bản thể hiện HĐĐT không thay file XML hợp lệ của cơ quan thuế (TAX-12). Mẫu biểu do chuyên gia kế toán/thuế duyệt theo legal register. Check: X-15.

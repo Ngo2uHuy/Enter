@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { languageOptions } from '@erp/configuration-contracts';
 import { Button, ConfirmDialog, DecimalInput, Dialog, EmptyState, ErrorState, Field, Input, LoadingState, Notice, PermissionDeniedState, Select, cn, formatDate, formatDecimal } from '@erp/design-system';
 import { useIdempotencyKey } from '../api/idempotency';
 import { isApiError, isConflictError, isUncertainMutationOutcome as uncertain } from '../api/problem';
@@ -60,7 +61,7 @@ function ValueFields({ value, configKey, onChange, disabled }: { value: ConfigVa
   </Field>;
   const options = configKey === 'ui.density'
     ? [{ value: 'comfortable', label: t('configuration.comfortable') }, { value: 'compact', label: t('configuration.compact') }]
-    : [{ value: 'vi', label: 'Tiếng Việt' }, { value: 'en', label: 'English' }];
+    : languageOptions;
   return <Field label={t('configuration.value')}><Select options={options} value={value} disabled={disabled} onChange={(event) => onChange(event.target.value)} /></Field>;
 }
 

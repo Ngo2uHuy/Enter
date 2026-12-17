@@ -22,8 +22,8 @@ public sealed partial class GoodsReceiptService(ITransactionRunner tx, IPurchasi
     IReceiptAccounting accounting, IInventoryReceiptPort inventory, IPostingService posting, IOutboxWriter outbox,
     IAbacScopeEvaluator abac)
 {
-    public Task<IReadOnlyList<GoodsReceiptDto>> ListAsync(int limit, CancellationToken ct)
-        => tx.ReadAsync(async c => { PurUtil.RequireCompany(scopes); await perms.RequireAsync(PurchasingPermissions.ReceiptView, c).ConfigureAwait(false); return await store.ListReceiptsAsync(Math.Clamp(limit, 1, 100), c, await abac.GetAllowedWarehouseIdsAsync(c).ConfigureAwait(false)).ConfigureAwait(false); }, ct);
+    public Task<IReadOnlyList<GoodsReceiptDto>> ListAsync(int limit, CancellationToken ct, bool standalone = false)
+        => tx.ReadAsync(async c => { PurUtil.RequireCompany(scopes); await perms.RequireAsync(PurchasingPermissions.ReceiptView, c).ConfigureAwait(false); return await store.ListReceiptsAsync(Math.Clamp(limit, 1, 100), c, await abac.GetAllowedWarehouseIdsAsync(c).ConfigureAwait(false), standalone).ConfigureAwait(false); }, ct);
 
     public Task<IReadOnlyList<PurchaseOrderDto>> ListReceivableAsync(string? search, int limit, CancellationToken ct0)
         => tx.ReadAsync(async ct =>
@@ -75,6 +75,7 @@ public sealed partial class GoodsReceiptService(ITransactionRunner tx, IPurchasi
                 await abac.RequireWarehouseAccessAsync(previous.WarehouseId, ct).ConfigureAwait(false);
                 return previous;
             }
+            await RequireActiveReceiptWarehouseAsync(whId, ct).ConfigureAwait(false);
             var actor = scopes.Current.RequiredUser.Value;
             var options = await OptionsCoreAsync(poId, false, ct, poLineId).ConfigureAwait(false);
             var po = options.Order;
@@ -103,7 +104,11 @@ public sealed partial class GoodsReceiptService(ITransactionRunner tx, IPurchasi
                 QuantityScale = preview.Uom.QuantityScale,
                 BaseQuantityScale = preview.Uom.BaseQuantityScale,
                 UomPolicyVersion = preview.Uom.PolicyVersion,
-                PoLineId = source?.Id
+                PoLineId = source?.Id,
+                ItemCode = source?.ItemCode ?? options.ItemCode,
+                ItemName = source?.ItemName ?? options.ItemName,
+                UomCode = preview.Uom.UomCode,
+                BaseUomCode = preview.Uom.BaseUomCode
             };
             await store.InsertReceiptAsync(dto, qty, uc, ct).ConfigureAwait(false);
             var nextRec = curRec + qty;

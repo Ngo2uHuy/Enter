@@ -5,7 +5,8 @@ using Erp.Core.Modules.Payables.Application;
 
 namespace Erp.Api.Modules.Payables;
 
-public sealed record CreateApInvoiceRequest(Guid LedgerId, Guid PartyId, string SupplierInvoiceNo, DateOnly InvoiceDate, DateOnly DueDate, string CurrencyCode, string ExchangeRate, string SubtotalAmount, string TaxAmount, string MatchStatus);
+public sealed record CreateApInvoiceRequest(Guid LedgerId, Guid PartyId, string SupplierInvoiceNo, DateOnly InvoiceDate, DateOnly DueDate, string CurrencyCode, string ExchangeRate, string SubtotalAmount, string TaxAmount, string MatchStatus,
+    IReadOnlyList<Erp.Core.Modules.Payables.Contracts.SupplierInvoiceLineInput>? Lines = null);
 public sealed record CreatePrepaymentRequest(Guid LedgerId, Guid PartyId, DateOnly PrepaymentDate, string CurrencyCode, string Amount);
 public sealed record ApplyPrepaymentRequest(Guid InvoiceId, string Amount);
 public sealed record CreateAdvanceRequest(Guid LedgerId, Guid EmployeeUserId, DateOnly AdvanceDate, DateOnly DueDate, string CurrencyCode, string Amount, string Purpose);
@@ -23,9 +24,13 @@ public static class PayablesEndpoints
         var g = company.MapGroup("/payables").WithTags("Payables");
         g.MapGet("/invoices", async (ApInvoiceService h, Guid? partyId, int? limit, CancellationToken ct) =>
             TypedResults.Ok(new { items = await h.ListInvoicesAsync(partyId, limit ?? 50, ct).ConfigureAwait(false) })).WithName("ListApInvoices");
+        g.MapGet("/invoices/{id:guid}", async (HttpContext http, ApInvoiceService h, Guid id, CancellationToken ct) =>
+        {
+            var r = await h.GetInvoiceAsync(id, ct).ConfigureAwait(false); http.Response.SetETag(r.Version); return TypedResults.Ok(r);
+        }).WithName("GetApInvoice");
         g.MapPost("/invoices", async (HttpContext http, ApInvoiceService h, CreateApInvoiceRequest b, CancellationToken ct) =>
         {
-            var r = await h.CreateInvoiceAsync(b.LedgerId, b.PartyId, b.SupplierInvoiceNo, b.InvoiceDate, b.DueDate, b.CurrencyCode, b.ExchangeRate, b.SubtotalAmount, b.TaxAmount, b.MatchStatus, ct).ConfigureAwait(false);
+            var r = await h.CreateInvoiceAsync(b.LedgerId, b.PartyId, b.SupplierInvoiceNo, b.InvoiceDate, b.DueDate, b.CurrencyCode, b.ExchangeRate, b.SubtotalAmount, b.TaxAmount, b.MatchStatus, ct, b.Lines).ConfigureAwait(false);
             http.Response.SetETag(r.Version);
             return TypedResults.Created($"{http.Request.Path}/{r.Id:D}", r);
         }).WithName("CreateApInvoice").RequireIdempotency("ap.invoice.create").WithEntityVersion();
@@ -35,6 +40,11 @@ public static class PayablesEndpoints
             http.Response.SetETag(r.Version);
             return TypedResults.Ok(r);
         }).WithName("PostApInvoice").RequireIdempotency("ap.invoice.post").WithEntityVersion(true);
+        g.MapPost("/invoices/{id:guid}/cancel", async (HttpContext http, ApInvoiceService h, Guid id, IamReasonRequest b, CancellationToken ct) =>
+        {
+            var r = await h.CancelInvoiceAsync(id, http.Request.RequireIfMatch(), b.Reason, ct).ConfigureAwait(false);
+            http.Response.SetETag(r.Version); return TypedResults.Ok(r);
+        }).WithName("CancelApInvoice").RequireIdempotency("ap.invoice.cancel").WithEntityVersion(true);
         g.MapPost("/invoices/{id:guid}/hold", async (HttpContext http, ApInvoiceService h, Guid id, IamReasonRequest b, CancellationToken ct) =>
         {
             var r = await h.SetHoldAsync(id, http.Request.RequireIfMatch(), true, b.Reason, ct).ConfigureAwait(false);

@@ -22,7 +22,7 @@ Ngày 10/12/2026, Asia/Saigon. Trạng thái: `implemented_tests_pending`; S1 v�
 
 Route mới: `/purchasing/orders/new` và `/purchasing/orders/:orderId/edit`, cùng list có line details/link. Editor giữ decimal strings, thêm/xóa dòng, hiện base UOM và tổng đã lưu, lỗi/pending/unknown; retry giữ intent/key, DirtyGuard bảo vệ điều hướng. UI receipt chọn dòng trước UOM/preview. UI matching chọn dòng, lọc receipt đúng nguồn và khóa dữ liệu khi kết quả mutation chưa rõ.
 
-Quyền server: create/view/amend/approve dùng permission PUR-03 hiện có; approval chặn maker và state khác `submitted`. Receipt lookup/preview cần `pur.order.view` + `pur.receipt.post`; post giữ `pur.receipt.post`, SOD-09 và warehouse ABAC hiện có. Matching cần `pur.invoice.match` + **`ap.invoice.view`** để đọc nguồn hóa đơn; không tự cấp thêm grant. Mất quyền/scope fail-closed theo error contract hiện tại.
+Quyền server: create/view/amend/approve dùng permission PUR-03 hiện có; approval chặn maker và state khác `submitted`. Receipt lookup/preview cần `pur.order.view` + `pur.receipt.post`; post dùng `pur.receipt.post`, SOD-09. Nhận định warehouse ABAC “đã có” ở record ban đầu chưa đúng với inventory adapter; [bước atomic receipt](S1-WP09-ATOMIC-RECEIPTS.md) đã bổ sung evaluator tại biên ghi/replay/list/get. Matching cần `pur.invoice.match` + **`ap.invoice.view`** để đọc nguồn hóa đơn; không tự cấp thêm grant. Mất quyền/scope fail-closed theo error contract hiện tại.
 
 ## Sửa nguồn hóa đơn và precision
 
@@ -58,3 +58,5 @@ Kết quả lệnh cuối task ghi tại `release-state.json` → WP-09 → `pur
 | `node tools/harness/traceability.mjs --release S1 --require-complete` | Exit 0; 123/123 IDs, 604 source files; không phải capability acceptance. |
 
 **Còn thiếu:** receipt hiện ghi một dòng nguồn mỗi chứng từ, chưa chọn/post nhiều dòng trong một receipt nguyên tử. Matching theo dòng chưa hoàn tất phân bổ hóa đơn AP nhiều dòng và liên kết match/hold → AP posting/payment; cần tiếp tục implement/đối chiếu, không chỉ chờ runtime test. Tiếp tục service acceptance và các khoảng trống UX-01/03/04/05, rà toàn bộ 123 ID S1 theo SEQ-03 rồi mới WP-10. Human usability, legal/country-pack/vendor/production gates vẫn pending; không thu nhỏ scope hoặc báo S1 code complete.
+
+Cập nhật tiếp 10/12: [atomic receipt nhiều dòng](S1-WP09-ATOMIC-RECEIPTS.md) đã implement phần còn thiếu về nhiều dòng; các snapshot static trong bảng trên thuộc bước PO-lines trước đó. AP/matching, service acceptance và evidence release vẫn pending.

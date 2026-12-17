@@ -10,7 +10,8 @@ public interface ITreasuryStore
     Task UpdateAccountAsync(CashAccountDto a, CancellationToken ct);
     Task<IReadOnlyList<CashPaymentDto>> ListPaymentsAsync(string? state, int limit, CancellationToken ct);
     Task<CashPaymentDto?> GetPaymentAsync(Guid id, CancellationToken ct);
-    Task<bool> IsApInvoiceHeldAsync(Guid apInvoiceId, CancellationToken ct);
+    // Locks match sources before the scoped invoice, retaining both until transaction completion.
+    Task<ApInvoicePaymentEligibility?> GetApInvoiceForPaymentAsync(Guid apInvoiceId, CancellationToken ct);
     Task InsertPaymentAsync(CashPaymentDto p, decimal amt, CancellationToken ct);
     Task UpdatePaymentAsync(CashPaymentDto p, CancellationToken ct);
     Task<IReadOnlyList<CashTransferDto>> ListTransfersAsync(int limit, CancellationToken ct);
@@ -28,3 +29,6 @@ public interface ITreasuryStore
     Task InsertLoanAsync(BankLoanDto l, decimal principal, decimal rate, CancellationToken ct);
     Task UpdateLoanAsync(BankLoanDto l, decimal outstanding, CancellationToken ct);
 }
+
+public sealed record ApInvoicePaymentEligibility(Guid LedgerId, Guid PartyId, string CurrencyCode,
+    string State, Guid? JournalId, bool IsHeld, decimal OpenAmount, bool MatchReady);
