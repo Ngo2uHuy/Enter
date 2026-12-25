@@ -24,6 +24,9 @@ public sealed class BffOptions
     public string StepUpAcrValue { get; set; } = "urn:erp:loa:mfa";
 
     public string[] MfaAcrValues { get; set; } = ["urn:erp:loa:mfa", "mfa", "2"];
+
+    /// <summary>Chỉ dùng khi chạy thử cục bộ qua HTTP trên loopback; mặc định false (production luôn bắt buộc HTTPS).</summary>
+    public bool AllowHttpMetadataInDevelopment { get; set; }
 }
 
 /// <summary>
@@ -43,13 +46,14 @@ public static class BffAuthentication
         new SessionLifetime(bff.SessionIdleMinutes, bff.SessionAbsoluteHours).Validate();
         services.AddSingleton(bff);
         services.AddSingleton<BackchannelLogoutValidator>();
-        services
+        var devHttp = bff.AllowHttpMetadataInDevelopment;
+        var authBuilder = services
             .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
             .AddCookie(options =>
             {
-                options.Cookie.Name = CookieName;
+                options.Cookie.Name = devHttp ? "erp-session-dev" : CookieName;
                 options.Cookie.HttpOnly = true;
-                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+                options.Cookie.SecurePolicy = devHttp ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
                 options.Cookie.SameSite = SameSiteMode.Lax;
                 options.Cookie.Path = "/";
                 options.ExpireTimeSpan = TimeSpan.FromMinutes(bff.SessionIdleMinutes);
@@ -93,8 +97,11 @@ public static class BffAuthentication
                 };
                 options.Events.OnRedirectToLogin = context => WriteProblemAsync(context.HttpContext, StatusCodes.Status401Unauthorized, "iam.session.required", "Cần đăng nhập.");
                 options.Events.OnRedirectToAccessDenied = context => WriteProblemAsync(context.HttpContext, StatusCodes.Status403Forbidden, "iam.access.denied", "Không có quyền.");
-            })
-            .AddOpenIdConnect(OidcScheme, options =>
+            });
+
+        if (!string.IsNullOrWhiteSpace(bff.Authority) && !string.IsNullOrWhiteSpace(bff.ClientId))
+        {
+            authBuilder.AddOpenIdConnect(OidcScheme, options =>
             {
                 options.Authority = bff.Authority;
                 options.ClientId = bff.ClientId;
@@ -104,7 +111,7 @@ public static class BffAuthentication
                 options.SaveTokens = false;
                 options.MapInboundClaims = false;
                 options.GetClaimsFromUserInfoEndpoint = true;
-                options.RequireHttpsMetadata = true;
+                options.RequireHttpsMetadata = !devHttp;
                 options.CallbackPath = "/bff/signin-oidc";
                 options.SignedOutCallbackPath = "/bff/signout-callback-oidc";
                 options.Scope.Clear();
@@ -112,8 +119,14 @@ public static class BffAuthentication
                 options.Scope.Add("profile");
                 options.Scope.Add("email");
                 options.TokenValidationParameters.NameClaimType = "name";
-                options.CorrelationCookie.SecurePolicy = CookieSecurePolicy.Always;
-                options.NonceCookie.SecurePolicy = CookieSecurePolicy.Always;
+                options.CorrelationCookie.SecurePolicy = devHttp ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+                options.NonceCookie.SecurePolicy = devHttp ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
+                if (devHttp)
+                {
+                    options.ResponseMode = "query";
+                    options.CorrelationCookie.SameSite = SameSiteMode.Lax;
+                    options.NonceCookie.SameSite = SameSiteMode.Lax;
+                }
                 options.Events.OnRedirectToIdentityProvider = context =>
                 {
                     if (context.Properties.Items.ContainsKey("erp_step_up"))
@@ -124,6 +137,7 @@ public static class BffAuthentication
                     return Task.CompletedTask;
                 };
             });
+        }
         services.AddAuthorization();
         return services;
     }
@@ -156,16 +170,24 @@ public static class BffAuthentication
     {
         var bff = app.MapGroup("/bff").WithTags("BFF");
 
-        bff.MapGet("/login", (string? returnUrl) =>
+        bff.MapGet("/login", (HttpContext http, BffOptions options, string? returnUrl) =>
             {
+                if (string.IsNullOrWhiteSpace(options.Authority) || string.IsNullOrWhiteSpace(options.ClientId))
+                {
+                    return Results.Problem(ProblemResults.Create(http, StatusCodes.Status503ServiceUnavailable, "iam.oidc.not_configured", "OIDC/Keycloak chưa được cấu hình (thiếu Bff:Authority hoặc Bff:ClientId)."));
+                }
                 var target = IsLocalPath(returnUrl) ? returnUrl! : "/";
                 return Results.Challenge(new AuthenticationProperties { RedirectUri = target }, [OidcScheme]);
             })
             .AllowAnonymous()
             .ExcludeFromDescription();
 
-        bff.MapGet("/step-up", (string? returnUrl) =>
+        bff.MapGet("/step-up", (HttpContext http, BffOptions options, string? returnUrl) =>
             {
+                if (string.IsNullOrWhiteSpace(options.Authority) || string.IsNullOrWhiteSpace(options.ClientId))
+                {
+                    return Results.Problem(ProblemResults.Create(http, StatusCodes.Status503ServiceUnavailable, "iam.oidc.not_configured", "OIDC/Keycloak chưa được cấu hình (thiếu Bff:Authority hoặc Bff:ClientId)."));
+                }
                 var target = IsLocalPath(returnUrl) ? returnUrl! : "/";
                 var props = new AuthenticationProperties { RedirectUri = target };
                 props.Items["erp_step_up"] = "1";

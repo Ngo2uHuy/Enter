@@ -3,10 +3,10 @@ import { apiFetch } from '../api/http';
 import { ApiError, isApiError } from '../api/problem';
 
 const int = z.number().int().nonnegative().refine(Number.isSafeInteger);
-const inv = z.object({ id: z.string().uuid(), partyId: z.string().uuid(), invoiceNumber: z.string().nullable(), invoiceDate: z.string(), dueDate: z.string(), currencyCode: z.string(), totalAmount: z.string(), openAmount: z.string(), state: z.string(), version: int });
-const rcpt = z.object({ id: z.string().uuid(), partyId: z.string().uuid(), receiptDate: z.string(), currencyCode: z.string(), amount: z.string(), unappliedAmount: z.string(), state: z.string(), version: int });
-const note = z.object({ id: z.string().uuid(), originalInvoiceId: z.string().uuid(), noteKind: z.string(), noteDate: z.string(), amount: z.string(), taxAmount: z.string(), reason: z.string(), state: z.string(), version: int });
-const aging = z.object({ partyId: z.string().uuid(), current: z.string(), days1To30: z.string(), days31To60: z.string(), days61To90: z.string(), over90: z.string(), totalOpen: z.string() });
+const inv = z.object({ id: z.guid(), partyId: z.guid(), invoiceNumber: z.string().nullable(), invoiceDate: z.string(), dueDate: z.string(), currencyCode: z.string(), totalAmount: z.string(), openAmount: z.string(), state: z.string(), version: int });
+const rcpt = z.object({ id: z.guid(), partyId: z.guid(), receiptDate: z.string(), currencyCode: z.string(), amount: z.string(), unappliedAmount: z.string(), state: z.string(), version: int });
+const note = z.object({ id: z.guid(), originalInvoiceId: z.guid(), noteKind: z.string(), noteDate: z.string(), amount: z.string(), taxAmount: z.string(), reason: z.string(), state: z.string(), version: int });
+const aging = z.object({ partyId: z.guid(), current: z.string(), days1To30: z.string(), days31To60: z.string(), days61To90: z.string(), over90: z.string(), totalOpen: z.string() });
 
 export type ArInvoiceDto = z.infer<typeof inv>;
 

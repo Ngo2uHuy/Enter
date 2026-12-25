@@ -10,25 +10,25 @@
   --ds-space-6: 24px;
   --ds-space-8: 32px;
 
-  --ds-radius-control: 6px;
-  --ds-radius-surface: 8px;
-  --ds-motion-fast: 120ms;
+  --ds-radius-control: 8px;
+  --ds-radius-surface: 12px;
+  --ds-motion-fast: 140ms;
 
   --ds-row-height: 44px;
   --ds-control-height: 36px;
 
-  --ds-bg: #f8fafc;
+  --ds-bg: #f4f6fa;
   --ds-surface: #ffffff;
   --ds-surface-muted: #f1f5f9;
   --ds-text: #0f172a;
   --ds-text-muted: #475569;
-  --ds-border: #cbd5e1;
-  --ds-border-strong: #64748b; /* ranh giới control cần contrast (WCAG 1.4.11) */
+  --ds-border: #e2e8f0;
+  --ds-border-strong: #94a3b8; /* ranh giới control cần contrast (WCAG 1.4.11) */
 
-  --ds-accent: #1e40af;
-  --ds-accent-hover: #1e3a8a;
+  --ds-accent: #1d4ed8;
+  --ds-accent-hover: #1e40af;
   --ds-accent-fg: #ffffff;
-  --ds-accent-soft: #eff4ff;
+  --ds-accent-soft: #eff6ff;
   --ds-focus: #2563eb;
 
   --ds-success-fg: #15803d; --ds-success-bg: #f0fdf4; --ds-success-border: #bbf7d0;
@@ -77,7 +77,34 @@
   :root { --ds-motion-fast: 0ms; }
 }
 
-html { font-family: var(--ds-font-sans); font-size: 14px; line-height: 1.5; background: var(--ds-bg); color: var(--ds-text); }
+html { font-family: var(--ds-font-sans); font-size: 14px; line-height: 1.5; background: var(--ds-bg); color: var(--ds-text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body { margin: 0; }
 :focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
 .ds-num { font-variant-numeric: tabular-nums; text-align: right; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--ds-border-strong); border-radius: 9999px; opacity: 0.5; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media print {
+  body * { visibility: hidden !important; }
+  .erp-print-sheet, .erp-print-sheet * { visibility: visible !important; }
+  .erp-no-print { display: none !important; }
+  .erp-print-overlay {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .erp-print-dialog { max-width: none !important; }
+  .erp-print-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    max-width: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 12mm !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}

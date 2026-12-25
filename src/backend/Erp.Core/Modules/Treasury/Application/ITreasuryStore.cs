@@ -10,8 +10,9 @@ public interface ITreasuryStore
     Task UpdateAccountAsync(CashAccountDto a, CancellationToken ct);
     Task<IReadOnlyList<CashPaymentDto>> ListPaymentsAsync(string? state, int limit, CancellationToken ct);
     Task<CashPaymentDto?> GetPaymentAsync(Guid id, CancellationToken ct);
-    // Locks match sources before the scoped invoice, retaining both until transaction completion.
-    Task<ApInvoicePaymentEligibility?> GetApInvoiceForPaymentAsync(Guid apInvoiceId, CancellationToken ct);
+    // Locks match sources before the scoped invoice, retaining both until transaction completion, and computes reserved amount across other pending payments.
+    Task<ApInvoicePaymentEligibility?> GetApInvoiceForPaymentAsync(Guid apInvoiceId, Guid? excludePaymentId, CancellationToken ct);
+    Task ReduceApInvoiceOpenAmountAsync(Guid apInvoiceId, decimal amount, CancellationToken ct);
     Task InsertPaymentAsync(CashPaymentDto p, decimal amt, CancellationToken ct);
     Task UpdatePaymentAsync(CashPaymentDto p, CancellationToken ct);
     Task<IReadOnlyList<CashTransferDto>> ListTransfersAsync(int limit, CancellationToken ct);
@@ -31,4 +32,7 @@ public interface ITreasuryStore
 }
 
 public sealed record ApInvoicePaymentEligibility(Guid LedgerId, Guid PartyId, string CurrencyCode,
-    string State, Guid? JournalId, bool IsHeld, decimal OpenAmount, bool MatchReady);
+    string State, Guid? JournalId, bool IsHeld, decimal OpenAmount, bool MatchReady, decimal ReservedAmount = 0m)
+{
+    public decimal AvailableAmount => OpenAmount - ReservedAmount;
+}

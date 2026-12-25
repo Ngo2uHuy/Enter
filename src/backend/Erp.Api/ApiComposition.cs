@@ -15,9 +15,28 @@ using Erp.Api.Modules.Sales;
 using Erp.Api.Modules.Tax;
 using Erp.Api.Modules.Treasury;
 using Erp.Api.Modules.Workflow;
+using Erp.Api.Modules.Crm;
+using Erp.Api.Modules.Payroll;
+using Erp.Api.Modules.Analytics;
+using Erp.Api.Modules.WebCms;
+using Erp.Api.Modules.MidMarketExtensions;
+using Erp.Api.Modules.SupplyManufacturing;
+using Erp.Api.Modules.BudgetCostingHrm;
+using Erp.Api.Modules.ProjectServiceRetail;
+using Erp.Api.Modules.EnterpriseGroup;
+using Erp.Api.Modules.EnterpriseExtensions;
+using Erp.Api.Modules.GlobalTier;
+using Erp.Api.Modules.VerpPractices;
+using Erp.Api.Modules.VerpModules;
+using Erp.Api.Modules.VerpWave1Hrm;
+using Erp.Api.Modules.VerpWave2Inventory;
+using Erp.Api.Modules.VerpExtendedSuite;
+using Erp.Api.Modules.VerpGapClosure;
+using Erp.Api.Modules.McpIntegration;
 using Erp.Api.Platform;
 using Erp.Api.Security;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 
 namespace Erp.Api;
 
@@ -65,6 +84,10 @@ public static class ApiComposition
     public static WebApplication UseErpApi(this WebApplication app)
     {
         ArgumentNullException.ThrowIfNull(app);
+        app.UseForwardedHeaders(new ForwardedHeadersOptions
+        {
+            ForwardedHeaders = ForwardedHeaders.XForwardedHost | ForwardedHeaders.XForwardedProto,
+        });
         app.UseCorrelationId();
         app.UseExceptionHandler();
         app.UseStatusCodePages();
@@ -81,10 +104,11 @@ public static class ApiComposition
         app.UseAuthorization();
 
         app.MapOpenApi("/openapi/{documentName}.json");
+        app.MapMcpProtocolServer();
         app.MapBffEndpoints();
         app.MapBffInvitationEndpoints();
         app.MapPlatformFoundation();
-        app.MapTenantApi().MapConfigurationEndpoints("Tenant").MapTenantSecretReferences().MapIamAdministration().MapInvitationAdministration().MapSessionAdministration().MapTenantFoundation().MapTenantGovernance().MapTenantMasterData().MapTenantOperations();
+        app.MapTenantApi().MapConfigurationEndpoints("Tenant").MapTenantSecretReferences().MapIamAdministration().MapInvitationAdministration().MapSessionAdministration().MapTenantFoundation().MapTenantGovernance().MapTenantMasterData().MapTenantOperations().MapTenantWebCms().MapTenantMidMarketExtensions().MapTenantEnterpriseGroup().MapTenantEnterpriseExtensions().MapTenantGlobalTier();
         app.MapCompanyApi()
             .MapMeEndpoints()
             .MapConfigurationEndpoints("Company")
@@ -108,6 +132,23 @@ public static class ApiComposition
             .MapCompanyInventory()
             .MapCompanyPurchasing()
             .MapCompanySales()
+            .MapCompanyCrm()
+            .MapCompanyPayroll()
+            .MapCompanyAnalytics()
+            .MapCompanyMidMarketExtensions()
+            .MapCompanySupplyManufacturing()
+            .MapCompanyBudgetCostingHrm()
+            .MapCompanyProjectServiceRetail()
+            .MapCompanyEnterpriseGroup()
+            .MapCompanyEnterpriseExtensions()
+            .MapCompanyGlobalTier()
+            .MapCompanyVerpPractices()
+            .MapCompanyVerpModules()
+            .MapCompanyVerpWave1Hrm()
+            .MapCompanyVerpWave2Inventory()
+            .MapCompanyVerpExtendedSuite()
+            .MapCompanyVerpGapClosure()
+            .MapCompanyMcpIntegration()
             .MapCompanyWorkspace();
         return app;
     }
@@ -121,7 +162,9 @@ public static class ApiComposition
             headers["Referrer-Policy"] = "no-referrer";
             headers.ContentSecurityPolicy = "default-src 'none'; frame-ancestors 'none'";
             var path = context.Request.Path;
-            if (path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase) || path.StartsWithSegments("/bff", StringComparison.OrdinalIgnoreCase))
+            if (path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase)
+                || path.StartsWithSegments("/bff", StringComparison.OrdinalIgnoreCase)
+                || path.StartsWithSegments("/mcp", StringComparison.OrdinalIgnoreCase))
             {
                 headers.CacheControl = "no-store";
             }

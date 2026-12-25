@@ -41,6 +41,7 @@ public static class PurchasingInfrastructureModule
         services.AddScoped<PurchaseRequisitionService>();
         services.AddScoped<PurchaseOrderService>();
         services.AddScoped<GoodsReceiptService>();
+        services.AddScoped<ServiceAcceptanceService>();
         services.AddScoped<PurchaseInvoiceMatchService>();
         services.AddScoped<PurchaseReturnService>();
         return services;

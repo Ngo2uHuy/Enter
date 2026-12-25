@@ -1,3 +1,4 @@
+import { formatLocale } from '@erp/configuration-contracts';
 import { isDecimalString } from './decimal';
 
 export const DEFAULT_LOCALE = 'vi-VN';
@@ -5,13 +6,17 @@ const MISSING = '—'; // thiếu dữ liệu khác với 0
 
 type NumericLiteral = `${number}`;
 
+function resolveLocale(locale?: string): string {
+  return locale ? formatLocale(locale) : DEFAULT_LOCALE;
+}
+
 export function formatDecimal(
   value: string | null | undefined,
   opts: { locale?: string; minFractionDigits?: number; maxFractionDigits?: number } = {},
 ): string {
   if (value == null || value === '') return MISSING;
   if (!isDecimalString(value)) return MISSING;
-  const nf = new Intl.NumberFormat(opts.locale ?? DEFAULT_LOCALE, {
+  const nf = new Intl.NumberFormat(resolveLocale(opts.locale), {
     minimumFractionDigits: opts.minFractionDigits ?? 0,
     maximumFractionDigits: opts.maxFractionDigits ?? 6,
   });
@@ -25,14 +30,14 @@ export function formatMoney(
   opts: { locale?: string } = {},
 ): string {
   if (value == null || value === '' || !isDecimalString(value)) return MISSING;
-  const nf = new Intl.NumberFormat(opts.locale ?? DEFAULT_LOCALE, { style: 'currency', currency });
+  const nf = new Intl.NumberFormat(resolveLocale(opts.locale), { style: 'currency', currency });
   return nf.format(value as NumericLiteral);
 }
 
 /** Ngày thuần ISO (yyyy-MM-dd) không đổi múi giờ; datetime ISO hiển thị theo múi giờ trình duyệt. */
 export function formatDate(iso: string | null | undefined, opts: { locale?: string; withTime?: boolean } = {}): string {
   if (!iso) return MISSING;
-  const locale = opts.locale ?? DEFAULT_LOCALE;
+  const locale = resolveLocale(opts.locale);
   const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (dateOnly) {
     const d = new Date(Date.UTC(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3])));
@@ -47,7 +52,7 @@ export function formatDate(iso: string | null | undefined, opts: { locale?: stri
 }
 
 function separators(locale: string) {
-  const parts = new Intl.NumberFormat(locale).formatToParts(1000.5);
+  const parts = new Intl.NumberFormat(resolveLocale(locale)).formatToParts(1000.5);
   return {
     group: parts.find((p) => p.type === 'group')?.value ?? ',',
     decimal: parts.find((p) => p.type === 'decimal')?.value ?? '.',

@@ -74,11 +74,14 @@ internal static class TreasuryApPaymentChecks
 
         var valid = new Fixture();
         var validDraft = await valid.CreateAsync();
+        // A second concurrent payment for the same AP invoice must be blocked by reservation before release.
+        await RejectAsync(() => valid.CreateAsync(), "cas.payment.invoice_amount_exceeded");
         valid.Actor(4);
         var validApproved = await valid.Service.ApprovePaymentAsync(validDraft.Id, validDraft.Version, default);
         valid.Actor(5);
         var validReleased = await valid.Service.ReleasePaymentAsync(validApproved.Id, validApproved.Version, default);
-        Assert(validReleased.State == "released" && validReleased.Version == 3, "Eligible AP payment retains maker/checker/releaser transition.");
+        Assert(validReleased.State == "released" && validReleased.Version == 3 && validReleased.JournalId == Id(98), "Eligible AP payment posts GL journal on release.");
+        Assert(valid.Store.ApInvoices[Id(70)].OpenAmount == 0m, "Released AP payment reduces invoice open amount.");
     }
 
     private static ApInvoicePaymentEligibility Ready => new(Id(50), Id(6), "VND", "posted", Id(80), false, 100m, true);
@@ -93,7 +96,7 @@ internal static class TreasuryApPaymentChecks
         {
             Actor(3);
             Store.ApInvoices[Id(70)] = Ready;
-            Service = new(new StubTx(), Store, new StubPerms(), _scope, new UuidV7Generator(new StubClock()),
+            Service = new(new StubTx(), Store, new TreasuryPolicyChecks.CasPostStub(), new TreasuryPolicyChecks.CasAccountingStub(), new StubPerms(), _scope, new UuidV7Generator(new StubClock()),
                 new StubAudit(), new IdempotencyCompletion(new IdempotencyContext(), new StubNoIdem()));
         }
 

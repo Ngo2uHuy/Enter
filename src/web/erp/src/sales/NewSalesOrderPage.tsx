@@ -3,10 +3,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { companyBasePath, tenantBasePath } from '@erp/api-client';
-import { Button, DocumentFrame, ErrorState, Field, Input, LoadingState, Notice, PermissionDeniedState, ResponsiveTaskBar } from '@erp/design-system';
+import { Button, DocumentFrame, ErrorState, Field, Input, LoadingState, Notice, PermissionDeniedState, ResponsiveTaskBar, formatDecimal } from '@erp/design-system';
 import { useCompanyScope } from '../session/CompanyScope';
 import { useIdempotencyKey } from '../api/idempotency';
 import { isApiError, isUncertainMutationOutcome } from '../api/problem';
+import { useDirtyGuard } from '../context/DirtyGuard';
 import { IamMutationError } from '../identity/IdentityShared';
 import { listItems, listParties, listUoms } from '../masterData/api';
 import { createSalesOrder, editSalesOrderLines, getSalesOrder, listPriceLists, submitSalesOrder, type SalesOrderDto } from './api';
@@ -47,7 +48,7 @@ function fromSaved(order: SalesOrderDto): Line[] {
   return order.lines.map((l) => ({ key: l.id, id: l.id, itemId: l.itemId, uomId: l.uomId, priceListId: l.priceListId ?? '', quantity: l.quantity, unitPrice: l.unitPrice, discountPct: l.discountPct, taxRate: l.taxRate, deliveryDate: l.deliveryDate }));
 }
 function SalesOrderEditor({ initialOrder, onCreated }: { initialOrder: SalesOrderDto | null; onCreated: (id: string) => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const scope = useCompanyScope();
   const client = useQueryClient();
   const base = companyBasePath(scope.tenantId, scope.companyId);
@@ -77,9 +78,10 @@ function SalesOrderEditor({ initialOrder, onCreated }: { initialOrder: SalesOrde
       void client.invalidateQueries({ queryKey: scope.key('sal', 'orders') });
     },
   });
-  if (!initialOrder && !scope.can('sal.order.create')) return <PermissionDeniedState />;
   const uncertain = isUncertainMutationOutcome(mut.error);
   const locked = mut.isPending || uncertain || (saved !== null && saved.status !== 'draft');
+  useDirtyGuard(dirty && (saved !== null || Boolean(orderNo || customerPartyId || lines.some((l) => l.itemId || l.unitPrice))), mut.isPending || uncertain);
+  if (!initialOrder && !scope.can('sal.order.create')) return <PermissionDeniedState />;
   const change = () => { key.rotate(); mut.reset(); setDirty(true); };
   const update = (index: number, patch: Partial<Line>) => { change(); setLines((old) => old.map((line, i) => i === index ? { ...line, ...patch } : line)); };
   const estimates = lines.map(estimate);
@@ -131,9 +133,9 @@ function SalesOrderEditor({ initialOrder, onCreated }: { initialOrder: SalesOrde
         <Button type="button" disabled={lines.length >= 100} onClick={() => { change(); setLines((old) => [...old, { ...blankLine(), deliveryDate: orderDate }]); }}>{t('ux.soAddLine')}</Button>
       </fieldset>
       <div className="rounded-surface border border-line bg-surface p-4" aria-live="polite">
-        <p>{t('ux.soEstimate')}: {total === null ? '—' : estimateText(total)} {currencyCode}</p>
+        <p>{t('ux.soEstimate')}: {total === null ? '—' : formatDecimal(estimateText(total), { locale: i18n.language })} {currencyCode}</p>
         <p className="text-sm text-muted">{t('ux.soRoundingHint')}</p>
-        {saved && !dirty ? <p className="mt-2 font-medium">{t('ux.soServerTotal')}: {saved.totalAmount} {saved.currencyCode} · rev. {saved.revisionNo}</p> : null}
+        {saved && !dirty ? <p className="mt-2 font-medium">{t('ux.soServerTotal')}: {formatDecimal(saved.totalAmount, { locale: i18n.language })} {saved.currencyCode} · rev. {saved.revisionNo}</p> : null}
       </div>
       <ResponsiveTaskBar>
         <Button type="submit" pending={mut.isPending} disabled={locked || invalid || missingAccess || !dirty || (saved !== null && !scope.can('sal.order.edit'))}>{t('ux.soSaveDraft')}</Button>

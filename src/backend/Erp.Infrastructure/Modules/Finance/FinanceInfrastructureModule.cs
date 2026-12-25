@@ -39,6 +39,10 @@ public static class FinanceInfrastructureModule
         services.AddScoped<PostingService>();
         services.AddScoped<IPostingService>(sp => sp.GetRequiredService<PostingService>());
         services.AddScoped<IReceiptAccounting, ReceiptAccounting>();
+        services.AddScoped<IApInvoiceAccounting, ApInvoiceAccounting>();
+        services.AddScoped<ITreasuryAccounting, TreasuryAccounting>();
+        services.AddScoped<IPurchaseReturnAccounting, PurchaseReturnAccounting>();
+        services.AddScoped<IServiceAcceptanceAccounting, ServiceAcceptanceAccounting>();
         services.AddScoped<CreateManualJournalHandler>();
         services.AddScoped<UpdateManualJournalHandler>();
         services.AddScoped<SubmitJournalHandler>();

@@ -72,6 +72,49 @@ public sealed class InventoryReceiptAdapter(ErpDbContext db, IExecutionScopeAcce
         return movement;
     }
 
+    public async Task<StockMovementDto> ReturnAsync(InventoryPurchaseReturnRequest request, CancellationToken ct)
+    {
+        if (request.Quantity <= 0m || request.FunctionalValue <= 0m || request.FunctionalUnitCost < 0m)
+            throw Conflict("pur.return.invalid_value", "Invalid purchase return stock value.");
+        if (await store.FindMovementBySourceAsync("purchasing.purchase_return", request.ReturnId, 1, "purchase_return", ct).ConfigureAwait(false) is { } existing)
+            return existing;
+
+        _ = await store.GetBalanceAsync(request.WarehouseId, request.ItemId, ct).ConfigureAwait(false);
+        var locked = await db.QueryAsync("""
+            SELECT currency_code FROM inventory.stock_balance
+            WHERE tenant_id = @tenant AND company_id = @company AND warehouse_id = @warehouse AND item_id = @item
+            FOR UPDATE
+            """, r => r.GetString(0), ct, CR(request)).ConfigureAwait(false);
+        if (locked.Count != 1) throw Conflict("pur.return.stock_balance_missing", "Stock balance is missing for purchase return.");
+        if (locked[0] != request.FunctionalCurrency)
+            throw Conflict("pur.return.stock_currency_mismatch", "Stock valuation currency must match the primary ledger.");
+
+        var balance = await store.GetBalanceAsync(request.WarehouseId, request.ItemId, ct).ConfigureAwait(false)
+            ?? throw Conflict("pur.return.stock_balance_missing", "Stock balance is missing.");
+        var oldQty = Dec(balance.OnHandQty);
+        var oldValue = Dec(balance.TotalValue);
+        if (oldQty < request.Quantity)
+            throw Conflict("pur.return.insufficient_stock", "Insufficient stock on hand for purchase return.");
+
+        var nextQty = oldQty - request.Quantity;
+        var nextValue = nextQty == 0m ? 0m : Math.Max(0m, oldValue - request.FunctionalValue);
+        var nextAvg = nextQty == 0m ? 0m : RoundingPolicy.Default.Round(RoundingPolicy.Divide(nextValue, nextQty, "quantity"), 8);
+        var seq = await store.NextMovementSeqAsync(request.WarehouseId, request.ItemId, ct).ConfigureAwait(false);
+        var movement = new StockMovementDto(ids.NewId(), request.PostingDate, seq, request.WarehouseId,
+            request.ItemId, "purchase_return", "out", DecimalText.Format(request.Quantity), DecimalText.Format(request.FunctionalUnitCost),
+            DecimalText.Format(request.FunctionalValue), request.FunctionalCurrency, "purchasing.purchase_return", request.ReturnId, 1, null, null);
+        await store.InsertMovementAsync(movement, request.Quantity, request.FunctionalUnitCost, request.FunctionalValue, "purchase_return", ct).ConfigureAwait(false);
+        await store.UpsertBalanceAsync(request.WarehouseId, request.ItemId, nextQty,
+            Dec(balance.ReservedQty), Dec(balance.InTransitQty), nextValue, nextAvg, request.FunctionalCurrency, ct).ConfigureAwait(false);
+        await audit.WriteAsync(new AuditEntry("inv.movement.posted", "inv.movement", movement.Id,
+            "INV-02", $"purchase_return/{request.ReturnId:D}"), ct).ConfigureAwait(false);
+        return movement;
+    }
+
+    private SqlParam[] CR(InventoryPurchaseReturnRequest request, params SqlParam[] parameters) =>
+        [new("tenant", scopes.Current.RequiredTenant.Value), new("company", scopes.Current.RequiredCompany.Value),
+            new("warehouse", request.WarehouseId), new("item", request.ItemId), .. parameters];
+
     private SqlParam[] C(InventoryReceiptRequest request, params SqlParam[] parameters) =>
         [new("tenant", scopes.Current.RequiredTenant.Value), new("company", scopes.Current.RequiredCompany.Value),
             new("warehouse", request.WarehouseId), new("item", request.ItemId), .. parameters];

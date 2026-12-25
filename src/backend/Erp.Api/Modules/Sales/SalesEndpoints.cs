@@ -7,7 +7,7 @@ namespace Erp.Api.Modules.Sales;
 
 public sealed record CreatePriceListRequest(string Code, string Name, Guid ItemId, string UnitPrice, string MaxDiscountPct, string CurrencyCode, DateOnly EffectiveFrom, DateOnly? EffectiveTo);
 public sealed record CreateQuoteRequest(string QuoteNo, Guid CustomerPartyId, Guid ItemId, string Quantity, string UnitPrice, string DiscountPct, string MaxDiscountPct, string TaxRate, string CurrencyCode, DateOnly ValidUntil);
-public sealed record CreateSoRequest(string OrderNo, Guid CustomerPartyId, Guid ItemId = default, string Quantity = "0", string UnitPrice = "0", string DiscountPct = "0", string MaxDiscountPct = "0", string TaxRate = "0", string CurrencyCode = "VND", DateOnly OrderDate = default, bool IsConsignment = false, IReadOnlyList<SalesOrderLineInput>? Lines = null, bool Submit = true);
+public sealed record CreateSoRequest(string OrderNo, Guid CustomerPartyId, Guid? ItemId = null, string Quantity = "0", string UnitPrice = "0", string DiscountPct = "0", string MaxDiscountPct = "0", string TaxRate = "0", string CurrencyCode = "VND", DateOnly? OrderDate = null, bool IsConsignment = false, IReadOnlyList<SalesOrderLineInput>? Lines = null, bool Submit = true);
 public sealed record AmendSoRequest(string Quantity = "0", string UnitPrice = "0", string DiscountPct = "0", IReadOnlyList<SalesOrderLineInput>? Lines = null);
 public sealed record EditSoLinesRequest(IReadOnlyList<SalesOrderLineInput> Lines);
 public sealed record CheckCreditRequest(Guid SalesOrderId, string CreditLimit, string CurrentExposure, bool HasOverdue);
@@ -58,8 +58,9 @@ public static class SalesEndpoints
             TypedResults.Ok(new { items = await h.ListAsync(limit ?? 50, ct).ConfigureAwait(false) })).WithName("ListSalesOrders");
         g.MapPost("/orders", async (HttpContext http, SalesOrderService h, CreateSoRequest b, CancellationToken ct) =>
         {
-            var lines = b.Lines ?? [new SalesOrderLineInput(b.ItemId, null, b.Quantity, b.UnitPrice, b.DiscountPct, b.TaxRate, b.OrderDate)];
-            var r = await h.CreateAsync(b.OrderNo, b.CustomerPartyId, b.CurrencyCode, b.OrderDate, b.IsConsignment, lines, b.Submit, ct).ConfigureAwait(false);
+            var orderDate = b.OrderDate ?? default;
+            var lines = b.Lines ?? [new SalesOrderLineInput(b.ItemId ?? Guid.Empty, null, b.Quantity, b.UnitPrice, b.DiscountPct, b.TaxRate, orderDate)];
+            var r = await h.CreateAsync(b.OrderNo, b.CustomerPartyId, b.CurrencyCode, orderDate, b.IsConsignment, lines, b.Submit, ct).ConfigureAwait(false);
             http.Response.SetETag(r.Version);
             return TypedResults.Created($"{http.Request.Path}/{r.Id:D}", r);
         }).WithName("CreateSalesOrder").RequireIdempotency("sal.so.create").WithEntityVersion();

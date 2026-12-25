@@ -2,6 +2,7 @@ using Erp.BuildingBlocks.Ids;
 using Erp.BuildingBlocks.Scope;
 using Erp.BuildingBlocks.Traceability;
 using Erp.Configuration.Checks;
+using Erp.Core.Modules.Finance.Contracts;
 using Erp.Core.Modules.Treasury.Application;
 using Erp.Core.Platform.Idempotency;
 using static Erp.Configuration.Checks.PolicyCheckHelpers;
@@ -27,7 +28,7 @@ internal static class TreasuryPolicyChecks
         var clk = new StubClock(); var ids = new UuidV7Generator(clk); var tx = new StubTx(); var perm = new StubPerms();
         var aud = new StubAudit(); var idem = new IdempotencyCompletion(new IdempotencyContext(), new StubNoIdem());
         var st = new CasStoreStub();
-        var pay = new TreasuryPaymentService(tx, st, perm, acc, ids, aud, idem);
+        var pay = new TreasuryPaymentService(tx, st, new CasPostStub(), new CasAccountingStub(), perm, acc, ids, aud, idem);
         var recon = new TreasuryReconService(tx, st, perm, acc, ids, aud, idem);
         var batch = new TreasuryBatchAndLoanService(tx, st, perm, new StubStepUp(), acc, ids, aud, idem);
 
@@ -47,5 +48,18 @@ internal static class TreasuryPolicyChecks
         var stmt = await recon.ImportStatementLineAsync(Id(60), new(2026, 12, 8), "FT123", "Pay", "-1000000", "VND", default);
         await RejectAsync(() => recon.MatchStatementLineAsync(stmt.Id, 1, rel.Id, default), "iam.sod.same_actor");
         await TreasuryApPaymentChecks.RunAsync().ConfigureAwait(false);
+    }
+
+    internal sealed class CasPostStub : IPostingService
+    {
+        public Task<PeriodLock> LockPeriodAsync(Guid l, DateOnly d, CancellationToken ct) => Task.FromResult(new PeriodLock(l, Id(51), d, d, "open"));
+        public Task<PostingResult> PostAsync(PostingRequest r, CancellationToken ct) => Task.FromResult(new PostingResult(Id(98), "CAS-001", false));
+    }
+
+    internal sealed class CasAccountingStub : ITreasuryAccounting
+    {
+        public Task<SubledgerPostingPlan> PrepareCashPaymentAsync(Guid ledgerId, Guid cashAccountId, string direction, DateOnly paymentDate, string currency, decimal amount, Guid? apInvoiceId, CancellationToken ct)
+            => Task.FromResult(new SubledgerPostingPlan("TT99/PM-030/stub", apInvoiceId is not null ? "PM-030" : "PM-050",
+                [new PostingLine(Id(93), [], amount, 0m, "Dr"), new PostingLine(Id(94), [], 0m, amount, "Cr")]));
     }
 }

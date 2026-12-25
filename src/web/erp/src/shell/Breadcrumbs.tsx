@@ -1,11 +1,19 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useMatches, useParams } from 'react-router-dom';
 import type { RouteDef } from '../routes/registry';
 
 export function Breadcrumbs() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { tenantId, companyId } = useParams();
   const def = useMatches().map((m) => (m.handle as { def?: RouteDef } | undefined)?.def).find(Boolean);
+  const title = def ? t(`routes.${def.capability}:${def.path}`) : '';
+
+  useEffect(() => {
+    if (!def) return;
+    document.title = `${title} — ${t('common.appName')}`;
+  }, [def, title, t, i18n.language]);
+
   if (!def) return null;
   const home = `/t/${tenantId}/c/${companyId}/workspace`;
   return (
@@ -15,7 +23,7 @@ export function Breadcrumbs() {
         <li aria-hidden>/</li>
         <li>{t(`modules.${def.module}`)}</li>
         <li aria-hidden>/</li>
-        <li aria-current="page" className="text-fg">{t(`routes.${def.capability}:${def.path}`)}</li>
+        <li aria-current="page" className="text-fg">{title}</li>
       </ol>
     </nav>
   );

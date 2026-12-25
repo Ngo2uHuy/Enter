@@ -1,5 +1,6 @@
 using System.Data.Common;
 using Erp.BuildingBlocks.Analysis;
+using Erp.BuildingBlocks.Paging;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Npgsql;
@@ -66,6 +67,20 @@ public static class Sql
         }
 
         return list;
+    }
+
+    /// <summary>
+    /// Truy vấn một trang keyset: SQL MUST có <c>LIMIT @lim</c>; helper tự truyền Limit + 1 và dựng nextCursor từ dòng cuối.
+    /// </summary>
+    public static async Task<PagedResult<T>> QueryPageAsync<T>(this ErpDbContext db, [ConstantSql] string sql, Func<DbDataReader, (T Item, string Cursor)> map, PageRequest page, CancellationToken cancellationToken, params SqlParam[] parameters)
+    {
+        ArgumentNullException.ThrowIfNull(page);
+        ArgumentNullException.ThrowIfNull(parameters);
+        var all = new SqlParam[parameters.Length + 1];
+        parameters.CopyTo(all, 0);
+        all[^1] = new SqlParam("lim", page.FetchLimit);
+        var rows = await db.QueryAsync(sql, map, cancellationToken, all).ConfigureAwait(false);
+        return PageBuilder.Build(rows, page, r => r.Item, r => r.Cursor);
     }
 
     public static async Task<T?> QuerySingleOrDefaultAsync<T>(this ErpDbContext db, [ConstantSql] string sql, Func<DbDataReader, T> map, CancellationToken cancellationToken, params SqlParam[] parameters)

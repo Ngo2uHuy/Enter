@@ -3,7 +3,7 @@ import { apiFetch } from '../api/http';
 import { ApiError, isApiError } from '../api/problem';
 
 const int = z.number().int().nonnegative().refine(Number.isSafeInteger);
-const uuid = z.string().uuid();
+const uuid = z.guid();
 const str = z.string();
 
 const balance = z.object({ warehouseId: uuid, itemId: uuid, onHandQty: str, reservedQty: str, availableQty: str, inTransitQty: str, totalValue: str.nullable(), movingAvgCost: str.nullable(), currencyCode: str, version: int });

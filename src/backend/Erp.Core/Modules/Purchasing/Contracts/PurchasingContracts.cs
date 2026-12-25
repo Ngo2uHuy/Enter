@@ -106,8 +106,10 @@ public static class PurchasingMath
     {
         var baseQty = mode == "two_way" ? poQty : receiptQty;
         var qtyVar = invQty - baseQty;
+        if (qtyVar == 0m) qtyVar = 0m;
         var expectedAmt = ComputeAmount(invQty, poUnitPrice, minorUnit);
         var priceVar = invAmount - expectedAmt;
+        if (priceVar == 0m) priceVar = 0m;
         var maxQtyDiff = baseQty <= 0m ? 0m : ReceiptQuantityMath.Maximum(baseQty, tolerancePct) - baseQty;
         var maxPriceDiff = expectedAmt <= 0m ? 0m : ComputeAmount(expectedAmt, tolerancePct, minorUnit);
         var passed = invQty > 0m && Math.Abs(priceVar) <= maxPriceDiff && invQty <= baseQty + maxQtyDiff;

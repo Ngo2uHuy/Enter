@@ -14,7 +14,21 @@ internal sealed class CasStoreStub : ITreasuryStore
     public Task UpdateAccountAsync(CashAccountDto a, CancellationToken ct) => Task.CompletedTask;
     public Task<IReadOnlyList<CashPaymentDto>> ListPaymentsAsync(string? st, int l, CancellationToken ct) => Task.FromResult<IReadOnlyList<CashPaymentDto>>(_p.Values.ToList());
     public Task<CashPaymentDto?> GetPaymentAsync(Guid id, CancellationToken ct) => Task.FromResult(_p.GetValueOrDefault(id));
-    public Task<ApInvoicePaymentEligibility?> GetApInvoiceForPaymentAsync(Guid id, CancellationToken ct) => Task.FromResult(ApInvoices.GetValueOrDefault(id));
+    public Task<ApInvoicePaymentEligibility?> GetApInvoiceForPaymentAsync(Guid id, Guid? excludePaymentId, CancellationToken ct)
+    {
+        if (!ApInvoices.TryGetValue(id, out var inv)) return Task.FromResult<ApInvoicePaymentEligibility?>(null);
+        var reserved = _p.Values
+            .Where(p => p.ApInvoiceId == id && p.State is "draft" or "approved" && p.Id != excludePaymentId)
+            .Sum(p => decimal.Parse(p.Amount, System.Globalization.CultureInfo.InvariantCulture));
+        return Task.FromResult<ApInvoicePaymentEligibility?>(inv with { ReservedAmount = reserved });
+    }
+    public Task ReduceApInvoiceOpenAmountAsync(Guid id, decimal amount, CancellationToken ct)
+    {
+        if (!ApInvoices.TryGetValue(id, out var inv) || inv.OpenAmount < amount)
+            throw new Erp.BuildingBlocks.Errors.ErpException(new Erp.BuildingBlocks.Errors.ErpError("cas.payment.invoice_amount_exceeded", Erp.BuildingBlocks.Errors.ErrorKind.Conflict, "Insufficient open amount."));
+        ApInvoices[id] = inv with { OpenAmount = inv.OpenAmount - amount };
+        return Task.CompletedTask;
+    }
     public Task InsertPaymentAsync(CashPaymentDto p, decimal a, CancellationToken ct) { PaymentWrites++; _p[p.Id] = p; return Task.CompletedTask; }
     public Task UpdatePaymentAsync(CashPaymentDto p, CancellationToken ct) { PaymentWrites++; _p[p.Id] = p with { Version = p.Version + 1 }; return Task.CompletedTask; }
     public Task<IReadOnlyList<CashTransferDto>> ListTransfersAsync(int l, CancellationToken ct) => Task.FromResult<IReadOnlyList<CashTransferDto>>([]);

@@ -13,9 +13,9 @@ const registryEntry = z.object({
   allowedScopes: z.array(z.enum(['tenant', 'company'])), sensitive: z.boolean(), owner: z.string(), mergePolicy: z.string(),
 });
 const change = z.object({
-  id: z.string().uuid(), key: z.string(), revision: integer, version: integer, status: z.string(),
-  checksum: z.string(), value, effectiveFrom: z.string().datetime({ offset: true }), createdBy: z.string().uuid(),
-  approvedBy: z.string().uuid().nullable(), reason: z.string(), requiresApproval: z.boolean(),
+  id: z.guid(), key: z.string(), revision: integer, version: integer, status: z.string(),
+  checksum: z.string(), value, effectiveFrom: z.string().datetime({ offset: true }), createdBy: z.guid(),
+  approvedBy: z.guid().nullable(), reason: z.string(), requiresApproval: z.boolean(),
 });
 export type ConfigEntry = z.infer<typeof entry>;
 export type ConfigChange = z.infer<typeof change>;
@@ -56,8 +56,8 @@ export async function rollbackConfig(basePath: string, row: ConfigChange, baseRe
   }));
 }
 
-const snapshot = z.object({ id: z.string().uuid(), documentType: z.string(), documentId: z.string().uuid(), snapshotHash: z.string(), createdBy: z.string().uuid(), createdAt: z.string().datetime({ offset: true }) });
-const secretRef = z.object({ id: z.string().uuid(), code: z.string(), name: z.string(), provider: z.string(), vaultUri: z.string(), ownerRole: z.string(), keyVersion: integer, rotationDays: integer, lastRotatedAt: z.string().datetime({ offset: true }), expiresAt: z.string().datetime({ offset: true }).nullable(), state: z.string(), version: integer, reason: z.string() });
+const snapshot = z.object({ id: z.guid(), documentType: z.string(), documentId: z.guid(), snapshotHash: z.string(), createdBy: z.guid(), createdAt: z.string().datetime({ offset: true }) });
+const secretRef = z.object({ id: z.guid(), code: z.string(), name: z.string(), provider: z.string(), vaultUri: z.string(), ownerRole: z.string(), keyVersion: integer, rotationDays: integer, lastRotatedAt: z.string().datetime({ offset: true }), expiresAt: z.string().datetime({ offset: true }).nullable(), state: z.string(), version: integer, reason: z.string() });
 export type PolicySnapshot = z.infer<typeof snapshot>;
 export type SecretReference = z.infer<typeof secretRef>;
 

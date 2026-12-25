@@ -3,7 +3,7 @@ import { apiFetch } from '../api/http';
 import { ApiError, isApiError } from '../api/problem';
 
 const int = z.number().int().nonnegative().refine(Number.isSafeInteger);
-const taxCode = z.object({ id: z.string().uuid(), countryCode: z.string(), code: z.string(), name: z.string(), taxKind: z.string(), rate: z.string(), priceMode: z.string(), roundingMode: z.string(), recoverable: z.boolean(), accountRole: z.string(), effectiveFrom: z.string(), effectiveTo: z.string().nullable(), legalBasis: z.string(), status: z.string(), createdBy: z.string().uuid(), approvedBy: z.string().uuid().nullable(), version: int });
+const taxCode = z.object({ id: z.guid(), countryCode: z.string(), code: z.string(), name: z.string(), taxKind: z.string(), rate: z.string(), priceMode: z.string(), roundingMode: z.string(), recoverable: z.boolean(), accountRole: z.string(), effectiveFrom: z.string(), effectiveTo: z.string().nullable(), legalBasis: z.string(), status: z.string(), createdBy: z.guid(), approvedBy: z.guid().nullable(), version: int });
 
 export type TaxCodeDto = z.infer<typeof taxCode>;
 

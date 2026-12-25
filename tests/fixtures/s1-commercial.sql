@@ -162,10 +162,10 @@ BEGIN
          DATE '2026-12-09' - n * 24, DATE '2026-12-09' - n * 24 + 30,
          'VND', (n * 180000)::numeric, (n * 18000)::numeric,
          (n * 198000)::numeric, (n * 198000)::numeric,
-         CASE WHEN n = 2 THEN 'exception_hold' ELSE 'matched' END,
+         'exception_hold',
          n = 2, CASE WHEN n = 2 THEN 'Synthetic quantity variance' END,
-         CASE WHEN n = 2 THEN 'submitted' ELSE doc_state END,
-         c.maker_id, CASE WHEN n = 3 THEN c.checker_id END,
+         'draft',
+         c.maker_id, NULL,
          TIMESTAMPTZ '2026-03-02 02:00:00+00' + n * INTERVAL '32 days');
 
       INSERT INTO payables.supplier_prepayment

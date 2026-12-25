@@ -3,9 +3,13 @@
 //  - path tương đối dưới /t/:tenantId/c/:companyId/ (khớp API /api/v1/tenants/{tenantId}/companies/{companyId}).
 //  - capability = ID catalog (type-check bắt đầu bằng mã module); permission = key trong ERP-PERMISSION-MATRIX.
 //  - blockedBy: 'G0-ux' = route chỉ đăng ký, KHÔNG có màn hình (DECISIONS §9.3) tới khi có formative người thật.
+import type { Language } from '@erp/configuration-contracts';
+import { routeExtraTitles } from './routeTitles';
+
 export const moduleCodes = [
-  'FND', 'IAM', 'MDM', 'WFL', 'DOC', 'SAL', 'PUR', 'INV', 'FIN', 'AR', 'AP',
-  'CAS', 'TAX', 'AST', 'GRC', 'INT', 'OPS', 'UXD', 'CFG',
+  'FND', 'IAM', 'MDM', 'WFL', 'DOC', 'CRM', 'SAL', 'PUR', 'INV', 'WMS', 'SCM', 'PLN', 'MFG', 'QMS', 'MNT',
+  'FIN', 'AR', 'AP', 'CAS', 'TAX', 'AST', 'BUD', 'CST', 'HRM', 'PAY', 'PRJ', 'SVC', 'RET',
+  'ICO', 'CON', 'EPM', 'GRC', 'INT', 'BIA', 'OPS', 'EXT', 'UXD', 'CFG', 'WEB',
 ] as const;
 export type ModuleCode = (typeof moduleCodes)[number];
 export type Capability = `${ModuleCode}-${number}`;
@@ -15,7 +19,7 @@ export interface RouteDef {
   module: ModuleCode;
   path: string;
   permission: string;
-  title: { vi: string; en: string };
+  title: Record<Language, string>;
   /** API base mà màn hình dùng: company (mặc định) hoặc tenant-shared. */
   apiScope: 'company' | 'tenant';
   /** Hiện trong menu (route :param, route blocked thì không). */
@@ -24,16 +28,20 @@ export interface RouteDef {
 }
 
 type Opts = { tenant?: boolean; blockedBy?: 'G0-ux' };
-const r = (capability: Capability, path: string, permission: string, vi: string, en: string, o: Opts = {}): RouteDef => ({
-  capability,
-  module: capability.split('-')[0] as ModuleCode,
-  path,
-  permission,
-  title: { vi, en },
-  apiScope: o.tenant ? 'tenant' : 'company',
-  nav: !o.blockedBy && !path.includes(':'),
-  blockedBy: o.blockedBy,
-});
+const r = (capability: Capability, path: string, permission: string, vi: string, en: string, o: Opts = {}): RouteDef => {
+  const extra = routeExtraTitles[path];
+  if (!extra) throw new Error(`Missing localized route title for ${path}`);
+  return {
+    capability,
+    module: capability.split('-')[0] as ModuleCode,
+    path,
+    permission,
+    title: { vi, en, ja: extra.ja, 'zh-TW': extra['zh-TW'], ko: extra.ko },
+    apiScope: o.tenant ? 'tenant' : 'company',
+    nav: !o.blockedBy && !path.includes(':'),
+    blockedBy: o.blockedBy,
+  };
+};
 
 export const routeRegistry: readonly RouteDef[] = [
   r('UXD-03', 'workspace', 'uxd.workspace.view', 'Việc cần làm', 'My work'),
@@ -158,6 +166,7 @@ export const routeRegistry: readonly RouteDef[] = [
   r('GRC-09', 'governance/privacy', 'grc.privacy.consent.view', 'Bảo vệ dữ liệu cá nhân', 'Personal data protection'),
 
   r('INT-01', 'integration/imports', 'int.import.view', 'Nhập dữ liệu', 'Data import', { tenant: true }),
+  r('INT-02', 'integration/mcp-server', 'int.mcp.view', 'MCP Server & Tích hợp AI', 'MCP Server & AI Integration'),
   r('INT-04', 'integration/outbox', 'int.outbox.view', 'Hàng đợi sự kiện', 'Event outbox'),
   r('INT-11', 'integration/cutover', 'int.cutover.view', 'Số dư đầu kỳ và chuyển đổi', 'Opening balances and cutover'),
 
@@ -176,6 +185,80 @@ export const routeRegistry: readonly RouteDef[] = [
   r('CFG-08', 'configuration/revisions', 'cfg.revision.view', 'Lịch sử phiên bản cấu hình', 'Revisions'),
   r('CFG-11', 'configuration/snapshots', 'cfg.snapshot.view', 'Bản chụp chính sách', 'Policy snapshots'),
   r('CFG-13', 'configuration/secrets', 'cfg.secret.view_metadata', 'Tham chiếu bí mật', 'Secret references'),
+
+  // Release S2: CRM-01..04, PAY-09, BIA-01..02, WEB-01..06/08..10/12
+  r('CRM-01', 'crm/leads', 'crm.lead.view', 'Khách hàng tiềm năng', 'Leads'),
+  r('CRM-02', 'crm/contacts', 'crm.contact.view', 'Liên hệ & đồng ý', 'Contacts & consent'),
+  r('CRM-03', 'crm/opportunities', 'crm.opportunity.view', 'Cơ hội bán hàng', 'Opportunities'),
+  r('CRM-04', 'crm/activities', 'crm.activity.view', 'Hoạt động CRM', 'CRM activities'),
+  r('PAY-09', 'payroll/insurance', 'pay.insurance.view', 'Bảo hiểm xã hội VN', 'VN social insurance'),
+  r('BIA-01', 'analytics/reports', 'bia.report.view', 'Báo cáo vận hành', 'Operational reports'),
+  r('BIA-02', 'analytics/dashboards', 'bia.dashboard.view', 'Dashboard theo vai trò', 'Role dashboards'),
+  r('WEB-01', 'web/pages', 'web.page.view_draft', 'Trang công khai & CMS', 'Public pages & CMS', { tenant: true }),
+  r('WEB-05', 'web/redirects', 'web.redirect.view', 'Điều hướng & 410', 'Redirects & 410', { tenant: true }),
+  r('WEB-06', 'web/seo-governance', 'web.sitemap.view', 'Quản trị SEO & Sitemap', 'SEO & sitemap governance', { tenant: true }),
+
+  // Release M: EXT/WMS/SCM/MFG/BUD/HRM/PAY/PRJ/SVC/RET
+  r('EXT-01', 'extensions/contracts', 'comm.blanket_contract.manage', 'Hợp đồng khung & mở rộng', 'Blanket contracts & extensions'),
+  r('WMS-01', 'wms/bins', 'wms.operations.manage', 'Quản lý vị trí kho WMS', 'WMS bin locations'),
+  r('SCM-01', 'scm/shipments', 'scm.shipment.manage', 'Vận đơn & giao vận SCM', 'SCM shipments & freight'),
+  r('MFG-03', 'mfg/production-orders', 'mfg.production.manage', 'Lệnh sản xuất MFG', 'Production orders'),
+  r('BUD-01', 'budget/envelopes', 'bud.envelope.manage', 'Ngân sách & kiểm soát cam kết', 'Budget envelopes'),
+  r('HRM-01', 'hrm/employees', 'hrm.employee.manage', 'Hồ sơ nhân sự HRM', 'Employees & HRM'),
+  r('PAY-02', 'payroll/runs', 'pay.run.manage', 'Kỳ tính lương Payroll', 'Payroll runs'),
+  r('PRJ-01', 'projects/list', 'prj.project.manage', 'Quản lý dự án PRJ', 'Projects & WBS'),
+  r('SVC-02', 'service/tickets', 'svc.ticket.manage', 'Yêu cầu bảo hành & dịch vụ', 'Field service tickets'),
+  r('RET-01', 'retail/pos-shifts', 'ret.pos.operate', 'Ca bán hàng POS', 'Retail POS shifts'),
+
+  // Release E: ICO/CON/EPM/GRC/FND-08
+  r('ICO-01', 'intercompany/transactions', 'ico.transaction.manage', 'Giao dịch nội bộ tập đoàn', 'Intercompany transactions'),
+  r('CON-01', 'consolidation/packages', 'con.package.manage', 'Hợp nhất báo cáo tài chính', 'Consolidation packages', { tenant: true }),
+  r('EPM-01', 'epm/scenarios', 'epm.scenario.manage', 'Hoạch định & dự báo EPM', 'EPM plans & scenarios'),
+  r('GRC-01', 'grc/enterprise-risks', 'grc.enterprise.manage', 'Quản trị rủi ro & kiểm soát GRC', 'Enterprise risk & controls'),
+  r('FND-08', 'enterprise/placements', 'ent.cell_placement.manage', 'Phân bổ cell & lưu trữ pháp lý', 'Cell placement & legal hold', { tenant: true }),
+
+  // Release T: Global Residency, Restatement & AI Governance
+  r('FND-10', 'global/residency', 'global.residency.manage', 'Cư trú dữ liệu & vòng phát hành', 'Data residency & release rings', { tenant: true }),
+  r('CON-10', 'global/restatements', 'global.restatement.manage', 'Điều chỉnh hồi tố & báo cáo HĐQT', 'Group restatements & board packs', { tenant: true }),
+  r('EXT-08', 'global/ai-governance', 'global.ai_governance.manage', 'Quản trị AI & kiểm soát dữ liệu', 'AI governance & residency', { tenant: true }),
+
+  // VErp Business Practices Operational Screens (BP-01, BP-03, BP-10, BP-11)
+  r('INV-02', 'inventory/material-reservations', 'inv.reservation.manage', 'Tạm giữ vật tư & thay thế', 'Material reservations & substitutes'),
+  r('MFG-04', 'mfg/material-snapshots', 'mfg.material_snapshot.manage', 'Snapshot vật tư & chi phí LSX', 'Production material snapshots'),
+  r('QMS-02', 'qms/inspection-batches', 'qms.batch.inspect', 'Phiếu kiểm tra chất lượng QC', 'QC inspection batches'),
+  r('SAL-05', 'sales/order-progress', 'sal.order_progress.manage', 'Tiến độ & ưu tiên đơn hàng', 'Order priority & progress'),
+  r('PUR-02', 'purchasing/assignments', 'pur.assignment.manage', 'Giao việc mua hàng & báo giá NCC', 'PO assignments & vendor quotes'),
+  r('INV-05', 'inventory/packages', 'inv.package.manage', 'Quản lý kiện hàng (Tách / Gộp)', 'Stock packages (Split / Merge)'),
+  r('MFG-05', 'mfg/handovers', 'mfg.handover.manage', 'Bàn giao sản lượng công đoạn', 'Production step handovers'),
+  r('CST-04', 'finance/cost-clearing', 'fin.cost_clearing.manage', 'Giá thành sản phẩm & bù trừ công nợ', 'Product costing & AR/AP clearing'),
+  r('HRM-05', 'hrm/attendance-summary', 'hrm.attendance.manage', 'Tổng hợp công & thống kê vắng mặt', 'Attendance & absence statistics'),
+  r('PAY-02', 'payroll/f3p', 'pay.f3p.manage', 'Bảng tính lương 3P (SX / KD / GT)', '3P performance payroll'),
+
+  // VErp Full Suite Waves 1-6
+  r('HRM-02', 'hrm/leaves', 'hrm.leave_request.create', 'Đơn xin nghỉ phép', 'Leave requests'),
+  r('HRM-02', 'hrm/leave-quotas', 'hrm.leave_quota.manage', 'Quỹ phép năm & quy tắc', 'Annual leave quotas'),
+  r('HRM-03', 'hrm/overtime', 'hrm.overtime.manage', 'Đơn làm thêm giờ (OT)', 'Overtime requests'),
+  r('HRM-04', 'hrm/shifts', 'hrm.shift_timesheet.manage', 'Ca làm việc & chấm công ngày', 'Shifts & daily timesheet'),
+  r('PAY-02', 'payroll/additions', 'pay.addition.manage', 'Khoản cộng / trừ kỳ lương', 'Payroll additions & deductions'),
+  r('PAY-05', 'payroll/my-payslips', 'pay.my_payslip.view', 'Phiếu lương & phép của tôi (ESS)', 'My payslips & leave (ESS)'),
+  r('INV-02', 'inventory/boms', 'inv.bom.manage', 'Định mức vật tư (BOM) & nổ BOM', 'Product BOM & explosion'),
+  r('INV-02', 'inventory/requirements', 'inv.stock_req.manage', 'Phiếu yêu cầu nhập / xuất kho', 'Stock requirements'),
+  r('WMS-01', 'wms/layout', 'wms.layout.manage', 'Sơ đồ vị trí kho (Zone/Aisle/Bin)', 'Warehouse layout (Zone/Bin)'),
+  r('INV-05', 'inventory/stock-take-confirm', 'inv.stock_take.confirm', 'Kiểm kê theo khu vực & xác nhận KT', 'Zone stock-take & confirmation'),
+  r('MFG-01', 'mfg/steps-plans', 'mfg.work_step.manage', 'Công đoạn, khuôn & kế hoạch SX', 'Work steps, molds & plans'),
+  r('MFG-05', 'mfg/outsource-labor', 'mfg.outsource.manage', 'Gia công ngoài & nhật ký nhân công', 'Outsource & labor logs'),
+  r('QMS-01', 'qms/standards-aql', 'qms.standard.manage', 'Tiêu chuẩn QC & bảng mẫu AQL', 'QC standards & AQL rules'),
+  r('QMS-03', 'qms/capa-complaints', 'qms.capa.manage', 'Phiếu CAPA & khiếu nại khách hàng', 'CAPA & customer complaints'),
+  r('PUR-01', 'purchasing/suggestions-tiers', 'pur.suggest.manage', 'Đề xuất mua, bậc giá & nghiệm thu', 'Purchase suggestions, tiers & acceptance'),
+  r('FIN-10', 'finance/order-pnl', 'fin.order_pnl.manage', 'Lãi lỗ đơn hàng (P&L) & phân bổ CP', 'Order P&L & overhead allocation'),
+  r('CFG-01', 'configuration/gencode-calendar', 'cfg.gencode_calendar.manage', 'Sinh mã tự động, lịch lễ & tích hợp', 'Auto-numbering, calendar & mappings'),
+  r('MFG-04', 'mfg/molds-month-plan', 'mfg.mold_semi.manage', 'Khuôn mẫu, BTP, kế hoạch tháng & gia công', 'Molds, semi-finished, month plan & outsource'),
+  r('MFG-02', 'mfg/kiosk-board', 'mfg.plan.manage', 'Bảng tiến độ Xưởng (Kiosk / Quét QR)', 'Shop-floor Kiosk & QR Progress Board'),
+  r('INV-07', 'inventory/purity-rotation', 'inv.purity_rotation.manage', 'Hàm lượng tinh khiết, thuộc tính & vòng quay kho', 'Purity calc, properties & inventory rotation'),
+  r('INV-07', 'inventory/min-max-alerts', 'inv.reservation.manage', 'Cảnh báo tồn kho Min/Max & Chuỗi chứng từ', 'Min/Max stock alerts & document flow'),
+  r('PUR-03', 'purchasing/material-calc-pricing', 'pur.material_calc_pricing.manage', 'Tính nhu cầu vật tư (MRP) & giá NCC', 'Material calc (MRP) & supplier pricing'),
+  r('HRM-04', 'hrm/symbols-calendar', 'hrm.timekeeping_symbol_cal.manage', 'Ký hiệu chấm công & lịch phòng ban', 'Timekeeping symbols & department calendar'),
+  r('CFG-01', 'configuration/barcode-guides', 'cfg.barcode_notify.manage', 'Mã vạch / QR, thông báo & hướng dẫn SOP', 'Barcode/QR, notifications & user guides'),
 ];
 
 export const homeRoute = routeRegistry[0]!;

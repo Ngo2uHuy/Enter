@@ -156,6 +156,9 @@ internal static partial class PurchasingPolicyChecks
                 DecimalText.Format(request.Quantity), DecimalText.Format(request.FunctionalUnitCost), DecimalText.Format(request.FunctionalValue), request.FunctionalCurrency,
                 "purchasing.goods_receipt", request.ReceiptId, 1, null, null));
         }
+        public Task<StockMovementDto> ReturnAsync(InventoryPurchaseReturnRequest request, CancellationToken ct)
+            => throw new NotSupportedException("Not used in receipt document checks.");
+
         public Task<PeriodLock> LockPeriodAsync(Guid ledger, DateOnly date, CancellationToken ct) => Task.FromResult(new PeriodLock(ledger, Id(95), date, date, "open"));
         public Task<PostingResult> PostAsync(PostingRequest request, CancellationToken ct)
         {

@@ -20,13 +20,14 @@ if (!IMAGES.length) IMAGES.push('postgres:18-alpine', 'postgres:17-alpine');
 if (IMAGES.some((i) => !/^postgres:(17|18)-alpine$/.test(i))) throw new Error('Only local verification PostgreSQL 17/18 Alpine images are allowed.');
 const state = JSON.parse(fs.readFileSync(path.join(ROOT, 'release-state.json'), 'utf8').replace(/^\uFEFF/, ''));
 const manifest = fs.readFileSync(path.join(ROOT, 'plans', 'release-manifest.json'));
-if (state.release !== 'S1' || state.code_complete !== true || state.runtime_tests_allowed !== true ||
+const VALID_RELEASES = new Set(['S1', 'S2', 'M', 'E', 'T']);
+if (!VALID_RELEASES.has(state.release) || state.code_complete !== true || state.runtime_tests_allowed !== true ||
     state.scope_manifest_sha256 !== createHash('sha256').update(manifest).digest('hex')) {
-  throw new Error('SEQ-01: S1 code complete, runtime permission and current scope manifest checksum are required. No container was created.');
+  throw new Error(`SEQ-01: ${state.release ?? 'release'} code complete, runtime permission and current scope manifest checksum are required. No container was created.`);
 }
 const OUT = path.join(ROOT, 'tools', 'harness', 'out', 'wp10-postgres');
 fs.mkdirSync(OUT, { recursive: true });
-const report = { started_at: new Date().toISOString(), scope: 'S1 local synthetic verification; not benchmark, legal or production evidence', images: [] };
+const report = { started_at: new Date().toISOString(), release: state.release, scope: `${state.release} local synthetic verification; not benchmark, legal or production evidence`, images: [] };
 
 function run(cmd, args, input) {
   const r = spawnSync(cmd, args, { input, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024, timeout: 120_000 });
@@ -52,7 +53,7 @@ for (const image of IMAGES) {
       '-e', `POSTGRES_PASSWORD=${randomBytes(24).toString('hex')}`, '-e', 'POSTGRES_DB=erp_verify', image]);
     let ready = false;
     for (let i = 0; i < 40; i++) {
-      const p = spawnSync('docker', ['exec', name, 'pg_isready', '-U', 'postgres', '-d', 'erp_verify'], { encoding: 'utf8' });
+      const p = spawnSync('docker', ['exec', name, 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'erp_verify'], { encoding: 'utf8' });
       if (p.status === 0) { ready = true; break; }
       sleepMs(500);
     }

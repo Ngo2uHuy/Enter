@@ -3,12 +3,12 @@ import { apiFetch } from '../api/http';
 import { ApiError, isApiError } from '../api/problem';
 
 const int = z.number().int().nonnegative().refine(Number.isSafeInteger);
-const acc = z.object({ id: z.string().uuid(), code: z.string(), name: z.string(), accountKind: z.string(), bankName: z.string().nullable(), accountNumber: z.string().nullable(), currencyCode: z.string(), status: z.string(), version: int });
-const pay = z.object({ id: z.string().uuid(), direction: z.string(), paymentDate: z.string(), currencyCode: z.string(), amount: z.string(), beneficiarySnapshot: z.string(), purpose: z.string(), state: z.string(), version: int });
-const trf = z.object({ id: z.string().uuid(), transferDate: z.string(), amount: z.string(), feeAmount: z.string(), currencyCode: z.string(), state: z.string(), version: int });
-const stmt = z.object({ id: z.string().uuid(), statementDate: z.string(), bankRef: z.string(), description: z.string(), amount: z.string(), currencyCode: z.string(), reconciled: z.boolean(), version: int });
-const batch = z.object({ id: z.string().uuid(), bankFormat: z.string(), totalAmount: z.string(), currencyCode: z.string(), manifestSha256: z.string(), exportCount: int, status: z.string(), version: int });
-const loan = z.object({ id: z.string().uuid(), contractNo: z.string(), lenderName: z.string(), principalAmount: z.string(), outstandingPrincipal: z.string(), annualInterestRate: z.string(), dayCountBasis: int, currencyCode: z.string(), startDate: z.string(), maturityDate: z.string(), status: z.string(), version: int });
+const acc = z.object({ id: z.guid(), code: z.string(), name: z.string(), accountKind: z.string(), bankName: z.string().nullable(), accountNumber: z.string().nullable(), currencyCode: z.string(), status: z.string(), version: int });
+const pay = z.object({ id: z.guid(), direction: z.string(), paymentDate: z.string(), currencyCode: z.string(), amount: z.string(), beneficiarySnapshot: z.string(), purpose: z.string(), state: z.string(), version: int });
+const trf = z.object({ id: z.guid(), transferDate: z.string(), amount: z.string(), feeAmount: z.string(), currencyCode: z.string(), state: z.string(), version: int });
+const stmt = z.object({ id: z.guid(), statementDate: z.string(), bankRef: z.string(), description: z.string(), amount: z.string(), currencyCode: z.string(), reconciled: z.boolean(), version: int });
+const batch = z.object({ id: z.guid(), bankFormat: z.string(), totalAmount: z.string(), currencyCode: z.string(), manifestSha256: z.string(), exportCount: int, status: z.string(), version: int });
+const loan = z.object({ id: z.guid(), contractNo: z.string(), lenderName: z.string(), principalAmount: z.string(), outstandingPrincipal: z.string(), annualInterestRate: z.string(), dayCountBasis: int, currencyCode: z.string(), startDate: z.string(), maturityDate: z.string(), status: z.string(), version: int });
 
 export type CashPaymentDto = z.infer<typeof pay>;
 

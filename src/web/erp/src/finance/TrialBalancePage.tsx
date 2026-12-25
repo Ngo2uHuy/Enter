@@ -3,14 +3,38 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { companyBasePath } from '@erp/api-client';
-import { DocumentFrame, EmptyState, ErrorState, Field, Input, LoadingState, PermissionDeniedState } from '@erp/design-system';
+import { Button, DocumentFrame, EmptyState, ErrorState, Field, Input, LoadingState, PermissionDeniedState, ResponsiveTaskBar, formatDate, formatDecimal } from '@erp/design-system';
 import { useCompanyScope } from '../session/CompanyScope';
 import { isApiError } from '../api/problem';
-import { getTrialBalance, listLedgers, listPeriods } from './api';
+import { getTrialBalance, listLedgers, listPeriods, type TrialBalanceDto } from './api';
 
-/** UX-05 (/finance/trial-balance): bảng cân đối số phát sinh có cutoff as-of, đối chiếu Dr=Cr và drill-down sang sổ bút toán theo ACL. */
+function csvCell(value: string): string {
+  const safe = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+function downloadTrialBalanceCsv(data: TrialBalanceDto) {
+  const header = ['account_code', 'account_name', 'opening_debit', 'opening_credit', 'period_debit', 'period_credit', 'closing_debit', 'closing_credit', 'currency', 'as_of'];
+  const lines = [
+    header.join(','),
+    ...data.rows.map((r) => [
+      csvCell(r.accountCode), csvCell(r.accountName),
+      r.openingDebit, r.openingCredit, r.periodDebit, r.periodCredit, r.closingDebit, r.closingCredit,
+      data.currency, data.asOf,
+    ].join(',')),
+  ];
+  const blob = new Blob([lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `trial-balance-${data.fromDate}-${data.toDate}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/** UX-05 (/finance/trial-balance): bảng cân đối số phát sinh có cutoff as-of, đối chiếu Dr=Cr, xuất CSV theo quyền và drill-down sang sổ bút toán theo ACL. */
 export function TrialBalancePage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const scope = useCompanyScope();
   const base = companyBasePath(scope.tenantId, scope.companyId);
   const ledgers = useQuery({ queryKey: scope.key('fin', 'ledgers'), queryFn: ({ signal }) => listLedgers(base, signal), enabled: scope.can('fin.report.view') });
@@ -28,9 +52,13 @@ export function TrialBalancePage() {
   if (!scope.can('fin.report.view')) return <PermissionDeniedState />;
   const navBase = `/t/${encodeURIComponent(scope.tenantId)}/c/${encodeURIComponent(scope.companyId)}`;
   const balanced = tb.data ? tb.data.totals.closingDebit === tb.data.totals.closingCredit && tb.data.totals.periodDebit === tb.data.totals.periodCredit : true;
+  const fmt = (v: string) => formatDecimal(v, { locale: i18n.language });
 
   return (
-    <DocumentFrame title={t('ux.tbTitle')} status={balanced ? 'posted' : 'failed'} subtitle={t('ux.tbDesc')}>
+    <DocumentFrame title={t('ux.tbTitle')} status={balanced ? 'posted' : 'failed'} subtitle={t('ux.tbDesc')}
+      actions={tb.data && tb.data.rows.length > 0 && scope.can('fin.report.export')
+        ? <ResponsiveTaskBar><Button type="button" variant="secondary" onClick={() => downloadTrialBalanceCsv(tb.data!)}>{t('ux.exportCsv')}</Button></ResponsiveTaskBar>
+        : undefined}>
       <div className="grid gap-4 rounded-surface border border-line bg-surface p-4 sm:grid-cols-3">
         <Field label={t('ux.ledgerId')}><select className="rounded-control border border-line bg-surface p-2" value={activeLedger} onChange={(e) => setLedgerId(e.target.value)}><option value="">{t('ux.chooseLedger')}</option>{ledgers.data?.items.map((l) => <option key={l.id} value={l.id}>{l.code} — {l.name}</option>)}</select></Field>
         {scope.can('fin.period.view') ? <Field label={t('ux.period')}><select className="rounded-control border border-line bg-surface p-2" value="" onChange={(e) => { const p = periods.data?.items.find((p) => p.id === e.target.value); if (p) { setFromDate(p.startDate); setToDate(p.endDate); } }}><option value="">{t('ux.choosePeriod')}</option>{periods.data?.items.filter((p) => p.ledgerId === activeLedger).map((p) => <option key={p.id} value={p.id}>{p.fiscalYear}/{p.periodNo} · {p.startDate} → {p.endDate}</option>)}</select></Field> : null}
@@ -44,26 +72,32 @@ export function TrialBalancePage() {
           <div className="overflow-x-auto rounded-surface border border-line bg-surface">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-line bg-muted text-xs">
-                <tr><th className="p-3">Account</th><th className="p-3">Open Dr/Cr</th><th className="p-3">Period Dr/Cr</th><th className="p-3">Close Dr/Cr</th><th className="p-3">Drill-down</th></tr>
+                <tr>
+                  <th className="p-3">{t('ux.account')}</th>
+                  <th className="p-3">{t('ux.openDrCr')}</th>
+                  <th className="p-3">{t('ux.periodDrCr')}</th>
+                  <th className="p-3">{t('ux.closeDrCr')}</th>
+                  <th className="p-3">{t('ux.drilldown')}</th>
+                </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {tb.data.rows.map((r) => (
                   <tr key={r.accountId}>
                     <td className="p-3 font-medium">{r.accountCode} — {r.accountName}</td>
-                    <td className="p-3 font-mono text-xs">{r.openingDebit} / {r.openingCredit}</td>
-                    <td className="p-3 font-mono text-xs">{r.periodDebit} / {r.periodCredit}</td>
-                    <td className="p-3 font-mono text-xs">{r.closingDebit} / {r.closingCredit}</td>
+                    <td className="p-3 font-mono text-xs tabular-nums">{fmt(r.openingDebit)} / {fmt(r.openingCredit)}</td>
+                    <td className="p-3 font-mono text-xs tabular-nums">{fmt(r.periodDebit)} / {fmt(r.periodCredit)}</td>
+                    <td className="p-3 font-mono text-xs tabular-nums">{fmt(r.closingDebit)} / {fmt(r.closingCredit)}</td>
                     <td className="p-3">{scope.can('fin.journal.view') && scope.can('fin.report.drilldown') ? <Link className="underline" to={`${navBase}/finance/journals?${new URLSearchParams({ ledgerId: activeLedger, accountId: r.accountId, fromDate, toDate, state: 'posted' })}`}>{t('ux.drilldown')}</Link> : '—'}</td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="border-t border-line bg-muted font-mono text-xs font-semibold">
+              <tfoot className="border-t border-line bg-muted font-mono text-xs font-semibold tabular-nums">
                 <tr>
-                  <td className="p-3">Totals ({tb.data.currency} · AsOf {tb.data.asOf})</td>
-                  <td className="p-3">{tb.data.totals.openingDebit} / {tb.data.totals.openingCredit}</td>
-                  <td className="p-3">{tb.data.totals.periodDebit} / {tb.data.totals.periodCredit}</td>
-                  <td className="p-3">{tb.data.totals.closingDebit} / {tb.data.totals.closingCredit}</td>
-                  <td className="p-3">{balanced ? 'Dr = Cr' : 'UNBALANCED'}</td>
+                  <td className="p-3">{t('ux.totals')} ({tb.data.currency} · {formatDate(tb.data.asOf, { locale: i18n.language })})</td>
+                  <td className="p-3">{fmt(tb.data.totals.openingDebit)} / {fmt(tb.data.totals.openingCredit)}</td>
+                  <td className="p-3">{fmt(tb.data.totals.periodDebit)} / {fmt(tb.data.totals.periodCredit)}</td>
+                  <td className="p-3">{fmt(tb.data.totals.closingDebit)} / {fmt(tb.data.totals.closingCredit)}</td>
+                  <td className="p-3">{balanced ? t('ux.balanced') : t('ux.unbalanced')}</td>
                 </tr>
               </tfoot>
             </table>

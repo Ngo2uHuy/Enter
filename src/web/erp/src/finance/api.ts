@@ -3,13 +3,13 @@ import { apiFetch } from '../api/http';
 import { ApiError, isApiError } from '../api/problem';
 
 const int = z.number().int().nonnegative().refine(Number.isSafeInteger);
-const ledger = z.object({ id: z.string().uuid(), code: z.string(), name: z.string(), ledgerType: z.string(), accountingStandard: z.string(), functionalCurrency: z.string(), state: z.string(), version: int });
-const sub = z.object({ fiscalPeriodId: z.string().uuid(), subledger: z.string(), state: z.string(), closedBy: z.string().uuid().nullable(), closedAt: z.string().nullable(), version: int });
-const period = z.object({ id: z.string().uuid(), ledgerId: z.string().uuid(), fiscalYear: int, periodNo: int, startDate: z.string(), endDate: z.string(), state: z.string(), closedBy: z.string().uuid().nullable(), closedAt: z.string().nullable(), version: int, subledgers: z.array(sub) });
+const ledger = z.object({ id: z.guid(), code: z.string(), name: z.string(), ledgerType: z.string(), accountingStandard: z.string(), functionalCurrency: z.string(), state: z.string(), version: int });
+const sub = z.object({ fiscalPeriodId: z.guid(), subledger: z.string(), state: z.string(), closedBy: z.guid().nullable(), closedAt: z.string().nullable(), version: int });
+const period = z.object({ id: z.guid(), ledgerId: z.guid(), fiscalYear: int, periodNo: int, startDate: z.string(), endDate: z.string(), state: z.string(), closedBy: z.guid().nullable(), closedAt: z.string().nullable(), version: int, subledgers: z.array(sub) });
 
-const tbRow = z.object({ accountId: z.string().uuid(), accountCode: z.string(), accountName: z.string(), openingDebit: z.string(), openingCredit: z.string(), periodDebit: z.string(), periodCredit: z.string(), closingDebit: z.string(), closingCredit: z.string() });
+const tbRow = z.object({ accountId: z.guid(), accountCode: z.string(), accountName: z.string(), openingDebit: z.string(), openingCredit: z.string(), periodDebit: z.string(), periodCredit: z.string(), closingDebit: z.string(), closingCredit: z.string() });
 const tbTotals = z.object({ openingDebit: z.string(), openingCredit: z.string(), periodDebit: z.string(), periodCredit: z.string(), closingDebit: z.string(), closingCredit: z.string() });
-const trialBalance = z.object({ ledgerId: z.string().uuid(), fromDate: z.string(), toDate: z.string(), currency: z.string(), rows: z.array(tbRow), totals: tbTotals, nextCursor: z.string().nullable(), asOf: z.string() });
+const trialBalance = z.object({ ledgerId: z.guid(), fromDate: z.string(), toDate: z.string(), currency: z.string(), rows: z.array(tbRow), totals: tbTotals, nextCursor: z.string().nullable(), asOf: z.string() });
 
 export type LedgerDto = z.infer<typeof ledger>;
 export type FiscalPeriodDto = z.infer<typeof period>;

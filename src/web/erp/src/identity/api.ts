@@ -3,28 +3,28 @@ import { apiFetch } from '../api/http';
 import { ApiError, isApiError } from '../api/problem';
 
 const integer = z.number().int().nonnegative().refine(Number.isSafeInteger);
-const role = z.object({ id: z.string().uuid(), code: z.string(), name: z.string(), version: integer,
+const role = z.object({ id: z.guid(), code: z.string(), name: z.string(), version: integer,
   policyVersion: integer, lastRevision: integer, state: z.string(), permissions: z.array(z.string()) });
-const change = z.object({ id: z.string().uuid(), roleId: z.string().uuid(), revision: integer, basePolicyVersion: integer,
-  name: z.string(), permissions: z.array(z.string()), requiresApproval: z.boolean(), status: z.string(), proposedBy: z.string().uuid(), checksum: z.string(), reason: z.string() });
+const change = z.object({ id: z.guid(), roleId: z.guid(), revision: integer, basePolicyVersion: integer,
+  name: z.string(), permissions: z.array(z.string()), requiresApproval: z.boolean(), status: z.string(), proposedBy: z.guid(), checksum: z.string(), reason: z.string() });
 const result = z.object({ role, change });
 export type IamRole = z.infer<typeof role>;
 export type IamChange = z.infer<typeof change>;
 export type PermissionOption = { key: string; capabilityId: string; description: string; sensitive: boolean };
-const member = z.object({ id: z.string().uuid(), userId: z.string().uuid(), displayName: z.string(), state: z.string(),
+const member = z.object({ id: z.guid(), userId: z.guid(), displayName: z.string(), state: z.string(),
   effectiveFrom: z.string().datetime({ offset: true }), effectiveTo: z.string().datetime({ offset: true }).nullable(), version: integer, userState: z.string() });
-const grant = z.object({ id: z.string().uuid(), membershipId: z.string().uuid(), userId: z.string().uuid(), roleId: z.string().uuid(),
-  rolePolicyVersion: integer, companyId: z.string().uuid().nullable(), effectiveFrom: z.string().datetime({ offset: true }), effectiveTo: z.string().datetime({ offset: true }).nullable(),
-  state: z.string(), version: integer, requiresApproval: z.boolean(), proposedBy: z.string().uuid(), approvedBy: z.string().uuid().nullable(), checksum: z.string(), reason: z.string(),
+const grant = z.object({ id: z.guid(), membershipId: z.guid(), userId: z.guid(), roleId: z.guid(),
+  rolePolicyVersion: integer, companyId: z.guid().nullable(), effectiveFrom: z.string().datetime({ offset: true }), effectiveTo: z.string().datetime({ offset: true }).nullable(),
+  state: z.string(), version: integer, requiresApproval: z.boolean(), proposedBy: z.guid(), approvedBy: z.guid().nullable(), checksum: z.string(), reason: z.string(),
   display: z.object({ memberName: z.string(), roleCode: z.string(), roleName: z.string(), companyCode: z.string().nullable(), companyName: z.string().nullable(),
-    currentRolePolicyVersion: integer, revokedBy: z.string().uuid().nullable(), revokedAt: z.string().datetime({ offset: true }).nullable(), revokedReason: z.string().nullable() }).nullable(),
+    currentRolePolicyVersion: integer, revokedBy: z.guid().nullable(), revokedAt: z.string().datetime({ offset: true }).nullable(), revokedReason: z.string().nullable() }).nullable(),
 });
 export type IamMember = z.infer<typeof member>;
 export type IamGrant = z.infer<typeof grant>;
-const browserSession = z.object({ id: z.string().uuid(), userId: z.string().uuid(), membershipId: z.string().uuid(), displayName: z.string(),
+const browserSession = z.object({ id: z.guid(), userId: z.guid(), membershipId: z.guid(), displayName: z.string(),
   createdAt: z.string().datetime({ offset: true }), lastSeenAt: z.string().datetime({ offset: true }), idleExpiresAt: z.string().datetime({ offset: true }),
   absoluteExpiresAt: z.string().datetime({ offset: true }), state: z.enum(['active', 'expired', 'revoked']), version: integer,
-  current: z.boolean(), revokedAt: z.string().datetime({ offset: true }).nullable(), revokedBy: z.string().uuid().nullable(), revokedReason: z.string().nullable() });
+  current: z.boolean(), revokedAt: z.string().datetime({ offset: true }).nullable(), revokedBy: z.guid().nullable(), revokedReason: z.string().nullable() });
 export type IamBrowserSession = z.infer<typeof browserSession>;
 
 export async function browserSessions(base: string, mine: boolean, afterId: string | undefined, signal: AbortSignal) {
@@ -91,27 +91,27 @@ export function retireRole(base: string, current: IamRole, reason: string, key: 
 }
 
 const invitation = z.object({
-  id: z.string().uuid(), recipientEmail: z.string(), recipientDisplayName: z.string().nullable(), targetUserId: z.string().uuid().nullable(),
-  initialRoleId: z.string().uuid().nullable(), initialRolePolicyVersion: integer.nullable(), initialCompanyId: z.string().uuid().nullable(),
+  id: z.guid(), recipientEmail: z.string(), recipientDisplayName: z.string().nullable(), targetUserId: z.guid().nullable(),
+  initialRoleId: z.guid().nullable(), initialRolePolicyVersion: integer.nullable(), initialCompanyId: z.guid().nullable(),
   initialRequiresApproval: z.boolean(), effectiveFrom: z.string().datetime({ offset: true }), effectiveTo: z.string().datetime({ offset: true }).nullable(),
   expiresAt: z.string().datetime({ offset: true }), status: z.enum(['pending', 'accepted', 'revoked', 'expired']),
-  invitedBy: z.string().uuid(), createdAt: z.string().datetime({ offset: true }), acceptedBy: z.string().uuid().nullable(),
-  acceptedAt: z.string().datetime({ offset: true }).nullable(), membershipId: z.string().uuid().nullable(),
-  revokedBy: z.string().uuid().nullable(), revokedAt: z.string().datetime({ offset: true }).nullable(), revokedReason: z.string().nullable(),
+  invitedBy: z.guid(), createdAt: z.string().datetime({ offset: true }), acceptedBy: z.guid().nullable(),
+  acceptedAt: z.string().datetime({ offset: true }).nullable(), membershipId: z.guid().nullable(),
+  revokedBy: z.guid().nullable(), revokedAt: z.string().datetime({ offset: true }).nullable(), revokedReason: z.string().nullable(),
   version: integer, checksum: z.string(), reason: z.string(),
   display: z.object({ initialRoleCode: z.string().nullable(), initialRoleName: z.string().nullable(), initialCompanyCode: z.string().nullable(),
     initialCompanyName: z.string().nullable(), targetUserDisplayName: z.string().nullable(), invitedByDisplayName: z.string().nullable() }).nullable(),
 });
 const createdInvitation = z.object({ invitation, token: z.string().nullable(), acceptPath: z.string().nullable() });
 const invitationPreview = z.object({
-  invitationId: z.string().uuid(), tenantId: z.string().uuid(), tenantName: z.string(), recipientEmail: z.string(), recipientMatches: z.boolean(),
+  invitationId: z.guid(), tenantId: z.guid(), tenantName: z.string(), recipientEmail: z.string(), recipientMatches: z.boolean(),
   expiresAt: z.string().datetime({ offset: true }), status: z.enum(['pending', 'accepted', 'revoked', 'expired']),
   initialRoleCode: z.string().nullable(), initialRoleName: z.string().nullable(), initialCompanyCode: z.string().nullable(),
   initialCompanyName: z.string().nullable(), initialRequiresApproval: z.boolean(), recovery: z.boolean(),
 });
 const acceptedInvitation = z.object({
-  tenantId: z.string().uuid(), tenantName: z.string(), membershipId: z.string().uuid(), membershipState: z.string(), recovered: z.boolean(),
-  initialGrantId: z.string().uuid().nullable(), initialGrantState: z.string().nullable(), initialGrantNote: z.string().nullable(),
+  tenantId: z.guid(), tenantName: z.string(), membershipId: z.guid(), membershipState: z.string(), recovered: z.boolean(),
+  initialGrantId: z.guid().nullable(), initialGrantState: z.string().nullable(), initialGrantNote: z.string().nullable(),
 });
 export type IamInvitation = z.infer<typeof invitation>;
 export type CreatedInvitation = z.infer<typeof createdInvitation>;
@@ -146,9 +146,9 @@ const authPolicy = z.object({
   sessionIdleMinutes: integer, sessionAbsoluteHours: integer, policyVersion: integer, lastRevision: integer, version: integer,
 });
 const authPolicyChange = z.object({
-  id: z.string().uuid(), revision: integer, basePolicyVersion: integer, requireMfaAdminFinance: z.boolean(),
+  id: z.guid(), revision: integer, basePolicyVersion: integer, requireMfaAdminFinance: z.boolean(),
   requireMfaAllUsers: z.boolean(), stepUpMaxAgeMinutes: integer, sessionIdleMinutes: integer, sessionAbsoluteHours: integer,
-  requiresApproval: z.boolean(), status: z.string(), proposedBy: z.string().uuid(), approvedBy: z.string().uuid().nullable(),
+  requiresApproval: z.boolean(), status: z.string(), proposedBy: z.guid(), approvedBy: z.guid().nullable(),
   checksum: z.string(), reason: z.string(),
 });
 const authPolicyResult = z.object({ policy: authPolicy, change: authPolicyChange });

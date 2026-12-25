@@ -4,6 +4,8 @@ using Erp.Core.Modules.Purchasing.Application;
 
 namespace Erp.Api.Modules.Purchasing;
 
+public sealed record PostServiceAcceptanceRequest(string AcceptanceNo, Guid PoId, Guid SiteWarehouseId, string Quantity, DateOnly AcceptanceDate, Guid? PoLineId = null);
+
 [Capability("PUR-04")]
 [Capability("PUR-05")]
 [Capability("PUR-06")]
@@ -41,6 +43,12 @@ internal static class PurchasingOpsEndpoints
             http.Response.SetETag(r.Version);
             return TypedResults.Created($"{http.Request.Path}/{r.Id:D}", r);
         }).WithName("PostGoodsReceipt").RequireIdempotency("pur.gr.post").WithEntityVersion();
+        g.MapPost("/service-acceptances", async (HttpContext http, ServiceAcceptanceService h, PostServiceAcceptanceRequest b, CancellationToken ct) =>
+        {
+            var r = await h.AcceptAsync(b.AcceptanceNo, b.PoId, b.SiteWarehouseId, b.Quantity, b.AcceptanceDate, ct, b.PoLineId).ConfigureAwait(false);
+            http.Response.SetETag(r.Version);
+            return TypedResults.Created($"{http.Request.Path}/{r.Id:D}", r);
+        }).WithName("PostServiceAcceptance").RequireIdempotency("pur.service.accept").WithEntityVersion();
 
         g.MapGet("/matches", async (PurchaseInvoiceMatchService h, int? limit, CancellationToken ct) =>
             TypedResults.Ok(new { items = await h.ListAsync(limit ?? 50, ct).ConfigureAwait(false) })).WithName("ListInvoiceMatches");

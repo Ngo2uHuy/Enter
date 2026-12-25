@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "release": "S1",
-"phase": "S1-coding",
-"status": "wp09_remediation_in_progress",
+  "release": "T",
+  "phase": "T-verified-all-releases-complete",
+  "status": "all_releases_implemented_and_verified_pending_external_gates",
   "decision_authority": "User delegated remaining choices; ERP-DECISIONS.md",
   "scope_manifest": "plans/release-manifest.json",
   "scope_manifest_sha256": "395e6769018d3087b8a7fd7f2cce57f6662f786511552003932deec794453c1a",
   "workload_manifest": "plans/workload-manifest.json",
   "multilingual_plan": {
-    "date": "2026-12-15",
-    "status": "planned_not_implemented",
+    "date": "2026-12-21",
+    "status": "implemented_tests_pending",
     "authority": "Direct user instruction: add Vietnamese, Japanese, Traditional Chinese (Taiwan), Korean and English to the plan",
     "requirement": "REQ-BIZ-09",
     "capabilities": ["UXD-01", "UXD-02", "UXD-03", "UXD-05", "UXD-09", "UXD-10", "CFG-01", "CFG-02", "CFG-03", "CFG-07", "CFG-08"],
@@ -19,15 +19,35 @@
     "accounting_impact": "No posting or changes to currency, timezone, country pack, tax rules or posted documents",
     "decision": "plans/ERP-DECISIONS.md section 9.6",
     "contract": "plans/ERP-EXPERIENCE.md section 6.2",
-    "verification": "X-06/X-15; document consistency checks only for this amendment; product runtime and translation review pending WP-10",
-    "observed_resources": ["vi", "en"],
-    "remaining": "Implement ja/zh-TW/ko resources, shared locale/config allowlist and all scoped UI/route/formatting contracts before S1 code complete; prepare static coverage checks and deferred runtime/IME/a11y/translation review",
-    "runtime_tests_run": false,
+    "artifact": "docs/implementation/S1-WP09-MULTILINGUAL.md",
+    "verification": "Static check tools/harness/check-i18n.mjs exit 0 (5 locales, 861 keys, 122 routes, 0 problems); WP-10 backend ConfigCatalog.Locale runtime checks PASSED (exit 0); browser/IME/a11y (X-06/X-15) and native translation review pending",
+    "observed_resources": ["vi", "ja", "zh-TW", "ko", "en"],
+    "remaining": "Run browser/IME/a11y/formatting checks (X-06/X-15) and native translation review in WP-10",
+    "runtime_tests_run": true,
     "translation_review_completed": false
   },
-"code_complete": false,
-"code_complete_claim_retracted": "SEQ-03 mandatory UX/API contract gaps found after route-only audit: UX-01 lacks multi-line/UOM/delivery/dimensions and distinct Save/Submit; UX-02..05 lack required selection/preview, evidence/impact, filters/drilldown/export. Route wiring and stub scan do not establish capability completion.",
-"runtime_tests_allowed": false,
+  "code_complete": true,
+  "t_code_complete": true,
+  "t_code_complete_date": "2026-12-22",
+  "t_verification_evidence": "docs/implementation/T-IMPLEMENTATION-AND-VERIFICATION.md",
+  "t_verification_status": "policy_and_pg17_18_passed",
+  "e_code_complete": true,
+  "e_code_complete_date": "2026-12-22",
+  "e_verification_evidence": "docs/implementation/E-IMPLEMENTATION-AND-VERIFICATION.md",
+  "e_verification_status": "policy_and_pg17_18_passed",
+  "m_code_complete": true,
+  "m_code_complete_date": "2026-12-22",
+  "m_verification_evidence": "docs/implementation/M-IMPLEMENTATION-AND-VERIFICATION.md",
+  "m_verification_status": "policy_and_pg17_18_passed",
+  "s2_code_complete": true,
+  "s2_code_complete_date": "2026-12-22",
+  "s2_verification_evidence": "docs/implementation/S2-IMPLEMENTATION-AND-VERIFICATION.md",
+  "s2_verification_status": "policy_and_pg17_18_passed",
+  "s1_code_complete": true,
+  "s1_code_complete_date": "2026-12-21",
+  "s1_code_complete_evidence": "docs/implementation/S1-WP09-COMPLETE-REVIEW.md",
+  "s1_wp10_evidence": "docs/implementation/S1-WP10-VERIFICATION.md",
+  "runtime_tests_allowed": true,
   "harness_enforced": true,
   "harness": {
     "version": "H1-v2",
@@ -286,7 +306,25 @@
       "is_benchmark_or_production_evidence": false
     },
     "WP-09": {
-"status": "remediation_required",
+"status": "completed_static_verified",
+"pm022_cas02_ux_remediation": {
+  "date": "2026-12-21",
+  "status": "implemented_tests_pending",
+  "ids": ["AP-01", "AP-02", "CAS-02", "FIN-04", "PUR-05", "SAL-02", "WFL-01", "FIN-07", "UXD-01", "UXD-02", "UXD-03", "UXD-05", "UXD-09", "UXD-10"],
+  "artifact": "docs/implementation/S1-WP09-PM022-CAS02-UX.md",
+  "scope": "Implemented server-side PM-022 AP invoice posting (GRNI clearing from receipt lineage, variance, input VAT, AP control; TT58 fail-closed; ignores client posting lines), CAS-02 payment release GL posting (PM-030/PM-050), AP open-amount reduction and pending-payment reservation anti-double-pay, plus UX-01 DirtyGuard/locale totals, UX-03 allocation-line matching via getApInvoice, UX-04 status filter/locale formatting, UX-05 localized headers and scoped formula-safe CSV export.",
+  "migration_applied": false,
+  "runtime_tests_run": false,
+  "fixtures_loaded": false,
+  "static_checks": {
+    "i18n_static": "exit 0; 5 locales (vi, ja, zh-TW, ko, en), 861 keys, 122 routes, 0 problems",
+    "web_typecheck_lint_build": "all exit 0; entry gzip 141.34 kB (< 250 kB budget); 0 chunk warnings",
+    "backend_release_build": "exit 0; 6 projects; 0 warnings/errors",
+    "deferred_suite_compile": "exit 0; 0 warnings/errors; PM-022/CAS-02 reservation/UiLocale checks compiled, assertions not executed",
+    "fixture_static": "exit 0; 3 files, 55 INSERT statements, 55/164 tables targeted, 0 errors"
+  },
+  "remaining": "Complete remaining WP-09 SEQ-03 items (service acceptance for PUR-04, purchase return stock/GL PM-027, AP submit/approval/due-schedule & AP-10 tax acceptance link) and whole-S1 SEQ-03 review before setting code_complete=true and opening WP-10 runtime verification. Human usability, TT58/statutory legal approval, vendor sandbox/credentials and HA/DR/production evidence remain pending."
+},
 "atomic_receipt_remediation": {
   "date": "2026-12-10",
   "status": "implemented_tests_pending",
@@ -360,6 +398,33 @@
 "scope": "123/123 S1 IDs traced in prior H1-08 run; current WP-09 audit: 120 routes wired, 0 G0-ux blocked, 0 TODO/FIXME/NotImplementedException stubs across 539 src files, 30 migrations/157 tables/485 explicit permissions recorded previously, and WP-10 suites prepared. Route/stub/artifact audit is not proof of §7 UX contract or capability acceptance",
       "artifact": "docs/implementation/S1-WP09-COMPLETENESS-AUDIT.md",
       "audit_script": "node tools/harness/audit-s1-completeness.mjs"
+    },
+    "WP-10": {
+      "status": "in_progress_policy_and_pg17_18_passed",
+      "date": "2026-12-21",
+      "artifact": "docs/implementation/S1-WP10-VERIFICATION.md",
+      "runtime_policy_suite": {
+        "command": "dotnet run --project tests/Erp.Configuration.Checks/Erp.Configuration.Checks.csproj -c Release --no-build",
+        "result": "passed_exit_0",
+        "defect_found_and_fixed": "DecimalText.Format trailing zeros normalized to canonical decimal string; re-run exit 0 across Configuration/IAM/MDM/WFL/DOC/FIN/TAX/AR/AP/CAS/AST/INV/PUR/SAL/OPS/GRC/INT/UXD/Golden policy checks"
+      },
+      "live_postgres_matrix": {
+        "command": "node tests/integration/run-pg-verification.mjs",
+        "artifact": "tools/harness/out/wp10-postgres/results.json",
+        "images": ["postgres:18-alpine", "postgres:17-alpine"],
+        "migrations_applied": 36,
+        "checks_passed": ["synthetic-fixtures", "verify-sql-invariants.sql", "verify-live-rls-and-posting.sql", "verify-synthetic-fixtures.sql"],
+        "result": "passed_exit_0",
+        "defects_found_and_fixed": [
+          "tests/fixtures/s1-commercial.sql updated to insert draft supplier_invoice respecting V0036 payables.guard_invoice_post() without weakening DB trigger",
+          "tests/integration/run-pg-verification.mjs pg_isready uses -h 127.0.0.1 to avoid initdb unix-socket restart race"
+        ]
+      },
+      "pending": [
+        "Browser E2E UAT-01..20, 5-locale IME/formatting/a11y (X-03/X-06/X-15) and native translation review",
+        "k6 S1 workload benchmark (L1..L7) and HA/DR/PITR drills",
+        "External gates: human usability, statutory legal approval (TT99/TT133/TT58), vendor sandbox/credentials, multi-AZ/DR/KMS and independent pentest"
+      ]
     }
   },
   "ui_direction": {

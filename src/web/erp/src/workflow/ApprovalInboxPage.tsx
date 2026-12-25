@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { companyBasePath } from '@erp/api-client';
-import { Button, DocumentFrame, EmptyState, ErrorState, Input, LoadingState, PermissionDeniedState } from '@erp/design-system';
+import { Button, DocumentFrame, EmptyState, ErrorState, Field, Input, LoadingState, PermissionDeniedState, formatDate, formatMoney } from '@erp/design-system';
 import { useCompanyScope } from '../session/CompanyScope';
 import { useIdempotencyKey } from '../api/idempotency';
 import { isApiError, isUncertainMutationOutcome } from '../api/problem';
@@ -12,14 +12,15 @@ import { useSession } from '../session/SessionProvider';
 
 /** UX-04 (/approvals/inbox): hộp phê duyệt hiển thị snapshot/version/checksum/gross VND; duyệt/từ chối kiểm If-Match & SoD. */
 export function ApprovalInboxPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const scope = useCompanyScope();
   const client = useQueryClient();
   const base = companyBasePath(scope.tenantId, scope.companyId);
   const key = useIdempotencyKey();
   const session = useSession();
+  const [stateFilter, setStateFilter] = useState<'pending' | 'approved' | 'rejected'>('pending');
   const [reasons, setReasons] = useState<Record<string, string>>({});
-  const q = useQuery({ queryKey: scope.key('wfl', 'inbox'), queryFn: ({ signal }) => listApprovalRequests(base, signal, 'pending'), enabled: scope.can('wfl.request.view') });
+  const q = useQuery({ queryKey: scope.key('wfl', 'inbox', stateFilter), queryFn: ({ signal }) => listApprovalRequests(base, signal, stateFilter), enabled: scope.can('wfl.request.view') });
 
   const decideMut = useMutation({
     mutationFn: ({ item, action, reason }: { item: ApprovalInstanceDto; action: 'approve' | 'reject'; reason: string }) =>
@@ -35,6 +36,15 @@ export function ApprovalInboxPage() {
 
   return (
     <DocumentFrame title={t('ux.inboxTitle')} status="pending_approval" subtitle={t('ux.inboxDesc')}>
+      <div className="mb-4 max-w-xs">
+        <Field label={t('ux.inboxFilter')}>
+          <select className="w-full rounded-control border border-line bg-surface p-2 text-sm" value={stateFilter} onChange={(e) => setStateFilter(e.target.value as 'pending' | 'approved' | 'rejected')}>
+            <option value="pending">{t('ux.inboxPending')}</option>
+            <option value="approved">{t('ux.inboxApproved')}</option>
+            <option value="rejected">{t('ux.inboxRejected')}</option>
+          </select>
+        </Field>
+      </div>
       {decideMut.error ? <IamMutationError error={decideMut.error} /> : null}
       {uncertain && decideMut.variables ? <Button onClick={() => decideMut.mutate(decideMut.variables!)} pending={decideMut.isPending}>{t('ux.retrySameDecision')}</Button> : null}
       {q.isPending ? <LoadingState /> : q.isError ? <ErrorState problem={isApiError(q.error) ? q.error.toProblem() : null} onRetry={() => void q.refetch()} />
@@ -42,9 +52,9 @@ export function ApprovalInboxPage() {
           <article key={x.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
               <h2 className="font-medium">{x.documentType} · {x.documentId.slice(0, 8)} v{x.documentVersion} ({x.state})</h2>
-              <p className="text-xs text-fg-muted">Gross {x.grossAmount} {x.currencyCode} ({x.grossAmountVnd} VND) · Level {x.currentLevel}/{x.requiredLevels} · Checksum {x.documentChecksum.slice(0, 12)}</p>
+              <p className="text-xs text-fg-muted">{formatMoney(x.grossAmount, x.currencyCode, { locale: i18n.language })} ({formatMoney(x.grossAmountVnd, 'VND', { locale: i18n.language })}) · L{x.currentLevel}/{x.requiredLevels} · {x.documentChecksum.slice(0, 12)}</p>
               <details className="mt-2 text-sm"><summary>{t('ux.approvalSnapshot')}</summary>
-                <p>{t('ux.submittedAt')}: {x.submittedAt}</p><p>{t('ux.decisionReason')}: {x.reason ?? '—'}</p>
+                <p>{t('ux.submittedAt')}: {formatDate(x.submittedAt, { locale: i18n.language, withTime: true })}</p><p>{t('ux.decisionReason')}: {x.reason ?? '—'}</p>
                 <p className="break-all">{t('ux.snapshotChecksum')}: {x.documentChecksum}</p>
                 <ol>{x.steps.map((step) => <li key={step.id}>{step.levelNo}. {step.requiredRoleCode} · {step.state} · {step.decisionReason} {step.decidedAt}</li>)}</ol>
               </details>

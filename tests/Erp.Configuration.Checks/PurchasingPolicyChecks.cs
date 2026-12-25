@@ -33,7 +33,7 @@ internal static partial class PurchasingPolicyChecks
         var grSvc = new GoodsReceiptService(tx, st, perm, acc, ids, aud, idem,
             receiptEffects, receiptEffects, receiptEffects, receiptEffects, new ReceiptWarehouseAccess());
         var matSvc = new PurchaseInvoiceMatchService(tx, st, perm, acc, ids, aud, idem);
-        var retSvc = new PurchaseReturnService(tx, st, perm, acc, ids, aud, idem);
+        var retSvc = new PurchaseReturnService(tx, st, perm, acc, ids, aud, idem, receiptEffects, receiptEffects, receiptEffects, new ReceiptWarehouseAccess());
 
         // PUR-01: requisition SoD
         var req = await reqSvc.CreateAsync("PR-01", "CC-OPS", Id(20), "10", "1000000", "VND", "Restock", default);
@@ -210,10 +210,11 @@ internal static partial class PurchasingPolicyChecks
             "Large valid intermediate amount must be rounded without decimal precision loss.");
     }
 
-    private sealed class ReceiptEffects : IReceiptAccounting, IInventoryReceiptPort, IPostingService, IOutboxWriter
+    private sealed class ReceiptEffects : IReceiptAccounting, IPurchaseReturnAccounting, IInventoryReceiptPort, IPostingService, IOutboxWriter
     {
         public bool BlockMapping { get; set; }
         public InventoryReceiptRequest? Stock { get; private set; }
+        public InventoryPurchaseReturnRequest? ReturnStock { get; private set; }
         public PostingRequest? Journal { get; private set; }
         public List<IntegrationEvent> Events { get; } = [];
         private int _eventStart;
@@ -230,16 +231,26 @@ internal static partial class PurchasingPolicyChecks
             foreach (var input in inputs) plans.Add(await PrepareAsync(input.ItemId, date, currency, input.Quantity, input.UnitPrice, ct));
             return plans;
         }
+        public Task<PurchaseReturnPostingPlan> PreparePurchaseReturnAsync(Guid receiptId, decimal returnQty, DateOnly postingDate, CancellationToken ct)
+            => Task.FromResult(new PurchaseReturnPostingPlan(Id(91), "VND", 0, returnQty * 110000m, 110000m, "synthetic/PM-027",
+                [new PostingLine(Id(93), [], returnQty * 110000m, 0m, "GRNI rev"), new PostingLine(Id(92), [], 0m, returnQty * 110000m, "Inv cr")]));
         public Task<StockMovementDto> ReceiveAsync(InventoryReceiptRequest request, CancellationToken ct)
         {
             Stock = request;
             return Task.FromResult(new StockMovementDto(Id(94), request.PostingDate, 1, request.WarehouseId, request.ItemId,
                 "receipt", "in", "10", "110000", "1100000", request.FunctionalCurrency, "purchasing.goods_receipt", request.ReceiptId, 1, null, null));
         }
+        public Task<StockMovementDto> ReturnAsync(InventoryPurchaseReturnRequest request, CancellationToken ct)
+        {
+            ReturnStock = request;
+            return Task.FromResult(new StockMovementDto(Id(94), request.PostingDate, 2, request.WarehouseId, request.ItemId,
+                "purchase_return", "out", "2", "110000", "220000", request.FunctionalCurrency, "purchasing.purchase_return", request.ReturnId, 1, null, null));
+        }
         public Task<PeriodLock> LockPeriodAsync(Guid ledger, DateOnly date, CancellationToken ct) => Task.FromResult(new PeriodLock(ledger, Id(95), date, date, "open"));
         public Task<PostingResult> PostAsync(PostingRequest request, CancellationToken ct)
         {
-            Assert(Stock is not null && Stock.ReceiptId == request.Source.SourceId && Events.Count == _eventStart + 1, "Stock and source outbox precede final journal numbering.");
+            if (request.Source.SourceType == "purchasing.goods_receipt")
+                Assert(Stock is not null && Stock.ReceiptId == request.Source.SourceId && Events.Count == _eventStart + 1, "Stock and source outbox precede final journal numbering.");
             Journal = request;
             return Task.FromResult(new PostingResult(Id(96), "GRNI-001", false));
         }

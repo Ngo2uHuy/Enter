@@ -44,5 +44,11 @@ public static class DecimalText
         return true;
     }
 
-    public static string Format(decimal value) => value.ToString(CultureInfo.InvariantCulture);
+    public static string Format(decimal value)
+    {
+        var text = value.ToString(CultureInfo.InvariantCulture);
+        if (!text.Contains('.', StringComparison.Ordinal)) return text;
+        text = text.TrimEnd('0').TrimEnd('.');
+        return text is "" or "-0" ? "0" : text;
+    }
 }

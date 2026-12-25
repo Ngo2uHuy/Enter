@@ -18,7 +18,7 @@ namespace Erp.Core.Modules.Payables.Application;
 [Capability("AP-03")]
 [Capability("AP-04")]
 [Capability("AP-05")]
-public sealed class ApInvoiceService(ITransactionRunner transactions, IApStore store, IPostingService posting,
+public sealed class ApInvoiceService(ITransactionRunner transactions, IApStore store, IPostingService posting, IApInvoiceAccounting accounting,
     IPermissionService permissions, IExecutionScopeAccessor scopes, IIdGenerator ids, IAuditWriter audit, IdempotencyCompletion idempotency)
 {
     public Task<IReadOnlyList<SupplierInvoiceDto>> ListInvoicesAsync(Guid? partyId, int limit, CancellationToken ct)
@@ -53,6 +53,52 @@ public sealed class ApInvoiceService(ITransactionRunner transactions, IApStore s
         }, cancellationToken);
     }
 
+    public Task<SupplierInvoiceDto> SubmitInvoiceAsync(Guid id, long expectedVersion, CancellationToken cancellationToken)
+        => transactions.ExecuteAsync(async ct =>
+        {
+            RequireCompany();
+            await permissions.RequireAsync(ApPermissions.InvoiceSubmit, ct).ConfigureAwait(false);
+            if (idempotency.Replay is { } replay)
+                return await store.GetInvoiceAsync(ReplayId(replay.ResourceId), ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            await store.LockInvoiceSourcesAsync(id, ct).ConfigureAwait(false);
+            var cur = await store.LockInvoiceAsync(id, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            if (cur.Version != expectedVersion) throw new ErpException(PlatformErrors.VersionMismatch());
+            if (cur.State != "draft") throw Invalid("state", "Only a draft invoice can be submitted.");
+            if (cur.IsHeld || !cur.MatchReady)
+                throw new ErpException(new ErpError("ap.invoice.held", ErrorKind.Conflict, "Current source match and dispute release are required before submit."));
+            var open = DecimalText.TryParse(cur.OpenAmount, 8, 20, out var o) ? o : 0m;
+            var next = cur with { State = "submitted" };
+            await store.UpdateInvoiceAsync(next, open, ct).ConfigureAwait(false);
+            var saved = await store.GetInvoiceAsync(id, ct).ConfigureAwait(false) ?? next with { Version = cur.Version + 1 };
+            await audit.WriteAsync(new AuditEntry("ap.invoice.submitted", "ap.invoice", id, "AP-01", cur.SupplierInvoiceNo), ct).ConfigureAwait(false);
+            await idempotency.CompleteAsync(new(200, "ap.invoice", id, saved.Version, null, null, null, null), ct).ConfigureAwait(false);
+            return saved;
+        }, cancellationToken);
+
+    public Task<SupplierInvoiceDto> ApproveInvoiceAsync(Guid id, long expectedVersion, CancellationToken cancellationToken)
+        => transactions.ExecuteAsync(async ct =>
+        {
+            RequireCompany();
+            await permissions.RequireAsync(ApPermissions.InvoiceApprove, ct).ConfigureAwait(false);
+            if (idempotency.Replay is { } replay)
+                return await store.GetInvoiceAsync(ReplayId(replay.ResourceId), ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            var actor = scopes.Current.RequiredUser.Value;
+            await store.LockInvoiceSourcesAsync(id, ct).ConfigureAwait(false);
+            var cur = await store.LockInvoiceAsync(id, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
+            if (cur.Version != expectedVersion) throw new ErpException(PlatformErrors.VersionMismatch());
+            if (cur.State != "submitted") throw Invalid("state", "Only a submitted invoice can be approved.");
+            if (cur.CreatedBy == actor) throw new ErpException(new ErpError("iam.sod.same_actor", ErrorKind.Forbidden, "Invoice maker cannot self-approve (AP-01)."));
+            if (cur.IsHeld || !cur.MatchReady)
+                throw new ErpException(new ErpError("ap.invoice.held", ErrorKind.Conflict, "Current source match and dispute release are required before approval."));
+            var open = DecimalText.TryParse(cur.OpenAmount, 8, 20, out var o) ? o : 0m;
+            var next = cur with { State = "approved", ApprovedBy = actor };
+            await store.UpdateInvoiceAsync(next, open, ct).ConfigureAwait(false);
+            var saved = await store.GetInvoiceAsync(id, ct).ConfigureAwait(false) ?? next with { Version = cur.Version + 1 };
+            await audit.WriteAsync(new AuditEntry("ap.invoice.approved", "ap.invoice", id, "AP-01", cur.SupplierInvoiceNo), ct).ConfigureAwait(false);
+            await idempotency.CompleteAsync(new(200, "ap.invoice", id, saved.Version, null, null, null, null), ct).ConfigureAwait(false);
+            return saved;
+        }, cancellationToken);
+
     public Task<SupplierInvoiceDto> PostInvoiceAsync(Guid id, long expectedVersion, IReadOnlyList<PostingLine>? lines, CancellationToken cancellationToken)
         => transactions.ExecuteAsync<SupplierInvoiceDto>(async ct =>
         {
@@ -66,12 +112,30 @@ public sealed class ApInvoiceService(ITransactionRunner transactions, IApStore s
             await store.LockInvoiceSourcesAsync(id, ct).ConfigureAwait(false);
             cur = await store.LockInvoiceAsync(id, ct).ConfigureAwait(false) ?? throw new ErpException(PlatformErrors.NotFound("ap invoice"));
             if (cur.Version != expectedVersion) throw new ErpException(PlatformErrors.VersionMismatch());
+            if (cur.State is not ("draft" or "submitted" or "approved") || cur.JournalId is not null)
+                throw new ErpException(new ErpError("ap.invoice.invalid_state", ErrorKind.Conflict, "Only an unposted invoice can be posted."));
             if (cur.IsHeld || !cur.MatchReady)
                 throw new ErpException(new ErpError("ap.invoice.held", ErrorKind.Conflict, "Current source match and dispute release are required."));
-            // PM-022 must resolve original GRNI value, price/FX differences, input tax and AP control.
-            // Caller-provided posting lines and null journals cannot bypass the authoritative policy.
-            throw new ErpException(new ErpError("ap.invoice.posting_policy_unavailable", ErrorKind.Conflict,
-                "PM-022 invoice accounting policy is not implemented; invoice remains unposted."));
+            // PM-022 authoritative policy: caller-supplied posting lines are ignored; server resolves GRNI, variance, VAT and AP control.
+            if (!DecimalText.TryParse(cur.ExchangeRate, 12, 20, out var rate) || !DecimalText.TryParse(cur.SubtotalAmount, 8, 20, out var sub)
+                || !DecimalText.TryParse(cur.TaxAmount, 8, 20, out var tax) || !DecimalText.TryParse(cur.TotalAmount, 8, 20, out var tot))
+                throw Invalid("amount", "Stored invoice amounts are invalid.");
+            var lineBasis = cur.Lines.Select(l => new ApInvoiceLineBasis(
+                l.Id,
+                DecimalText.TryParse(l.Quantity, 8, 20, out var q) ? q : 0m,
+                DecimalText.TryParse(l.NetAmount, 8, 20, out var n) ? n : 0m,
+                DecimalText.TryParse(l.TaxAmount, 8, 20, out var v) ? v : 0m,
+                l.ReceiptId)).ToArray();
+            var plan = await accounting.PrepareApInvoiceAsync(cur.LedgerId, cur.InvoiceDate, cur.CurrencyCode, rate, sub, tax, lineBasis, ct).ConfigureAwait(false);
+            var posted = await posting.PostAsync(new PostingRequest(
+                cur.LedgerId, cur.InvoiceDate, new PostingSourceKey("ap.invoice", cur.Id, cur.Version, plan.PostingPurpose),
+                $"AP Invoice {cur.SupplierInvoiceNo}", plan.PolicyVersion, plan.Lines), ct).ConfigureAwait(false);
+            var next = cur with { State = "posted", JournalId = posted.JournalId, OpenAmount = cur.TotalAmount };
+            await store.UpdateInvoiceAsync(next, tot, ct).ConfigureAwait(false);
+            var saved = await store.GetInvoiceAsync(id, ct).ConfigureAwait(false) ?? next with { Version = cur.Version + 1 };
+            await audit.WriteAsync(new AuditEntry("ap.invoice.posted", "ap.invoice", id, "AP-01", $"Journal {posted.DocumentNumber}"), ct).ConfigureAwait(false);
+            await idempotency.CompleteAsync(new(200, "ap.invoice", id, saved.Version, null, null, null, null), ct).ConfigureAwait(false);
+            return saved;
         }, cancellationToken);
 
     public Task<SupplierInvoiceDto> CancelInvoiceAsync(Guid id, long expectedVersion, string reason, CancellationToken cancellationToken)

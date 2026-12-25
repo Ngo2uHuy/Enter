@@ -19,13 +19,13 @@ public sealed partial class PurchasingStore
             r => new SupplierInvoiceMatchSource(r.GetGuid(0), r.GetString(1), DecimalText.Format(r.GetDecimal(2)), r.GetString(3)) { CreatedBy = r.GetGuid(4) }, ct, C(new SqlParam("invoice", invoiceId))).ConfigureAwait(false);
         if (source is null) return null;
         var lines = await db.QueryAsync("SELECT id,line_no,description,quantity,net_amount,tax_amount,po_id,po_line_id,receipt_id FROM payables.supplier_invoice_line WHERE tenant_id=@tenant AND company_id=@company AND invoice_id=@invoice ORDER BY line_no",
-            r => new Erp.Core.Modules.Payables.Contracts.SupplierInvoiceLineDto(r.GetGuid(0),r.GetInt32(1),r.GetString(2),DecimalText.Format(r.GetDecimal(3)),DecimalText.Format(r.GetDecimal(4)),DecimalText.Format(r.GetDecimal(5)),r.GetNullableGuid(6),r.GetNullableGuid(7),r.GetNullableGuid(8)), ct, C(new SqlParam("invoice", invoiceId))).ConfigureAwait(false);
+            r => new Erp.Core.Modules.Payables.Contracts.SupplierInvoiceLineDto(r.GetGuid(0), r.GetInt32(1), r.GetString(2), DecimalText.Format(r.GetDecimal(3)), DecimalText.Format(r.GetDecimal(4)), DecimalText.Format(r.GetDecimal(5)), r.GetNullableGuid(6), r.GetNullableGuid(7), r.GetNullableGuid(8)), ct, C(new SqlParam("invoice", invoiceId))).ConfigureAwait(false);
         return source with { Lines = lines };
     }
 
     public Task<decimal> GetOtherAllocatedQuantityAsync(Guid invoiceId, Guid? invoiceLineId, Guid poId, Guid? poLineId, Guid? receiptId, CancellationToken ct)
         => db.QuerySingleOrDefaultAsync("SELECT coalesce(sum(m.invoice_qty),0) FROM purchasing.invoice_match m JOIN payables.supplier_invoice i ON i.tenant_id=m.tenant_id AND i.company_id=m.company_id AND i.id=m.supplier_invoice_id WHERE m.tenant_id=@tenant AND m.company_id=@company AND m.po_id=@po AND m.po_line_id IS NOT DISTINCT FROM @line AND (@receipt::uuid IS NULL OR m.receipt_id=@receipt) AND m.is_current AND i.state <> 'cancelled' AND NOT (m.supplier_invoice_id=@invoice AND m.invoice_line_id IS NOT DISTINCT FROM @invoiceLine)",
-            r => r.GetDecimal(0), ct, C(new SqlParam("po",poId), SqlParam.Uuid("line",poLineId), SqlParam.Uuid("receipt",receiptId), new SqlParam("invoice",invoiceId),SqlParam.Uuid("invoiceLine",invoiceLineId)));
+            r => r.GetDecimal(0), ct, C(new SqlParam("po", poId), SqlParam.Uuid("line", poLineId), SqlParam.Uuid("receipt", receiptId), new SqlParam("invoice", invoiceId), SqlParam.Uuid("invoiceLine", invoiceLineId)));
 
     public Task<bool> IsActiveSupplierAsync(Guid supplierId, CancellationToken ct)
         => db.QuerySingleOrDefaultAsync("SELECT EXISTS (SELECT 1 FROM master.party p WHERE p.tenant_id = @tenant AND p.id = @id AND p.is_supplier AND p.status = 'active' AND NOT EXISTS (SELECT 1 FROM master.party_company_override o WHERE o.tenant_id = @tenant AND o.company_id = @company AND o.party_id = p.id AND o.status <> 'active'))",

@@ -6,6 +6,16 @@ import tailwindcss from '@tailwindcss/vite';
 // Tách vendor chunks (UXD-11) giữ entry bundle gọn và loại cảnh báo chunk > 500 kB.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  server: {
+    host: '127.0.0.1',
+    port: 5173,
+    proxy: {
+      '/api': { target: 'http://127.0.0.1:5000', changeOrigin: false, xfwd: true },
+      '/bff': { target: 'http://127.0.0.1:5000', changeOrigin: false, xfwd: true },
+      '/mcp': { target: 'http://127.0.0.1:5000', changeOrigin: false, xfwd: true },
+      '/openapi': { target: 'http://127.0.0.1:5000', changeOrigin: false, xfwd: true },
+    },
+  },
   build: {
     sourcemap: true,
     target: 'es2022',

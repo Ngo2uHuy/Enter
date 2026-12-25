@@ -56,6 +56,28 @@ internal static class Program
             Reject(() => definition.Validate(document.RootElement), "platform.validation.failed");
         }
 
+        // REQ-BIZ-09 / EXPERIENCE §6.2: ui.locale allowlist (vi, ja, zh-TW, ko, en) and alias normalization; zh-CN rejected.
+        var localeDef = catalog.Get(ConfigCatalog.Locale.Key);
+        Assert(localeDef.DefaultValue.GetString() == "vi", "ui.locale default must be vi.");
+        foreach (var (raw, expected) in new[]
+        {
+            ("\"vi\"", "vi"), ("\"vi-VN\"", "vi"),
+            ("\"ja\"", "ja"), ("\"ja-JP\"", "ja"),
+            ("\"zh-TW\"", "zh-TW"),
+            ("\"ko\"", "ko"), ("\"ko-KR\"", "ko"),
+            ("\"en\"", "en"), ("\"en-US\"", "en"),
+        })
+        {
+            using var doc = JsonDocument.Parse(raw);
+            var normalized = localeDef.Validate(doc.RootElement);
+            Assert(normalized.GetString() == expected, $"ui.locale {raw} must normalize to {expected}.");
+        }
+        foreach (var invalidLocale in new[] { "\"zh-CN\"", "\"zh\"", "\"fr\"", "\"\"" })
+        {
+            using var doc = JsonDocument.Parse(invalidLocale);
+            Reject(() => localeDef.Validate(doc.RootElement), "platform.validation.failed");
+        }
+
         var own = new Fixture();
         own.Store.Row = own.Change("pending_approval", own.Actor);
         await RejectAsync(() => own.Handler.TransitionAsync(own.Command(), "approve", default), "iam.sod.same_actor");
@@ -133,8 +155,17 @@ internal static class Program
         await SalesPolicyChecks.RunAsync().ConfigureAwait(false);
         await SalesLinesChecks.RunAsync().ConfigureAwait(false);
         await OperationsPolicyChecks.RunAsync().ConfigureAwait(false);
+        await S2PolicyChecks.RunAsync().ConfigureAwait(false);
+        await MPolicyChecks.RunAsync().ConfigureAwait(false);
+        await EPolicyChecks.RunAsync().ConfigureAwait(false);
+        await TPolicyChecks.RunAsync().ConfigureAwait(false);
+        await VerpPracticesPolicyChecks.RunAsync().ConfigureAwait(false);
+        await VerpModulesPolicyChecks.RunAsync().ConfigureAwait(false);
+        Erp.Core.Modules.VerpWave1Hrm.Contracts.VerpWave1HrmPolicyChecks.Run();
+        Erp.Core.Modules.VerpWave2Inventory.Contracts.VerpWave2InventoryPolicyChecks.Run();
+        Erp.Core.Modules.VerpExtendedSuite.Contracts.VerpExtendedSuitePolicyChecks.Run();
         await GoldenFinancialFixtureChecks.RunAsync().ConfigureAwait(false);
-        Console.WriteLine("Configuration/IAM/MDM/WFL/DOC/FIN/TAX/AR/AP/CAS/AST/INV/PUR/SAL/OPS/GRC/INT/UXD/Golden policy checks passed. DB/HTTP/worker/UX verification remains separate.");
+        Console.WriteLine("Configuration/IAM/MDM/WFL/DOC/FIN/TAX/AR/AP/CAS/AST/INV/PUR/SAL/OPS/GRC/INT/UXD/CRM/PAY/BIA/WEB/EXT/WMS/SCM/PLN/MFG/QMS/MNT/BUD/CST/HRM/PRJ/SVC/RET/ICO/CON/EPM/ENT/GLOBAL/VERP-BP/VERP-MODULES/VERP-WAVES1-6/Golden policy checks passed. DB/HTTP/worker/UX verification remains separate.");
     }
 
     private static void Assert(bool condition, string message)

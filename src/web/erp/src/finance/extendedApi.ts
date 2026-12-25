@@ -3,21 +3,21 @@ import { apiFetch } from '../api/http';
 import { ApiError, isApiError } from '../api/problem';
 
 const int = z.number().int().nonnegative().refine(Number.isSafeInteger);
-const journal = z.object({ id: z.string().uuid(), postingDate: z.string(), journalType: z.string(), state: z.string(), documentNumber: z.string().nullable(), description: z.string(), totalDebit: z.string(), version: int, createdAt: z.string() });
-const journalDetail = journal.extend({ ledgerId: z.string().uuid(), reference: z.string().nullable(), currency: z.string(), totalCredit: z.string(),
-  lines: z.array(z.object({ lineNo: int, accountId: z.string().uuid(), accountCode: z.string(), description: z.string().nullable(), debit: z.string(), credit: z.string() })),
-  sources: z.array(z.object({ sourceType: z.string(), sourceId: z.string().uuid(), sourceVersion: int, postingPurpose: z.string() })),
+const journal = z.object({ id: z.guid(), postingDate: z.string(), journalType: z.string(), state: z.string(), documentNumber: z.string().nullable(), description: z.string(), totalDebit: z.string(), version: int, createdAt: z.string() });
+const journalDetail = journal.extend({ ledgerId: z.guid(), reference: z.string().nullable(), currency: z.string(), totalCredit: z.string(),
+  lines: z.array(z.object({ lineNo: int, accountId: z.guid(), accountCode: z.string(), description: z.string().nullable(), debit: z.string(), credit: z.string() })),
+  sources: z.array(z.object({ sourceType: z.string(), sourceId: z.guid(), sourceVersion: int, postingPurpose: z.string() })),
 });
-const mapping = z.object({ id: z.string().uuid(), eventType: z.string(), regimeId: z.string(), versionNo: int, debitRole: z.string(), creditRole: z.string(), taxRole: z.string().nullable(), description: z.string(), status: z.string(), version: int });
-const recurring = z.object({ id: z.string().uuid(), code: z.string(), name: z.string(), ledgerId: z.string().uuid(), frequency: z.string(), autoReverseNextPeriod: z.boolean(), nextRunDate: z.string(), status: z.string(), lastRunPeriodKey: z.string().nullable(), version: int });
-const cfPol = z.object({ id: z.string().uuid(), ledgerId: z.string().uuid(), method: z.string(), mappingVersion: int, status: z.string(), version: int });
-const fxRun = z.object({ id: z.string().uuid(), ledgerId: z.string().uuid(), fiscalPeriodId: z.string().uuid(), revalDate: z.string(), currencyCode: z.string(), closingBuyRate: z.string(), closingSellRate: z.string(), postingMode: z.string(), netGainLoss: z.string(), status: z.string(), version: int });
-const statRep = z.object({ id: z.string().uuid(), ledgerId: z.string().uuid(), regimeId: z.string(), reportRole: z.string(), fiscalYear: int, periodFrom: z.string(), periodTo: z.string(), snapshotSha256: z.string(), status: z.string(), version: int });
-const closeRun = z.object({ id: z.string().uuid(), ledgerId: z.string().uuid(), fiscalPeriodId: z.string().uuid(), closingKind: z.string(), netResult: z.string(), status: z.string(), version: int });
-const ibTx = z.object({ id: z.string().uuid(), sourceBranchId: z.string().uuid(), targetBranchId: z.string().uuid(), postingDate: z.string(), txKind: z.string(), amount: z.string(), currencyCode: z.string(), reconciled: z.boolean(), status: z.string(), version: int });
-const transRun = z.object({ id: z.string().uuid(), sourceCurrency: z.string(), targetCurrency: z.string(), closingRate: z.string(), averageRate: z.string(), historicalRate: z.string(), translationEquityDiff: z.string(), status: z.string(), version: int });
-const prov = z.object({ id: z.string().uuid(), provisionKind: z.string(), basisSummary: z.string(), amount: z.string(), currencyCode: z.string(), status: z.string(), version: int });
-const cutBatch = z.object({ id: z.string().uuid(), ledgerId: z.string().uuid(), cutoffDate: z.string(), sourceHash: z.string(), revisionNo: int, glTotalDebit: z.string(), glTotalCredit: z.string(), reconciled: z.boolean(), status: z.string(), version: int });
+const mapping = z.object({ id: z.guid(), eventType: z.string(), regimeId: z.string(), versionNo: int, debitRole: z.string(), creditRole: z.string(), taxRole: z.string().nullable(), description: z.string(), status: z.string(), version: int });
+const recurring = z.object({ id: z.guid(), code: z.string(), name: z.string(), ledgerId: z.guid(), frequency: z.string(), autoReverseNextPeriod: z.boolean(), nextRunDate: z.string(), status: z.string(), lastRunPeriodKey: z.string().nullable(), version: int });
+const cfPol = z.object({ id: z.guid(), ledgerId: z.guid(), method: z.string(), mappingVersion: int, status: z.string(), version: int });
+const fxRun = z.object({ id: z.guid(), ledgerId: z.guid(), fiscalPeriodId: z.guid(), revalDate: z.string(), currencyCode: z.string(), closingBuyRate: z.string(), closingSellRate: z.string(), postingMode: z.string(), netGainLoss: z.string(), status: z.string(), version: int });
+const statRep = z.object({ id: z.guid(), ledgerId: z.guid(), regimeId: z.string(), reportRole: z.string(), fiscalYear: int, periodFrom: z.string(), periodTo: z.string(), snapshotSha256: z.string(), status: z.string(), version: int });
+const closeRun = z.object({ id: z.guid(), ledgerId: z.guid(), fiscalPeriodId: z.guid(), closingKind: z.string(), netResult: z.string(), status: z.string(), version: int });
+const ibTx = z.object({ id: z.guid(), sourceBranchId: z.guid(), targetBranchId: z.guid(), postingDate: z.string(), txKind: z.string(), amount: z.string(), currencyCode: z.string(), reconciled: z.boolean(), status: z.string(), version: int });
+const transRun = z.object({ id: z.guid(), sourceCurrency: z.string(), targetCurrency: z.string(), closingRate: z.string(), averageRate: z.string(), historicalRate: z.string(), translationEquityDiff: z.string(), status: z.string(), version: int });
+const prov = z.object({ id: z.guid(), provisionKind: z.string(), basisSummary: z.string(), amount: z.string(), currencyCode: z.string(), status: z.string(), version: int });
+const cutBatch = z.object({ id: z.guid(), ledgerId: z.guid(), cutoffDate: z.string(), sourceHash: z.string(), revisionNo: int, glTotalDebit: z.string(), glTotalCredit: z.string(), reconciled: z.boolean(), status: z.string(), version: int });
 
 export type PostingMappingDto = z.infer<typeof mapping>;
 export type RecurringDto = z.infer<typeof recurring>;

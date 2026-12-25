@@ -3,7 +3,7 @@ import { apiFetch } from '../api/http';
 import { ApiError, isApiError } from '../api/problem';
 
 const int = z.number().int().nonnegative().refine(Number.isSafeInteger);
-const uuid = z.string().uuid();
+const uuid = z.guid();
 const str = z.string();
 
 const consent = z.object({ id: uuid, subjectRef: str, purposeCode: str, consentVersion: str, granted: z.boolean(), proofHash: str, recordedAt: str, withdrawnAt: str.nullable(), version: int });

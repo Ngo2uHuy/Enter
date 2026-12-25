@@ -144,7 +144,7 @@ function ConfigHistory({ configKey, currentValue, latestRevision }: { configKey:
       {query.data.items.map((row) => <li key={row.id} className="space-y-3 p-4">
         <div className="flex flex-wrap items-center gap-2 text-sm"><span className="font-medium">{t('configuration.revision')} {row.revision}</span>
           <span className="rounded-control bg-muted px-2 py-1 text-xs">{t(`configuration.states.${row.status === 'approved' && !row.requiresApproval ? 'ready' : row.status}`, { defaultValue: row.status })}</span>
-          <span className="text-xs text-fg-muted">{new Intl.DateTimeFormat(i18n.language, { dateStyle: 'short', timeStyle: 'short' }).format(new Date(row.effectiveFrom))}</span>
+          <span className="text-xs text-fg-muted">{formatDate(row.effectiveFrom, { locale: i18n.language, withTime: true })}</span>
         </div>
         <ValuePreview value={row.value} /><p className="break-words text-sm text-fg-muted">{row.reason}</p>
         <div className="flex flex-wrap gap-2">

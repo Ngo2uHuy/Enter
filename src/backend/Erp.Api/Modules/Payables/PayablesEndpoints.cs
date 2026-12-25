@@ -34,6 +34,18 @@ public static class PayablesEndpoints
             http.Response.SetETag(r.Version);
             return TypedResults.Created($"{http.Request.Path}/{r.Id:D}", r);
         }).WithName("CreateApInvoice").RequireIdempotency("ap.invoice.create").WithEntityVersion();
+        g.MapPost("/invoices/{id:guid}/submit", async (HttpContext http, ApInvoiceService h, Guid id, CancellationToken ct) =>
+        {
+            var r = await h.SubmitInvoiceAsync(id, http.Request.RequireIfMatch(), ct).ConfigureAwait(false);
+            http.Response.SetETag(r.Version);
+            return TypedResults.Ok(r);
+        }).WithName("SubmitApInvoice").RequireIdempotency("ap.invoice.submit").WithEntityVersion(true);
+        g.MapPost("/invoices/{id:guid}/approve", async (HttpContext http, ApInvoiceService h, Guid id, CancellationToken ct) =>
+        {
+            var r = await h.ApproveInvoiceAsync(id, http.Request.RequireIfMatch(), ct).ConfigureAwait(false);
+            http.Response.SetETag(r.Version);
+            return TypedResults.Ok(r);
+        }).WithName("ApproveApInvoice").RequireIdempotency("ap.invoice.approve").WithEntityVersion(true);
         g.MapPost("/invoices/{id:guid}/post", async (HttpContext http, ApInvoiceService h, Guid id, CancellationToken ct) =>
         {
             var r = await h.PostInvoiceAsync(id, http.Request.RequireIfMatch(), null, ct).ConfigureAwait(false);

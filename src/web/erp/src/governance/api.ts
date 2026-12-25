@@ -3,10 +3,10 @@ import { apiFetch } from '../api/http';
 import { ApiError, isApiError } from '../api/problem';
 
 const int = z.number().int().nonnegative().refine(Number.isSafeInteger);
-const dataScope = z.object({ id: z.string().uuid(), membershipId: z.string().uuid(), memberName: z.string(), scopeKind: z.string(), orgUnitId: z.string().uuid().nullable(), orgUnitCode: z.string().nullable(), warehouseId: z.string().uuid().nullable(), warehouseCode: z.string().nullable(), state: z.string(), grantedBy: z.string().uuid(), reason: z.string(), version: int });
+const dataScope = z.object({ id: z.guid(), membershipId: z.guid(), memberName: z.string(), scopeKind: z.string(), orgUnitId: z.guid().nullable(), orgUnitCode: z.string().nullable(), warehouseId: z.guid().nullable(), warehouseCode: z.string().nullable(), state: z.string(), grantedBy: z.guid(), reason: z.string(), version: int });
 const fieldRule = z.object({ fieldKey: z.string(), classification: z.string(), maskStrategy: z.string(), unmaskPermissionKey: z.string(), mandatory: z.boolean(), version: int, reason: z.string() });
 const sodRule = z.object({ ruleId: z.string(), defaultEnforcement: z.string(), hardBlockLocked: z.boolean(), enforcement: z.string(), enabled: z.boolean(), conflictPair: z.string(), risk: z.string(), compensatingControl: z.string(), version: int });
-const sodException = z.object({ id: z.string().uuid(), ruleId: z.string(), membershipId: z.string().uuid(), memberName: z.string(), memberUserId: z.string().uuid(), companyId: z.string().uuid().nullable(), companyCode: z.string().nullable(), compensatingControl: z.string(), reason: z.string(), effectiveFrom: z.string().datetime({ offset: true }), expiresAt: z.string().datetime({ offset: true }), status: z.string(), requestedBy: z.string().uuid(), approvedBy: z.string().uuid().nullable(), checksum: z.string(), version: int });
+const sodException = z.object({ id: z.guid(), ruleId: z.string(), membershipId: z.guid(), memberName: z.string(), memberUserId: z.guid(), companyId: z.guid().nullable(), companyCode: z.string().nullable(), compensatingControl: z.string(), reason: z.string(), effectiveFrom: z.string().datetime({ offset: true }), expiresAt: z.string().datetime({ offset: true }), status: z.string(), requestedBy: z.guid(), approvedBy: z.guid().nullable(), checksum: z.string(), version: int });
 
 export type DataScopeGrant = z.infer<typeof dataScope>;
 export type FieldMaskingRule = z.infer<typeof fieldRule>;

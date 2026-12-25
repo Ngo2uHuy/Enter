@@ -116,6 +116,44 @@ const toRoute = (def: RouteDef): RouteObject => ({
     if (def.path === 'sales/reservations') { const { SalesDeliveriesPage } = await import('../sales/SalesOpsPages'); return { Component: SalesDeliveriesPage }; }
     if (def.path === 'sales/invoice-requests') { const { InvoiceRequestsPage } = await import('../sales/SalesOpsPages'); return { Component: InvoiceRequestsPage }; }
     if (def.path === 'sales/returns') { const { SalesReturnsPage } = await import('../sales/SalesOpsPages'); return { Component: SalesReturnsPage }; }
+    if (def.path === 'crm/leads') { const { CrmLeadsPage } = await import('../s2/S2Pages'); return { Component: CrmLeadsPage }; }
+    if (def.path === 'crm/contacts') { const { CrmContactsPage } = await import('../s2/S2Pages'); return { Component: CrmContactsPage }; }
+    if (def.path === 'crm/opportunities') { const { CrmOpportunitiesPage } = await import('../s2/S2Pages'); return { Component: CrmOpportunitiesPage }; }
+    if (def.path === 'crm/activities') { const { CrmActivitiesPage } = await import('../s2/S2Pages'); return { Component: CrmActivitiesPage }; }
+    if (def.path === 'payroll/insurance') { const { PayrollInsurancePage } = await import('../s2/S2Pages'); return { Component: PayrollInsurancePage }; }
+    if (def.path === 'analytics/reports') { const { AnalyticsReportsPage } = await import('../s2/S2Pages'); return { Component: AnalyticsReportsPage }; }
+    if (def.path === 'analytics/dashboards') { const { AnalyticsDashboardsPage } = await import('../s2/S2Pages'); return { Component: AnalyticsDashboardsPage }; }
+    if (def.path === 'web/pages') { const { WebCmsPagesPage } = await import('../s2/S2Pages'); return { Component: WebCmsPagesPage }; }
+    if (def.path === 'web/redirects') { const { WebRedirectsPage } = await import('../s2/S2Pages'); return { Component: WebRedirectsPage }; }
+    if (def.path === 'web/seo-governance') { const { WebSeoGovernancePage } = await import('../s2/S2Pages'); return { Component: WebSeoGovernancePage }; }
+    if (def.path === 'extensions/contracts') { const { ExtensionsHubPage } = await import('../m/MPages'); return { Component: ExtensionsHubPage }; }
+    if (def.path === 'wms/bins') { const { WmsOperationsPage } = await import('../m/MPages'); return { Component: WmsOperationsPage }; }
+    if (def.path === 'scm/shipments') { const { ScmShipmentsPage } = await import('../m/MPages'); return { Component: ScmShipmentsPage }; }
+    if (def.path === 'mfg/production-orders') { const { ManufacturingOrdersPage } = await import('../m/MPages'); return { Component: ManufacturingOrdersPage }; }
+    if (def.path === 'budget/envelopes') { const { BudgetEnvelopesPage } = await import('../m/MPages'); return { Component: BudgetEnvelopesPage }; }
+    if (def.path === 'hrm/employees') { const { HrmEmployeesPage } = await import('../m/MPages'); return { Component: HrmEmployeesPage }; }
+    if (def.path === 'payroll/runs') { const { PayrollRunsPage } = await import('../m/MPages'); return { Component: PayrollRunsPage }; }
+    if (def.path === 'projects/list') { const { ProjectsHubPage } = await import('../m/MPages'); return { Component: ProjectsHubPage }; }
+    if (def.path === 'service/tickets') { const { ServiceTicketsPage } = await import('../m/MPages'); return { Component: ServiceTicketsPage }; }
+    if (def.path === 'retail/pos-shifts') { const { RetailPosPage } = await import('../m/MPages'); return { Component: RetailPosPage }; }
+    if (def.path === 'intercompany/transactions') { const { IntercompanyPage } = await import('../e/EPages'); return { Component: IntercompanyPage }; }
+    if (def.path === 'consolidation/packages') { const { ConsolidationPackagesPage } = await import('../e/EPages'); return { Component: ConsolidationPackagesPage }; }
+    if (def.path === 'epm/scenarios') { const { EpmScenariosPage } = await import('../e/EPages'); return { Component: EpmScenariosPage }; }
+    if (def.path === 'grc/enterprise-risks') { const { EnterpriseGrcPage } = await import('../e/EPages'); return { Component: EnterpriseGrcPage }; }
+    if (def.path === 'enterprise/placements') { const { CellPlacementsPage } = await import('../e/EPages'); return { Component: CellPlacementsPage }; }
+    if (def.path === 'global/residency') { const { DataResidencyPage } = await import('../t/TPages'); return { Component: DataResidencyPage }; }
+    if (def.path === 'global/restatements') { const { GroupRestatementPage } = await import('../t/TPages'); return { Component: GroupRestatementPage }; }
+    if (def.path === 'global/ai-governance') { const { AiGovernancePage } = await import('../t/TPages'); return { Component: AiGovernancePage }; }
+    if (def.path === 'inventory/material-reservations') { const { MaterialReservationsPage } = await import('../operations/VerpBusinessPages'); return { Component: MaterialReservationsPage }; }
+    if (def.path === 'mfg/material-snapshots') { const { MaterialSnapshotsPage } = await import('../operations/VerpBusinessPages'); return { Component: MaterialSnapshotsPage }; }
+    if (def.path === 'qms/inspection-batches') { const { QcInspectionBatchesPage } = await import('../operations/VerpBusinessPages'); return { Component: QcInspectionBatchesPage }; }
+    if (def.path === 'sales/order-progress') { const { OrderPriorityProgressPage } = await import('../operations/VerpBusinessPages'); return { Component: OrderPriorityProgressPage }; }
+    if (def.path === 'purchasing/assignments') { const { PoAssignmentsPage } = await import('../operations/VerpModulesPages'); return { Component: PoAssignmentsPage }; }
+    if (def.path === 'inventory/packages') { const { StockPackagesPage } = await import('../operations/VerpModulesPages'); return { Component: StockPackagesPage }; }
+    if (def.path === 'mfg/handovers') { const { ProductionHandoversPage } = await import('../operations/VerpModulesPages'); return { Component: ProductionHandoversPage }; }
+    if (def.path === 'finance/cost-clearing') { const { CostingAndClearingPage } = await import('../operations/VerpModulesPages'); return { Component: CostingAndClearingPage }; }
+    if (def.path === 'hrm/attendance-summary') { const { AttendanceSummaryPage } = await import('../operations/VerpModulesPages'); return { Component: AttendanceSummaryPage }; }
+    if (def.path === 'payroll/f3p') { const { Payroll3PPage } = await import('../operations/VerpModulesPages'); return { Component: Payroll3PPage }; }
     if (def.path === 'purchasing/requisitions') { const { RequisitionsPage } = await import('../purchasing/PurchasingCorePages'); return { Component: RequisitionsPage }; }
     if (def.path === 'purchasing/orders') { const { PurchaseOrdersPage } = await import('../purchasing/PurchasingCorePages'); return { Component: PurchaseOrdersPage }; }
     if (def.path === 'purchasing/orders/new' || def.path === 'purchasing/orders/:orderId/edit') { const { PurchaseOrderEditorPage } = await import('../purchasing/PurchaseOrderEditorPage'); return { Component: PurchaseOrderEditorPage }; }
@@ -193,6 +231,31 @@ const toRoute = (def: RouteDef): RouteObject => ({
       const { SecretReferencesPage } = await import('../configuration/SecretReferencesPage');
       return { Component: SecretReferencesPage };
     }
+    if (def.path === 'hrm/leaves') { const { LeaveRequestsPage } = await import('../operations/VerpWave1HrmPages'); return { Component: LeaveRequestsPage }; }
+    if (def.path === 'hrm/leave-quotas') { const { LeaveQuotasPage } = await import('../operations/VerpWave1HrmPages'); return { Component: LeaveQuotasPage }; }
+    if (def.path === 'hrm/overtime') { const { OvertimeRequestsPage } = await import('../operations/VerpWave1HrmPages'); return { Component: OvertimeRequestsPage }; }
+    if (def.path === 'hrm/shifts') { const { ShiftTimesheetPage } = await import('../operations/VerpWave1HrmPages'); return { Component: ShiftTimesheetPage }; }
+    if (def.path === 'payroll/additions') { const { PayrollAdditionsPage } = await import('../operations/VerpWave1HrmPages'); return { Component: PayrollAdditionsPage }; }
+    if (def.path === 'payroll/my-payslips') { const { MyPayslipsPage } = await import('../operations/VerpWave1HrmPages'); return { Component: MyPayslipsPage }; }
+    if (def.path === 'inventory/boms') { const { ProductBomPage } = await import('../operations/VerpWave2InventoryPages'); return { Component: ProductBomPage }; }
+    if (def.path === 'inventory/requirements') { const { StockRequirementsPage } = await import('../operations/VerpWave2InventoryPages'); return { Component: StockRequirementsPage }; }
+    if (def.path === 'wms/layout') { const { WarehouseLayoutPage } = await import('../operations/VerpWave2InventoryPages'); return { Component: WarehouseLayoutPage }; }
+    if (def.path === 'inventory/stock-take-confirm') { const { StockTakeConfirmPage } = await import('../operations/VerpWave2InventoryPages'); return { Component: StockTakeConfirmPage }; }
+    if (def.path === 'mfg/steps-plans') { const { MfgStepsPlansPage } = await import('../operations/VerpExtendedSuitePages'); return { Component: MfgStepsPlansPage }; }
+    if (def.path === 'mfg/outsource-labor') { const { MfgOutsourceLaborPage } = await import('../operations/VerpExtendedSuitePages'); return { Component: MfgOutsourceLaborPage }; }
+    if (def.path === 'qms/standards-aql') { const { QmsStandardsAqlPage } = await import('../operations/VerpExtendedSuitePages'); return { Component: QmsStandardsAqlPage }; }
+    if (def.path === 'qms/capa-complaints') { const { QmsCapaComplaintsPage } = await import('../operations/VerpExtendedSuitePages'); return { Component: QmsCapaComplaintsPage }; }
+    if (def.path === 'purchasing/suggestions-tiers') { const { PurSalAdvancedPage } = await import('../operations/VerpExtendedSuitePages'); return { Component: PurSalAdvancedPage }; }
+    if (def.path === 'finance/order-pnl') { const { FinPnlOverheadPage } = await import('../operations/VerpExtendedSuitePages'); return { Component: FinPnlOverheadPage }; }
+    if (def.path === 'configuration/gencode-calendar') { const { PlatformGovExtensionsPage } = await import('../operations/VerpExtendedSuitePages'); return { Component: PlatformGovExtensionsPage }; }
+    if (def.path === 'integration/mcp-server') { const { McpServerPage } = await import('../operations/McpServerPage'); return { Component: McpServerPage }; }
+    if (def.path === 'mfg/molds-month-plan') { const { MfgMoldsMonthPlanPage } = await import('../operations/VerpGapClosurePages'); return { Component: MfgMoldsMonthPlanPage }; }
+    if (def.path === 'mfg/kiosk-board') { const { MfgKioskBoardPage } = await import('../operations/MfgKioskBoardPage'); return { Component: MfgKioskBoardPage }; }
+    if (def.path === 'inventory/purity-rotation') { const { InvPurityRotationPage } = await import('../operations/VerpGapClosurePages'); return { Component: InvPurityRotationPage }; }
+    if (def.path === 'inventory/min-max-alerts') { const { InvMinMaxAndFlowPage } = await import('../operations/InvMinMaxAndFlowPage'); return { Component: InvMinMaxAndFlowPage }; }
+    if (def.path === 'purchasing/material-calc-pricing') { const { PurMaterialCalcPricingPage } = await import('../operations/VerpGapClosurePages'); return { Component: PurMaterialCalcPricingPage }; }
+    if (def.path === 'hrm/symbols-calendar') { const { HrmSymbolsCalendarPage } = await import('../operations/VerpGapClosurePages'); return { Component: HrmSymbolsCalendarPage }; }
+    if (def.path === 'configuration/barcode-guides') { const { CfgBarcodeGuidesPage } = await import('../operations/VerpGapClosurePages'); return { Component: CfgBarcodeGuidesPage }; }
     const { RoutePage } = await import('../pages/RoutePage');
     return { Component: () => <RoutePage def={def} /> };
   },
